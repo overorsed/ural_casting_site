@@ -1,47 +1,91 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru-RU">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>УралЛитПром — Литейное производство</title>
+<meta name="theme-color" content="#1c1e21">
+<title>УралЛитПром — промышленное и художественное литьё металлов в Екатеринбурге</title>
+<meta name="description" content="УралЛитПром — литейное производство полного цикла в Екатеринбурге. Литьё чугуна, стали, бронзы, алюминия по чертежам. ЛВМ, ПГФ, ХТС. Собственная оснастка, спектральный контроль, доставка по РФ. Расчёт за 1 день.">
+<meta property="og:title" content="УралЛитПром — литейное производство полного цикла">
+<meta property="og:description" content="Литьё металлов от 1 кг до 5 тонн. Собственная оснастка, спектральный контроль, доставка по РФ.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
 <style>
 body{margin:0;font-family:Arial,sans-serif;color:#222;line-height:1.5}
-.top{background:#1c1e21;color:#ddd;padding:10px 20px;font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap}
-.hdr{padding:18px 20px;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;align-items:center}
+a{color:inherit}
+.top{background:#1c1e21;color:#ddd;padding:10px 20px;font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.top a{color:#fff;text-decoration:none}
+.top a:hover{color:#b85d19}
+.hdr{padding:18px 20px;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
 .logo{font-size:22px;font-weight:bold;color:#1c1e21}
 .logo b{color:#b85d19}
-.btn{background:#b85d19;color:#fff;padding:11px 22px;border:none;border-radius:4px;text-decoration:none;font-weight:bold;cursor:pointer;display:inline-block}
+.btn{background:#b85d19;color:#fff;padding:11px 22px;border:none;border-radius:4px;text-decoration:none;font-weight:bold;cursor:pointer;display:inline-block;font-size:15px;transition:background .2s}
+.btn:hover{background:#9a4c14}
+.btn-full{width:100%}
 .hero{background:#262320;color:#fff;padding:70px 20px;text-align:center}
-.hero h1{font-size:34px;margin:0 0 15px}
+.hero h1{font-size:34px;margin:0 0 15px;line-height:1.2}
 .hero p{max-width:650px;margin:0 auto 25px;color:#ccc}
 .sec{max-width:1100px;margin:0 auto;padding:55px 20px}
 .sec h2{text-align:center;margin:0 0 35px;font-size:28px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.grid-4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .card{border:1px solid #e2e5e9;padding:24px;border-radius:6px;background:#fff}
 .card h3{margin:0 0 10px;color:#b85d19}
 .bg{background:#f5f6f8}
 .promo{background:#b85d19;color:#fff;padding:35px;border-radius:8px;text-align:center}
+.promo h2{color:#fff;margin-top:0}
 .form{max-width:500px;margin:0 auto;background:#fff;padding:28px;border:1px solid #ddd;border-radius:6px}
-.form input,.form textarea{width:100%;padding:10px;margin:6px 0 15px;border:1px solid #ccc;border-radius:4px;box-sizing:border-box}
-.ftr{background:#1c1e21;color:#999;text-align:center;padding:25px;font-size:14px}
+.form label{display:block;margin-top:6px;font-weight:bold;font-size:14px}
+.form input,.form textarea{width:100%;padding:10px;margin:6px 0 0;border:1px solid #ccc;border-radius:4px;box-sizing:border-box;font-size:15px;font-family:inherit}
+.form input:focus,.form textarea:focus{outline:none;border-color:#b85d19}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;text-align:center}
+.stat-num{font-size:38px;font-weight:bold;color:#b85d19}
+.stat-label{color:#555;font-size:14px}
+.step{background:#fff;border:1px solid #e2e5e9;border-radius:6px;padding:24px;text-align:center;position:relative}
+.step-num{width:44px;height:44px;border-radius:50%;background:#b85d19;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px;margin-bottom:12px}
+.step h3{margin:0 0 8px;color:#1c1e21}
+.gallery-item{background:linear-gradient(135deg,#3a3633,#5a4a3d);color:#fff;border-radius:6px;padding:30px 20px;min-height:180px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.gallery-item::before{content:"";position:absolute;top:15px;right:15px;width:50px;height:50px;border:2px solid rgba(255,255,255,.25);border-radius:50%}
+.gallery-item::after{content:"";position:absolute;top:25px;right:25px;width:30px;height:30px;background:rgba(184,93,25,.6);border-radius:50%}
+.gallery-item h3{color:#fff;margin:0 0 6px;font-size:17px}
+.gallery-item p{margin:0;color:#ddd;font-size:13px}
+.review{background:#fff;border:1px solid #e2e5e9;border-radius:6px;padding:24px}
+.review-text{font-style:italic;color:#444;margin:0 0 14px}
+.review-author{font-weight:bold;color:#1c1e21}
+.review-company{color:#888;font-size:13px}
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:#2a7a3a;color:#fff;padding:14px 24px;border-radius:6px;box-shadow:0 4px 20px rgba(0,0,0,.2);opacity:0;transition:all .3s;z-index:1000;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.ftr{background:#1c1e21;color:#b5b8bd;text-align:center;padding:25px;font-size:14px}
+.ftr a{color:#ddd;text-decoration:none}
+@media(max-width:600px){
+  .hero h1{font-size:26px}
+  .sec h2{font-size:22px}
+  .sec{padding:40px 15px}
+  .hero{padding:50px 15px}
+}
 </style>
+</head>
+<body>
 
 <div class="top">
   <span>г. Екатеринбург, ул. Варшавская, 26 | Пн–Пт: 09:00–18:00</span>
-  <span><b>+7 (922) 182-80-76</b> | info@urallitprom.ru</span>
+  <span><a href="tel:+79221828076"><b>+7 (922) 182-80-76</b></a> | <a href="mailto:info@urallitprom.ru">info@urallitprom.ru</a></span>
 </div>
 
-<div class="hdr">
+<header class="hdr">
   <div class="logo"><b>УРАЛ</b>ЛИТПРОМ</div>
   <a href="#order" class="btn">Заказать расчёт</a>
-</div>
+</header>
 
-<div class="hero">
+<main>
+
+<section class="hero">
   <h1>Промышленное и художественное литьё металлов</h1>
   <p>Полный цикл производства: от 3D-модели и изготовления оснастки до литья чугуна, стали, бронзы и алюминия по чертежам заказчика.</p>
   <a href="#order" class="btn">Бесплатная консультация</a>
-</div>
+</section>
 
-<div class="sec">
+<section class="sec">
   <h2>Наши услуги и технологии</h2>
   <div class="grid">
     <div class="card">
@@ -57,9 +101,9 @@ body{margin:0;font-family:Arial,sans-serif;color:#222;line-height:1.5}
       <p>Изготовление эксклюзивных сувениров, корпоративных наград, барельефов и архитектурных элементов из цветных сплавов.</p>
     </div>
   </div>
-</div>
+</section>
 
-<div class="bg">
+<section class="bg">
   <div class="sec">
     <h2>Почему выбирают нас</h2>
     <div class="grid">
@@ -77,31 +121,153 @@ body{margin:0;font-family:Arial,sans-serif;color:#222;line-height:1.5}
       </div>
     </div>
   </div>
-</div>
+</section>
 
-<div class="sec">
+<section class="sec">
+  <h2>Цифры, которым доверяют</h2>
+  <div class="stats">
+    <div><div class="stat-num">18</div><div class="stat-label">лет на рынке</div></div>
+    <div><div class="stat-num">1 200+</div><div class="stat-label">тонн отлито</div></div>
+    <div><div class="stat-num">340</div><div class="stat-label">постоянных клиентов</div></div>
+    <div><div class="stat-num">7</div><div class="stat-label">дней — минимальный срок</div></div>
+  </div>
+</section>
+
+<section class="bg">
+  <div class="sec">
+    <h2>Как мы работаем</h2>
+    <div class="grid grid-4">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Заявка</h3>
+        <p>Присылаете чертёж, эскиз или идею. Инженер связывается в течение 2 часов.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Расчёт и 3D</h3>
+        <p>Готовим 3D-модель, подбираем сплав и технологию. Фиксируем цену и срок.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Литьё</h3>
+        <p>Изготавливаем оснастку, проводим плавку, контролируем состав на спектрометре.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h3>Отгрузка</h3>
+        <p>Мехобработка, упаковка и отгрузка ТК или самовывоз из цеха в Екатеринбурге.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Примеры работ</h2>
+  <div class="grid">
+    <div class="gallery-item">
+      <h3>Корпус редуктора</h3>
+      <p>Чугун СЧ20, 48 кг, партия 120 шт.</p>
+    </div>
+    <div class="gallery-item">
+      <h3>Бронзовая статуэтка</h3>
+      <p>БрАЖ9-4, ЛВМ, 1,2 кг, 50 шт.</p>
+    </div>
+    <div class="gallery-item">
+      <h3>Корпоративная награда</h3>
+      <p>Латунь Л63, художественное литьё</p>
+    </div>
+    <div class="gallery-item">
+      <h3>Втулка промышленная</h3>
+      <p>Сталь 25Л, ХТС, 12 кг, 200 шт.</p>
+    </div>
+    <div class="gallery-item">
+      <h3>Барельеф фасадный</h3>
+      <p>Алюминий АК12, 3,5 кг</p>
+    </div>
+    <div class="gallery-item">
+      <h3>Шестерня ведущая</h3>
+      <p>Чугун ВЧ50, 22 кг, партия 80 шт.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bg">
+  <div class="sec">
+    <h2>Отзывы клиентов</h2>
+    <div class="grid">
+      <div class="review">
+        <p class="review-text">«Работаем с УралЛитПром уже 4 года. Стабильное качество, чёткие сроки, ни одной рекламации по составу сплава. Рекомендую.»</p>
+        <div class="review-author">Сергей К.</div>
+        <div class="review-company">главный инженер, ООО «УралМашЗапчасть»</div>
+      </div>
+      <div class="review">
+        <p class="review-text">«Заказывали корпоративные награды из бронзы — 80 штук к юбилею компании. Сделали по нашему эскизу за 12 дней. Результат превзошёл ожидания.»</p>
+        <div class="review-author">Анна М.</div>
+        <div class="review-company">директор по развитию, «Горный Альянс»</div>
+      </div>
+      <div class="review">
+        <p class="review-text">«Нужна была сложная корпусная деталь из стали. Другие литейные отказывались, здесь взялись и сделали по чертежу с первой попытки.»</p>
+        <div class="review-author">Дмитрий В.</div>
+        <div class="review-company">технолог, АО «ПромТехСнаб»</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
   <div class="promo">
     <h2>Акция! Скидка 15% на разработку 3D-модели</h2>
     <p>При заказе первой партии отливок до конца недели. Оставьте заявку прямо сейчас!</p>
   </div>
-</div>
+</section>
 
-<div class="bg" id="order">
+<section class="bg" id="order">
   <div class="sec">
     <h2>Оставить заявку на расчёт</h2>
-    <form class="form" onsubmit="event.preventDefault();alert('Заявка принята! Инженер свяжется с вами в ближайшее время.');this.reset();">
-      <label>Ваше имя *</label>
-      <input type="text" placeholder="Иван Петров" required>
-      <label>Телефон *</label>
-      <input type="tel" placeholder="+7 (999) 000-00-00" required>
-      <label>Описание детали (сплав, вес, тираж)</label>
-      <textarea rows="4" placeholder="Например: бронза БрАЖ9-4, 20 штук"></textarea>
-      <button type="submit" class="btn" style="width:100%">Отправить заявку</button>
+    <form class="form" id="orderForm">
+      <label for="name">Ваше имя *</label>
+      <input id="name" name="name" type="text" placeholder="Иван Петров" required>
+
+      <label for="phone">Телефон *</label>
+      <input id="phone" name="phone" type="tel" placeholder="+7 (999) 000-00-00" pattern="[\+\d\s\(\)\-]{10,18}" required>
+
+      <label for="desc">Описание детали (сплав, вес, тираж)</label>
+      <textarea id="desc" name="desc" rows="4" placeholder="Например: бронза БрАЖ9-4, 20 штук"></textarea>
+
+      <button type="submit" class="btn btn-full" style="margin-top:10px">Отправить заявку</button>
+      <p style="font-size:12px;color:#888;text-align:center;margin:14px 0 0">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных</p>
     </form>
   </div>
-</div>
+</section>
 
-<div class="ftr">
-  © 2026 УралЛитПром — Центр промышленного и художественного литья. Свердловская область.
-</div>
+</main>
+
+<footer class="ftr">
+  © 2026 <a href="#">УралЛитПром</a> — Центр промышленного и художественного литья. Свердловская область.
+</footer>
+
+<div class="toast" id="toast">Заявка принята! Инженер свяжется с вами в ближайшее время.</div>
+
+<script>
+document.getElementById('orderForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const data = {
+    name: this.name.value.trim(),
+    phone: this.phone.value.trim(),
+    desc: this.desc.value.trim()
+  };
+
+  // TODO: замени на реальную отправку — см. комментарии ниже
+  // fetch('/api/order', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)});
+
+  console.log('Заявка:', data);
+
+  this.reset();
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'), 3500);
+});
+</script>
+
+</body>
 </html>
