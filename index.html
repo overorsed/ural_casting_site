@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>УралЛитПром — Литейное производство полного цикла</title>
+    <style>
+        :root {
+            --bg-dark: #141619;
+            --bg-card: #1e2227;
+            --accent: #ff5722;
+            --accent-hover: #e64a19;
+            --text-light: #f4f4f6;
+            --text-muted: #9ca3af;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-light); line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+        /* Шапка */
+        header { background: rgba(20, 22, 25, 0.95); border-bottom: 1px solid #2d3239; position: sticky; top: 0; z-index: 100; }
+        .nav { display: flex; justify-content: space-between; align-items: center; height: 70px; }
+        .logo { font-size: 1.4rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+        .logo span { color: var(--accent); }
+        .nav-links { display: flex; gap: 25px; }
+        .nav-links a:hover { color: var(--accent); transition: 0.2s; }
+
+        /* Главный экран */
+        .hero { padding: 100px 0; background: linear-gradient(rgba(20,22,25,0.8), rgba(20,22,25,0.9)), url('https://unsplash.com') center/cover; text-align: center; }
+        .hero h1 { font-size: 2.8rem; margin-bottom: 20px; line-height: 1.2; }
+        .hero p { font-size: 1.2rem; color: var(--text-muted); max-width: 700px; margin: 0 auto 35px; }
+        .btn { display: inline-block; background: var(--accent); color: #fff; padding: 14px 32px; border-radius: 6px; font-weight: 600; border: none; cursor: pointer; font-size: 1rem; transition: 0.2s; }
+        .btn:hover { background: var(--accent-hover); }
+
+        /* Секции */
+        section { padding: 80px 0; }
+        .section-title { text-align: center; font-size: 2rem; margin-bottom: 50px; }
+        .section-title span { border-bottom: 3px solid var(--accent); padding-bottom: 8px; }
+
+        /* Карточки услуг */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card { background: var(--bg-card); padding: 30px; border-radius: 10px; border: 1px solid #2d3239; }
+        .card h3 { color: var(--accent); margin-bottom: 15px; font-size: 1.3rem; }
+        .card p { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* Преимущества */
+        .stats { background: var(--bg-card); border-top: 1px solid #2d3239; border-bottom: 1px solid #2d3239; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; text-align: center; }
+        .stat-num { font-size: 2.5rem; font-weight: 800; color: var(--accent); }
+
+        /* Форма заявки */
+        .form-box { max-width: 550px; margin: 0 auto; background: var(--bg-card); padding: 40px; border-radius: 10px; border: 1px solid #2d3239; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-size: 0.9rem; color: var(--text-muted); }
+        .form-group input, .form-group textarea { width: 100%; padding: 12px; background: var(--bg-dark); border: 1px solid #374151; border-radius: 6px; color: #fff; font-size: 1rem; }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); }
+
+        /* Подвал */
+        footer { text-align: center; padding: 30px 0; color: var(--text-muted); font-size: 0.9rem; border-top: 1px solid #2d3239; }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav">
+            <div class="logo">Урал<span>Лит</span>Пром</div>
+            <nav class="nav-links">
+                <a href="#services">Технологии</a>
+                <a href="#about">О заводе</a>
+                <a href="#order">Расчёт заказа</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="container">
+            <h1>Промышленное литьё металлов любой сложности</h1>
+            <p>Изготовление отливок из чугуна, стали и цветных сплавов по чертежам заказчика. От проектирования оснастки до мехобработки.</p>
+            <a href="#order" class="btn">Рассчитать стоимость отливки</a>
+        </div>
+    </div>
+
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title"><span>Наши технологии</span></h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Литьё в песчано-глинистые формы (ПГФ)</h3>
+                    <p>Оптимально для серийного и крупносерийного производства деталей весом от 1 кг до 5 тонн. Низкая себестоимость оснастки.</p>
+                </div>
+                <div class="card">
+                    <h3>Литьё по выплавляемым моделям (ЛВМ)</h3>
+                    <p>Высокая точность геометрии и минимальная шероховатость поверхности. Позволяет получать сложные детали без дальнейшей фрезеровки.</p>
+                </div>
+                <div class="card">
+                    <h3>Литьё под давлением</h3>
+                    <p>Скоростное производство тонкостенных деталей из алюминиевых, цинковых и магниевых сплавов с идеальной повторяемостью.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="stats">
+        <div class="container stats-grid">
+            <div>
+                <div class="stat-num">15+ лет</div>
+                <p>опыта в металлургии</p>
+            </div>
+            <div>
+                <div class="stat-num">до 5 т</div>
+                <p>максимальный вес отливки</p>
+            </div>
+            <div>
+                <div class="stat-num">ГОСТ</div>
+                <p>строгий спектральный контроль</p>
+            </div>
+            <div>
+                <div class="stat-num">от 7 дней</div>
+                <p>срок изготовления партии</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="order">
+        <div class="container">
+            <h2 class="section-title"><span>Оставить заявку на расчёт</span></h2>
+            <div class="form-box">
+                <form onsubmit="event.preventDefault(); alert('Заявка отправлена! Инженер свяжется с вами в ближайшее время.');">
+                    <div class="form-group">
+                        <label>Ваше имя или организация</label>
+                        <input type="text" placeholder="ООО «МеталлСервис»" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Телефон или Email для связи</label>
+                        <input type="text" placeholder="+7 (999) 000-00-00" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Описание детали (сплав, вес, тираж)</label>
+                        <textarea rows="4" placeholder="Например: чугун СЧ20, вес 15 кг, партия 100 шт."></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Отправить на расчёт</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 УралЛитПром. Все права защищены. Свердловская область.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
