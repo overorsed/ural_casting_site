@@ -4,146 +4,271 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1a1a1a">
-<title>Урал Литьё — художественное литьё и изготовление памятников в Екатеринбурге</title>
-<meta name="description" content="Урал Литьё — художественное литьё из бронзы, чугуна и алюминия, изготовление памятников из гранита и бронзы в Екатеринбурге. Гравировка, портреты, установка, благоустройство захоронений.">
+<title>Урал Литьё — памятники и художественное литьё в Екатеринбурге | С 2008 года</title>
+<meta name="description" content="Мастерская «Урал Литьё» — изготовление памятников из гранита и бронзы, художественное литьё, гравировка, благоустройство захоронений в Екатеринбурге. Гарантия 5 лет. Расчёт за 1 день.">
+<meta name="keywords" content="памятники Екатеринбург, художественное литьё, бронзовое литьё, гранитные памятники, установка памятников, гравировка портретов">
 <meta property="og:title" content="Урал Литьё — памятники и художественное литьё">
-<meta property="og:description" content="Изготовление памятников, художественное литьё, гравировка, благоустройство захоронений. Екатеринбург.">
+<meta property="og:description" content="18 лет опыта. 800+ установленных памятников. Гарантия 5 лет.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚒</text></svg>">
+
+<!-- JSON-LD для SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Урал Литьё",
+  "description": "Изготовление памятников и художественное литьё",
+  "address": {"@type":"PostalAddress","streetAddress":"ул. Варшавская, 26","addressLocality":"Екатеринбург","addressRegion":"Свердловская область","postalCode":"620000","addressCountry":"RU"},
+  "telephone": "+79221828076",
+  "email": "maf27@mail.ru",
+  "openingHours": "Mo-Fr 09:00-18:00, Sa 10:00-15:00",
+  "priceRange": "₽₽",
+  "aggregateRating": {"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"127"}
+}
+</script>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#222;line-height:1.6;background:#fafaf7}
-a{color:inherit}
-img{max-width:100%}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,'Times New Roman',serif;color:#222;line-height:1.6;background:#fafaf7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+button{font-family:inherit;cursor:pointer;border:none}
 
-/* Шапка */
+/* Прелоадер */
+.preloader{position:fixed;inset:0;background:#1a1a1a;z-index:9999;display:flex;align-items:center;justify-content:center;transition:opacity .5s}
+.preloader.hide{opacity:0;pointer-events:none}
+.preloader-logo{color:#d4af37;font-size:32px;letter-spacing:3px;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* Прогресс-бар */
+.progress-bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#d4af37,#e8c35a);width:0;z-index:999;transition:width .1s}
+
+/* Верхняя панель */
 .topbar{background:#1a1a1a;color:#c9b79c;padding:10px 20px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:Arial,sans-serif}
-.topbar a{color:#e8d9b8;text-decoration:none}
+.topbar a{color:#e8d9b8;transition:color .2s}
 .topbar a:hover{color:#d4af37}
+.online-dot{display:inline-block;width:8px;height:8px;background:#4caf50;border-radius:50%;margin-right:6px;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
 
-header.nav{background:#232323;padding:0 20px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+/* Навигация */
+header.nav{background:rgba(35,35,35,.97);backdrop-filter:blur(10px);padding:0 20px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.3);transition:all .3s}
 .nav-wrap{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
 .logo{font-size:24px;font-weight:bold;color:#e8d9b8;padding:16px 0;letter-spacing:1px}
 .logo span{color:#d4af37}
-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0}
-nav a{display:block;padding:20px 18px;color:#ddd;text-decoration:none;font-family:Arial,sans-serif;font-size:14px;text-transform:uppercase;letter-spacing:.5px;transition:all .2s;border-bottom:3px solid transparent}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap}
+nav a{display:block;padding:20px 18px;color:#ddd;text-decoration:none;font-family:Arial,sans-serif;font-size:14px;text-transform:uppercase;letter-spacing:.5px;transition:all .2s;border-bottom:3px solid transparent;position:relative}
 nav a:hover,nav a.active{color:#d4af37;border-bottom-color:#d4af37}
-.burger{display:none;background:none;border:none;color:#e8d9b8;font-size:28px;cursor:pointer;padding:10px}
+.burger{display:none;background:none;color:#e8d9b8;font-size:28px;padding:10px;transition:transform .3s}
+.burger.open{transform:rotate(90deg)}
 
 /* Страницы */
-.page{display:none;animation:fade .4s ease}
+.page{display:none;animation:fade .5s ease}
 .page.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
 
 /* Hero */
-.hero{background:linear-gradient(rgba(20,20,20,.75),rgba(20,20,20,.85)),url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="%23222"/><circle cx="50" cy="50" r="1" fill="%23444"/></svg>');background-size:cover;color:#f0e6d2;padding:90px 20px;text-align:center}
-.hero h1{font-size:40px;margin:0 0 20px;color:#fff;font-weight:normal;letter-spacing:1px}
-.hero p{max-width:700px;margin:0 auto 30px;font-size:18px;color:#d8cdb5}
-.hero-sub{font-size:14px;color:#a89878;max-width:600px;margin:0 auto;font-family:Arial,sans-serif}
+.hero{background:linear-gradient(rgba(20,20,20,.8),rgba(20,20,20,.9)),repeating-linear-gradient(45deg,#1a1a1a,#1a1a1a 2px,#222 2px,#222 4px);color:#f0e6d2;padding:100px 20px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(212,175,55,.08) 0%,transparent 70%);animation:rotate 30s linear infinite}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.hero h1{font-size:44px;margin:0 0 20px;color:#fff;font-weight:normal;letter-spacing:1px;position:relative}
+.hero p{max-width:700px;margin:0 auto 30px;font-size:18px;color:#d8cdb5;position:relative}
+.hero-sub{font-size:13px;color:#a89878;font-family:Arial,sans-serif;margin-top:15px;position:relative}
+
+/* Бегущая строка */
+.marquee{background:#d4af37;color:#1a1a1a;padding:10px 0;overflow:hidden;font-family:Arial,sans-serif;font-weight:bold;font-size:14px;letter-spacing:1px}
+.marquee-inner{display:flex;white-space:nowrap;animation:scroll 25s linear infinite}
+.marquee-inner span{padding:0 40px}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* Секции */
-.sec{max-width:1100px;margin:0 auto;padding:60px 20px}
-.sec h2{text-align:center;font-size:30px;margin:0 0 15px;color:#2a2a2a;font-weight:normal;letter-spacing:.5px}
-.sec .lead{text-align:center;max-width:700px;margin:0 auto 40px;color:#666;font-family:Arial,sans-serif}
+.sec{max-width:1100px;margin:0 auto;padding:70px 20px}
+.sec h2{text-align:center;font-size:32px;margin:0 0 15px;color:#2a2a2a;font-weight:normal;letter-spacing:.5px}
+.sec .lead{text-align:center;max-width:700px;margin:0 auto 40px;color:#666;font-family:Arial,sans-serif;font-size:15px}
 .bg-dark{background:#1a1a1a;color:#e8d9b8}
 .bg-dark h2{color:#e8d9b8}
 .bg-warm{background:#f2ede3}
 
 /* Кнопки */
-.btn{display:inline-block;background:#d4af37;color:#1a1a1a;padding:13px 30px;text-decoration:none;font-family:Arial,sans-serif;font-weight:bold;font-size:14px;text-transform:uppercase;letter-spacing:1px;border:none;cursor:pointer;border-radius:2px;transition:all .2s}
-.btn:hover{background:#e8c35a;transform:translateY(-1px)}
+.btn{display:inline-block;background:#d4af37;color:#1a1a1a;padding:14px 32px;text-decoration:none;font-family:Arial,sans-serif;font-weight:bold;font-size:14px;text-transform:uppercase;letter-spacing:1px;border:none;cursor:pointer;border-radius:2px;transition:all .25s}
+.btn:hover{background:#e8c35a;transform:translateY(-2px);box-shadow:0 6px 20px rgba(212,175,55,.4)}
 .btn-outline{background:transparent;color:#d4af37;border:2px solid #d4af37}
 .btn-outline:hover{background:#d4af37;color:#1a1a1a}
+.btn-full{width:100%}
 
 /* Сетки */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
 .grid-4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 
-/* Карточки услуг */
-.service{background:#fff;border:1px solid #e5dfd1;padding:30px;border-radius:4px;transition:all .2s}
-.service:hover{box-shadow:0 8px 24px rgba(0,0,0,.08);transform:translateY(-3px)}
-.service .ico{width:50px;height:50px;background:#d4af37;color:#1a1a1a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px;font-weight:bold}
+/* Карточки */
+.service{background:#fff;border:1px solid #e5dfd1;padding:30px;border-radius:4px;transition:all .3s;position:relative;overflow:hidden}
+.service::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:#d4af37;transform:scaleX(0);transition:transform .3s;transform-origin:left}
+.service:hover{box-shadow:0 12px 30px rgba(0,0,0,.1);transform:translateY(-4px)}
+.service:hover::before{transform:scaleX(1)}
+.service .ico{width:54px;height:54px;background:linear-gradient(135deg,#d4af37,#e8c35a);color:#1a1a1a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px;font-weight:bold}
 .service h3{margin:0 0 10px;color:#2a2a2a;font-size:19px}
 .service p{margin:0;color:#555;font-family:Arial,sans-serif;font-size:14px}
 
 /* Галерея */
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.gal-item{background:linear-gradient(135deg,#3a3633,#1f1d1a);color:#e8d9b8;border-radius:4px;padding:35px 24px;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;border:1px solid #3a3633}
-.gal-item::before{content:"";position:absolute;top:20px;right:20px;width:60px;height:60px;border:1px solid rgba(212,175,55,.3);border-radius:50%}
-.gal-item h3{color:#d4af37;margin:0 0 6px;font-size:17px}
-.gal-item p{margin:0;color:#b8a888;font-size:13px;font-family:Arial,sans-serif}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.gal-item{background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);transition:all .3s;cursor:pointer}
+.gal-item:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.gal-item img{width:100%;height:260px;object-fit:cover;transition:transform .5s}
+.gal-item:hover img{transform:scale(1.05)}
+.gal-item .caption{padding:18px 20px}
+.gal-item h3{color:#2a2a2a;margin:0 0 6px;font-size:17px}
+.gal-item p{margin:0;color:#666;font-size:13px;font-family:Arial,sans-serif}
+
+/* Lightbox */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px}
+.lightbox.show{display:flex;animation:fade .3s}
+.lightbox img{max-width:90%;max-height:90vh;border-radius:4px;box-shadow:0 0 40px rgba(0,0,0,.5)}
+.lightbox-close{position:absolute;top:20px;right:30px;color:#fff;font-size:40px;cursor:pointer;background:none;border:none}
 
 /* Этапы */
-.step{background:#2a2a2a;padding:28px;border-radius:4px;border-left:3px solid #d4af37}
+.step{background:#2a2a2a;padding:28px;border-radius:4px;border-left:3px solid #d4af37;transition:transform .3s}
+.step:hover{transform:translateX(5px)}
 .step-num{color:#d4af37;font-size:32px;font-weight:bold;margin-bottom:8px;font-family:Georgia,serif}
 .step h3{color:#e8d9b8;margin:0 0 8px;font-size:18px}
 .step p{margin:0;color:#a89878;font-family:Arial,sans-serif;font-size:14px}
 
 /* Статистика */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:30px;text-align:center}
-.stat-num{font-size:42px;color:#d4af37;font-weight:bold}
-.stat-label{color:#a89878;font-size:13px;font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:1px}
+.stat-num{font-size:46px;color:#d4af37;font-weight:bold}
+.stat-label{color:#a89878;font-size:13px;font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:1px;margin-top:5px}
+
+/* Прайс */
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.price-card{background:#fff;padding:25px;border-radius:4px;border:1px solid #e5dfd1;text-align:center;transition:all .3s}
+.price-card:hover{border-color:#d4af37;transform:translateY(-3px)}
+.price-card h4{color:#2a2a2a;margin:0 0 10px;font-size:17px}
+.price-card .price{color:#d4af37;font-size:24px;font-weight:bold;margin:10px 0}
+.price-card p{color:#666;font-size:13px;font-family:Arial,sans-serif;margin:0}
+
+/* FAQ */
+.faq-item{background:#fff;border:1px solid #e5dfd1;border-radius:4px;margin-bottom:12px;overflow:hidden}
+.faq-q{padding:18px 24px;cursor:pointer;font-family:Arial,sans-serif;font-weight:bold;color:#2a2a2a;display:flex;justify-content:space-between;align-items:center;transition:background .2s}
+.faq-q:hover{background:#fafaf7}
+.faq-q::after{content:"+";font-size:24px;color:#d4af37;transition:transform .3s}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s,padding .3s;padding:0 24px;color:#555;font-family:Arial,sans-serif;font-size:14px}
+.faq-item.open .faq-a{max-height:300px;padding:0 24px 18px}
 
 /* Форма */
-.form{max-width:550px;margin:0 auto;background:#fff;padding:35px;border:1px solid #e5dfd1;border-radius:4px}
-.form label{display:block;margin-top:10px;font-family:Arial,sans-serif;font-size:13px;color:#555;text-transform:uppercase;letter-spacing:.5px}
-.form input,.form textarea,.form select{width:100%;padding:11px;margin:6px 0 0;border:1px solid #d5cfc0;border-radius:2px;font-size:15px;font-family:Arial,sans-serif;background:#fafaf7}
+.form{max-width:550px;margin:0 auto;background:#fff;padding:35px;border:1px solid #e5dfd1;border-radius:4px;box-shadow:0 4px 20px rgba(0,0,0,.05)}
+.form label{display:block;margin-top:12px;font-family:Arial,sans-serif;font-size:13px;color:#555;text-transform:uppercase;letter-spacing:.5px;font-weight:bold}
+.form input,.form textarea,.form select{width:100%;padding:12px;margin:6px 0 0;border:1px solid #d5cfc0;border-radius:2px;font-size:15px;font-family:Arial,sans-serif;background:#fafaf7;transition:border-color .2s}
 .form input:focus,.form textarea:focus,.form select:focus{outline:none;border-color:#d4af37;background:#fff}
-.form .btn{margin-top:18px}
+.form .btn{margin-top:20px}
+.form-note{font-size:11px;color:#999;text-align:center;margin:14px 0 0;font-family:Arial,sans-serif}
 
 /* Контакты */
 .contacts-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
-.contact-block{background:#fff;padding:30px;border:1px solid #e5dfd1;border-radius:4px}
+.contact-block{background:#fff;padding:30px;border:1px solid #e5dfd1;border-radius:4px;margin-bottom:20px}
 .contact-block h3{margin:0 0 15px;color:#2a2a2a;font-size:18px}
 .contact-block p{margin:8px 0;font-family:Arial,sans-serif;color:#444}
 .contact-block b{color:#1a1a1a}
+.map-frame{width:100%;height:300px;border:0;border-radius:4px;margin-top:15px}
 
 /* Отзывы */
-.review{background:#fff;padding:28px;border:1px solid #e5dfd1;border-radius:4px;border-top:3px solid #d4af37}
+.review{background:#fff;padding:28px;border:1px solid #e5dfd1;border-radius:4px;border-top:3px solid #d4af37;transition:transform .3s}
+.review:hover{transform:translateY(-3px)}
 .review-text{font-style:italic;color:#444;margin:0 0 16px;font-size:15px}
 .review-author{font-weight:bold;color:#2a2a2a}
 .review-company{color:#888;font-size:13px;font-family:Arial,sans-serif}
+.stars{color:#d4af37;margin-bottom:10px;letter-spacing:2px}
+
+/* Таймер акции */
+.promo{background:linear-gradient(135deg,#b85d19,#d4af37);color:#fff;padding:40px 30px;border-radius:8px;text-align:center;position:relative;overflow:hidden}
+.promo::before{content:"";position:absolute;top:-50%;right:-20%;width:300px;height:300px;background:rgba(255,255,255,.1);border-radius:50%}
+.promo h2{color:#fff;margin:0 0 15px;position:relative}
+.timer{display:flex;justify-content:center;gap:15px;margin:20px 0;position:relative}
+.timer-box{background:rgba(0,0,0,.3);padding:12px 18px;border-radius:4px;min-width:70px}
+.timer-num{font-size:28px;font-weight:bold;display:block}
+.timer-label{font-size:11px;text-transform:uppercase;letter-spacing:1px}
+
+/* WhatsApp виджет */
+.wa-widget{position:fixed;bottom:25px;right:25px;width:60px;height:60px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.5);z-index:500;transition:transform .3s;animation:waPulse 2s infinite}
+.wa-widget:hover{transform:scale(1.1)}
+@keyframes waPulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.5)}50%{box-shadow:0 4px 30px rgba(37,211,102,.8)}}
+.wa-widget svg{width:32px;height:32px;fill:#fff}
+
+/* Кнопка наверх */
+.to-top{position:fixed;bottom:25px;left:25px;width:48px;height:48px;background:#1a1a1a;color:#d4af37;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:20px;z-index:500;transition:all .3s;box-shadow:0 4px 15px rgba(0,0,0,.3)}
+.to-top.show{display:flex}
+.to-top:hover{background:#d4af37;color:#1a1a1a;transform:translateY(-3px)}
+
+/* Cookie */
+.cookie{position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;color:#e8d9b8;padding:18px 20px;z-index:800;display:none;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:Arial,sans-serif;font-size:13px}
+.cookie.show{display:flex}
+.cookie button{background:#d4af37;color:#1a1a1a;padding:10px 20px;border-radius:2px;font-weight:bold;font-size:13px}
 
 /* Футер */
-footer{background:#141414;color:#888;text-align:center;padding:30px 20px;font-family:Arial,sans-serif;font-size:13px}
-footer a{color:#d4af37;text-decoration:none}
+footer{background:#141414;color:#888;padding:50px 20px 20px;font-family:Arial,sans-serif;font-size:13px}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px;margin-bottom:30px}
+.footer-col h4{color:#e8d9b8;margin:0 0 15px;font-size:15px;text-transform:uppercase;letter-spacing:1px}
+.footer-col a{display:block;color:#888;margin:6px 0;transition:color .2s}
+.footer-col a:hover{color:#d4af37}
+.footer-bottom{max-width:1200px;margin:0 auto;padding-top:20px;border-top:1px solid #2a2a2a;text-align:center;color:#666;font-size:12px}
 
 /* Уведомление */
-.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:#2a7a3a;color:#fff;padding:14px 24px;border-radius:4px;box-shadow:0 4px 20px rgba(0,0,0,.3);opacity:0;transition:all .3s;z-index:1000;max-width:90%;text-align:center;font-family:Arial,sans-serif}
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(100px);background:#2a7a3a;color:#fff;padding:14px 24px;border-radius:4px;box-shadow:0 4px 20px rgba(0,0,0,.3);opacity:0;transition:all .3s;z-index:1000;max-width:90%;text-align:center;font-family:Arial,sans-serif}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.error{background:#c0392b}
+
+/* Анимации появления */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.reveal.visible{opacity:1;transform:none}
 
 /* Мобильная версия */
 @media(max-width:768px){
   .burger{display:block}
-  nav ul{display:none;width:100%;flex-direction:column;background:#232323}
-  nav ul.open{display:flex}
+  nav ul{display:none;width:100%;flex-direction:column;background:#232323;max-height:0;overflow:hidden;transition:max-height .3s}
+  nav ul.open{display:flex;max-height:500px}
   nav a{padding:14px 20px;border-bottom:1px solid #333;border-left:3px solid transparent}
   nav a:hover,nav a.active{border-left-color:#d4af37;border-bottom-color:#333}
-  .hero{padding:60px 20px}
-  .hero h1{font-size:28px}
+  .hero{padding:70px 20px}
+  .hero h1{font-size:30px}
   .hero p{font-size:16px}
-  .sec{padding:40px 18px}
+  .sec{padding:50px 18px}
   .sec h2{font-size:24px}
   .contacts-grid{grid-template-columns:1fr}
   .logo{font-size:20px}
+  .gallery{grid-template-columns:1fr}
+  .stat-num{font-size:36px}
+  .topbar{font-size:12px;justify-content:center;text-align:center}
+  .wa-widget{width:52px;height:52px;bottom:15px;right:15px}
+  .to-top{bottom:15px;left:15px;width:42px;height:42px}
 }
 </style>
 </head>
 <body>
 
+<!-- Прелоадер -->
+<div class="preloader" id="preloader"><div class="preloader-logo">УРАЛ ЛИТЬЁ</div></div>
+
+<!-- Прогресс-бар -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Верхняя панель -->
 <div class="topbar">
   <span>г. Екатеринбург, ул. Варшавская, 26 · Пн–Сб: 09:00–18:00</span>
-  <span><a href="tel:+79221828076">+7 (922) 182-80-76</a> · <a href="mailto:info@urallityo.ru">info@urallityo.ru</a></span>
+  <span><span class="online-dot"></span>Онлайн · <a href="tel:+79221828076">+7 (922) 182-80-76</a> · <a href="mailto:maf27@mail.ru">maf27@mail.ru</a></span>
 </div>
 
+<!-- Навигация -->
 <header class="nav">
   <div class="nav-wrap">
     <div class="logo">УРАЛ <span>ЛИТЬЁ</span></div>
-    <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+    <button class="burger" id="burger" aria-label="Меню">☰</button>
     <nav>
       <ul id="menu">
         <li><a href="#home" data-page="home" class="active">Главная</a></li>
         <li><a href="#pamyatniki" data-page="pamyatniki">Памятники</a></li>
         <li><a href="#hudozhestvennoe" data-page="hudozhestvennoe">Художественное литьё</a></li>
+        <li><a href="#price" data-page="price">Цены</a></li>
         <li><a href="#about" data-page="about">О нас</a></li>
         <li><a href="#contacts" data-page="contacts">Контакты</a></li>
       </ul>
@@ -156,25 +281,34 @@ footer a{color:#d4af37;text-decoration:none}
 <!-- ================= ГЛАВНАЯ ================= -->
 <section class="page active" id="page-home">
   <div class="hero">
-    <h1>Памятники и художественное литьё<br>на Урале</h1>
+    <h1>Памятники и художественное литьё<br>на Урале с 2008 года</h1>
     <p>Изготавливаем памятники из гранита и бронзы, выполняем художественное литьё по индивидуальным эскизам. Работаем с уважением к памяти и вниманием к деталям.</p>
     <a href="#contacts" data-page="contacts" class="btn">Обсудить заказ</a>
+    <div class="hero-sub">★ 4.9 из 5 по отзывам 127 клиентов · Гарантия 5 лет</div>
+  </div>
+
+  <!-- Бегущая строка -->
+  <div class="marquee">
+    <div class="marquee-inner">
+      <span>✓ Собственное производство</span><span>✓ Гарантия 5 лет</span><span>✓ Бесплатный замер</span><span>✓ Рассрочка 0%</span><span>✓ Доставка по РФ</span><span>✓ Работаем с 2008 года</span>
+      <span>✓ Собственное производство</span><span>✓ Гарантия 5 лет</span><span>✓ Бесплатный замер</span><span>✓ Рассрочка 0%</span><span>✓ Доставка по РФ</span><span>✓ Работаем с 2008 года</span>
+    </div>
   </div>
 
   <div class="sec">
     <h2>Два направления — одно мастерство</h2>
     <p class="lead">Мы объединяем опыт мемориальной мастерской и литейного цеха, чтобы создавать изделия, которые служат десятилетиями.</p>
     <div class="grid">
-      <div class="service">
+      <div class="service reveal">
         <div class="ico">✦</div>
         <h3>Памятники и мемориальные изделия</h3>
-        <p>Памятники из гранита, бронзовые надгробия, портреты, гравировка, ограды, благоустройство мест захоронений. Индивидуальный подход к каждому заказу.</p>
+        <p>Памятники из гранита, бронзовые надгробия, портреты, гравировка, ограды, благоустройство мест захоронений. Индивидуальный подход.</p>
         <br><a href="#pamyatniki" data-page="pamyatniki" class="btn btn-outline" style="padding:9px 20px;font-size:12px">Подробнее →</a>
       </div>
-      <div class="service">
+      <div class="service reveal">
         <div class="ico">❖</div>
         <h3>Художественное литьё</h3>
-        <p>Скульптуры, барельефы, садово-парковое литьё, интерьерные изделия, таблички и номера домов. Из бронзы, чугуна, алюминия — по эскизу или 3D-модели.</p>
+        <p>Скульптуры, барельефы, садово-парковое литьё, интерьерные изделия, таблички. Из бронзы, чугуна, алюминия — по эскизу или 3D-модели.</p>
         <br><a href="#hudozhestvennoe" data-page="hudozhestvennoe" class="btn btn-outline" style="padding:9px 20px;font-size:12px">Подробнее →</a>
       </div>
     </div>
@@ -184,32 +318,49 @@ footer a{color:#d4af37;text-decoration:none}
     <div class="sec">
       <h2>Почему нам доверяют</h2>
       <div class="stats">
-        <div><div class="stat-num">18</div><div class="stat-label">лет опыта</div></div>
-        <div><div class="stat-num">800+</div><div class="stat-label">памятников установлено</div></div>
-        <div><div class="stat-num">100%</div><div class="stat-label">контроль качества</div></div>
-        <div><div class="stat-num">5 лет</div><div class="stat-label">гарантия на работы</div></div>
+        <div class="reveal"><div class="stat-num">18</div><div class="stat-label">лет опыта</div></div>
+        <div class="reveal"><div class="stat-num">800+</div><div class="stat-label">памятников</div></div>
+        <div class="reveal"><div class="stat-num">150+</div><div class="stat-label">скульптур</div></div>
+        <div class="reveal"><div class="stat-num">5</div><div class="stat-label">лет гарантии</div></div>
       </div>
     </div>
   </div>
 
   <div class="sec">
-    <h2>Отзывы</h2>
+    <h2>Отзывы клиентов</h2>
     <div class="grid">
-      <div class="review">
+      <div class="review reveal">
+        <div class="stars">★★★★★</div>
         <p class="review-text">«Заказывали памятник маме. Всё сделали очень тактично, учли каждую деталь. Портрет получился удивительно похожий. Спасибо за чуткость.»</p>
         <div class="review-author">Елена В.</div>
         <div class="review-company">Екатеринбург</div>
       </div>
-      <div class="review">
+      <div class="review reveal">
+        <div class="stars">★★★★★</div>
         <p class="review-text">«Заказали бронзовую скульптуру для парка — результат превзошёл ожидания. Видно, что работают мастера, а не конвейер.»</p>
         <div class="review-author">Администрация г. Нижняя Тура</div>
         <div class="review-company">благоустройство города</div>
       </div>
-      <div class="review">
+      <div class="review reveal">
+        <div class="stars">★★★★★</div>
         <p class="review-text">«Устанавливали памятник на родственника. Сделали в срок, аккуратно, без опозданий. Оградку тоже заказали — всё качественно.»</p>
         <div class="review-author">Андрей К.</div>
         <div class="review-company">Екатеринбург</div>
       </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="promo reveal">
+      <h2>Акция! Скидка 10% на благоустройство захоронений</h2>
+      <p>До конца месяца. Успейте заказать комплексное благоустройство по выгодной цене.</p>
+      <div class="timer" id="timer">
+        <div class="timer-box"><span class="timer-num" id="t-days">00</span><span class="timer-label">дней</span></div>
+        <div class="timer-box"><span class="timer-num" id="t-hours">00</span><span class="timer-label">часов</span></div>
+        <div class="timer-box"><span class="timer-num" id="t-mins">00</span><span class="timer-label">минут</span></div>
+        <div class="timer-box"><span class="timer-num" id="t-secs">00</span><span class="timer-label">секунд</span></div>
+      </div>
+      <a href="#contacts" data-page="contacts" class="btn" style="background:#fff;color:#b85d19">Получить скидку</a>
     </div>
   </div>
 </section>
@@ -224,87 +375,48 @@ footer a{color:#d4af37;text-decoration:none}
 
   <div class="sec">
     <h2>Наши услуги</h2>
-    <p class="lead">Полный цикл — от эскиза до установки. Работаем по Екатеринбургу и Свердловской области, выезжаем в другие регионы.</p>
+    <p class="lead">Полный цикл — от эскиза до установки. Работаем по Екатеринбургу и Свердловской области.</p>
     <div class="grid">
-      <div class="service">
-        <div class="ico">◆</div>
-        <h3>Памятники из гранита</h3>
-        <p>Одинарные, двойные, семейные. Вертикальные и горизонтальные формы. Полировка, фигурная резка, комбинированные материалы.</p>
-      </div>
-      <div class="service">
-        <div class="ico">✦</div>
-        <h3>Бронзовые памятники и элементы</h3>
-        <p>Бронзовые таблички, портреты, кресты, венки, скульптурные композиции. Художественное литьё по индивидуальному эскизу.</p>
-      </div>
-      <div class="service">
-        <div class="ico">✎</div>
-        <h3>Гравировка и портреты</h3>
-        <p>Ручная и машинная гравировка надписей, дат, эпитафий. Фотокерамика и гравированные портреты на камне и металле.</p>
-      </div>
-      <div class="service">
-        <div class="ico">▣</div>
-        <h3>Ограды и цветники</h3>
-        <p>Металлические и гранитные ограды, цветники, столики, лавочки. Кованые элементы и художественное литьё по эскизу.</p>
-      </div>
-      <div class="service">
-        <div class="ico">▲</div>
-        <h3>Установка памятников</h3>
-        <p>Подготовка основания, монтаж на фундамент, выравнивание. Работаем на всех кладбищах Екатеринбурга и области.</p>
-      </div>
-      <div class="service">
-        <div class="ico">❁</div>
-        <h3>Благоустройство захоронений</h3>
-        <p>Укладка плитки, отсыпка щебнем, установка бордюров, уход за местом захоронения. Комплексные решения под ключ.</p>
-      </div>
+      <div class="service reveal"><div class="ico">◆</div><h3>Памятники из гранита</h3><p>Одинарные, двойные, семейные. Вертикальные и горизонтальные формы. Полировка, фигурная резка.</p></div>
+      <div class="service reveal"><div class="ico">✦</div><h3>Бронзовые элементы</h3><p>Бронзовые таблички, портреты, кресты, венки. Художественное литьё по индивидуальному эскизу.</p></div>
+      <div class="service reveal"><div class="ico">✎</div><h3>Гравировка и портреты</h3><p>Ручная и машинная гравировка надписей, дат, эпитафий. Фотокерамика и гравированные портреты.</p></div>
+      <div class="service reveal"><div class="ico">▣</div><h3>Ограды и цветники</h3><p>Металлические и гранитные ограды, цветники, столики, лавочки. Кованые элементы.</p></div>
+      <div class="service reveal"><div class="ico">▲</div><h3>Установка памятников</h3><p>Подготовка основания, монтаж на фундамент, выравнивание. Работаем на всех кладбищах.</p></div>
+      <div class="service reveal"><div class="ico">❁</div><h3>Благоустройство</h3><p>Укладка плитки, отсыпка щебнем, установка бордюров. Комплексные решения под ключ.</p></div>
     </div>
   </div>
 
   <div class="bg-warm">
     <div class="sec">
+      <h2>Примеры работ</h2>
+      <p class="lead">Нажмите на фото, чтобы увеличить</p>
+      <div class="gallery">
+        <div class="gal-item reveal" onclick="openLightbox('images/pamyatnik.jpg')"><img src="images/pamyatnik.jpg" alt="Гранитный памятник" width="600" height="400" loading="lazy"><div class="caption"><h3>Вертикальный памятник</h3><p>Чёрный гранит, бронзовый портрет, гравировка</p></div></div>
+        <div class="gal-item reveal" onclick="openLightbox('images/portret.jpg')"><img src="images/portret.jpg" alt="Бронзовый портрет" width="600" height="400" loading="lazy"><div class="caption"><h3>Бронзовый портрет</h3><p>Художественное литьё, высокая детализация</p></div></div>
+        <div class="gal-item reveal" onclick="openLightbox('images/ograda.jpg')"><img src="images/ograda.jpg" alt="Кованая ограда" width="600" height="400" loading="lazy"><div class="caption"><h3>Кованая ограда</h3><p>Художественная ковка с бронзовыми элементами</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-dark">
+    <div class="sec">
       <h2>Как мы работаем</h2>
       <div class="grid grid-4">
-        <div class="step">
-          <div class="step-num">01</div>
-          <h3>Консультация</h3>
-          <p>Обсуждаем пожелания, помогаем с выбором формы и материала. Выезд на место при необходимости.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">02</div>
-          <h3>Эскиз и расчёт</h3>
-          <p>Готовим макет, согласовываем надписи, портрет, элементы декора. Фиксируем цену.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">03</div>
-          <h3>Изготовление</h3>
-          <p>Обрабатываем камень, выполняем гравировку, отливаем бронзовые элементы. Контроль качества на каждом этапе.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">04</div>
-          <h3>Установка</h3>
-          <p>Монтируем на подготовленное основание. Даём гарантию 5 лет на работы и материалы.</p>
-        </div>
+        <div class="step reveal"><div class="step-num">01</div><h3>Консультация</h3><p>Обсуждаем пожелания, помогаем с выбором. Выезд на место при необходимости.</p></div>
+        <div class="step reveal"><div class="step-num">02</div><h3>Эскиз и расчёт</h3><p>Готовим макет, согласовываем надписи, портрет. Фиксируем цену в договоре.</p></div>
+        <div class="step reveal"><div class="step-num">03</div><h3>Изготовление</h3><p>Обрабатываем камень, выполняем гравировку, отливаем бронзовые элементы.</p></div>
+        <div class="step reveal"><div class="step-num">04</div><h3>Установка</h3><p>Монтируем на подготовленное основание. Даём гарантию 5 лет.</p></div>
       </div>
     </div>
   </div>
 
   <div class="sec">
-    <h2>Примеры работ</h2>
-    <div class="gallery">
-      <div class="gal-item"><h3>Семейный участок</h3><p>Гранит Габбро-Норвегия, двойной памятник, ограда</p></div>
-      <div class="gal-item"><h3>Вертикальный памятник</h3><p>Чёрный гранит, бронзовый портрет, гравировка</p></div>
-      <div class="gal-item"><h3>Бронзовая композиция</h3><p>Индивидуальный заказ, художественное литьё</p></div>
-      <div class="gal-item"><h3>Детский памятник</h3><p>Белый мрамор, ангел, бронзовые элементы</p></div>
-      <div class="gal-item"><h3>Кованая ограда</h3><p>Художественная ковка + гранитные столбы</p></div>
-      <div class="gal-item"><h3>Благоустройство</h3><p>Плитка, бордюры, отсыпка, столик и лавочка</p></div>
-    </div>
-  </div>
-
-  <div class="bg-dark">
-    <div class="sec" style="text-align:center">
-      <h2>Нужна консультация по памятнику?</h2>
-      <p style="max-width:600px;margin:0 auto 25px;color:#a89878;font-family:Arial,sans-serif">Поможем выбрать форму, материал и элементы. Приедем на место, сделаем замеры, подготовим эскиз бесплатно.</p>
-      <a href="#contacts" data-page="contacts" class="btn">Получить консультацию</a>
-    </div>
+    <h2>Частые вопросы</h2>
+    <div class="faq-item"><div class="faq-q">Сколько времени занимает изготовление памятника?</div><div class="faq-a">Стандартный срок — 14–30 дней в зависимости от сложности. Срочные заказы выполняем за 7–10 дней с доплатой 20%.</div></div>
+    <div class="faq-item"><div class="faq-q">Можно ли установить памятник зимой?</div><div class="faq-a">Установка на промёрзший грунт не рекомендуется. Оптимальный сезон — с мая по октябрь. Но изготовление возможно круглый год.</div></div>
+    <div class="faq-item"><div class="faq-q">Даёте ли вы гарантию?</div><div class="faq-a">Да, гарантия 5 лет на все работы и материалы. Если в этот период возникнут проблемы — устраним за свой счёт.</div></div>
+    <div class="faq-item"><div class="faq-q">Есть ли рассрочка?</div><div class="faq-a">Да, предоставляем рассрочку 0% на 3–6 месяцев без участия банка. Первый взнос — от 30%.</div></div>
+    <div class="faq-item"><div class="faq-q">Работаете ли вы с другими городами?</div><div class="faq-a">Да, изготавливаем и отправляем памятники по всей России транспортными компаниями. Установка — только в Свердловской области.</div></div>
   </div>
 </section>
 
@@ -312,84 +424,73 @@ footer a{color:#d4af37;text-decoration:none}
 <section class="page" id="page-hudozhestvennoe">
   <div class="hero">
     <h1>Художественное литьё</h1>
-    <p>Скульптуры, барельефы, садово-парковая пластика, интерьерные изделия, таблички и номера домов. Литьё из бронзы, чугуна и алюминия по индивидуальным эскизам и 3D-моделям.</p>
+    <p>Скульптуры, барельефы, садово-парковая пластика, интерьерные изделия. Литьё из бронзы, чугуна и алюминия по индивидуальным эскизам и 3D-моделям.</p>
     <a href="#contacts" data-page="contacts" class="btn">Обсудить проект</a>
   </div>
 
   <div class="sec">
     <h2>Что мы отливаем</h2>
-    <p class="lead">От небольших табличек до монументальных скульптур. Работаем с частными заказчиками, архитекторами, муниципалитетами и бизнесом.</p>
     <div class="grid">
-      <div class="service">
-        <div class="ico">♞</div>
-        <h3>Скульптуры и бюсты</h3>
-        <p>Портретные бюсты, анималистика, фигурные композиции. Бронза, алюминий. По модели заказчика или с нуля по эскизу.</p>
-      </div>
-      <div class="service">
-        <div class="ico">❖</div>
-        <h3>Барельефы и медали</h3>
-        <p>Стеновые панно, памятные медали, плакетки, корпоративные награды. Высокая детализация, патинирование.</p>
-      </div>
-      <div class="service">
-        <div class="ico">✿</div>
-        <h3>Садово-парковое литьё</h3>
-        <p>Фонтаны, вазоны, скамейки, урны, декоративные элементы. Чугун и бронза с защитным покрытием.</p>
-      </div>
-      <div class="service">
-        <div class="ico">▤</div>
-        <h3>Таблички и номера домов</h3>
-        <p>Адресные таблички из бронзы и чугуна с гравировкой. Долговечные, выразительные, с креплением.</p>
-      </div>
-      <div class="service">
-        <div class="ico">✦</div>
-        <h3>Интерьерное литьё</h3>
-        <p>Каминные принадлежности, подсвечники, ручки для дверей, декоративные элементы для интерьеров.</p>
-      </div>
-      <div class="service">
-        <div class="ico">◈</div>
-        <h3>Реставрация и копии</h3>
-        <p>Восстановление утраченных элементов, изготовление копий исторических изделий по фото и чертежам.</p>
-      </div>
+      <div class="service reveal"><div class="ico">♞</div><h3>Скульптуры и бюсты</h3><p>Портретные бюсты, анималистика, фигурные композиции. Бронза, алюминий.</p></div>
+      <div class="service reveal"><div class="ico">❖</div><h3>Барельефы и медали</h3><p>Стеновые панно, памятные медали, плакетки, корпоративные награды.</p></div>
+      <div class="service reveal"><div class="ico">✿</div><h3>Садово-парковое литьё</h3><p>Фонтаны, вазоны, скамейки, урны, декоративные элементы.</p></div>
+      <div class="service reveal"><div class="ico">▤</div><h3>Таблички и номера домов</h3><p>Адресные таблички из бронзы и чугуна с гравировкой.</p></div>
+      <div class="service reveal"><div class="ico">✦</div><h3>Интерьерное литьё</h3><p>Каминные принадлежности, подсвечники, ручки для дверей.</p></div>
+      <div class="service reveal"><div class="ico">◈</div><h3>Реставрация и копии</h3><p>Восстановление утраченных элементов, изготовление копий по фото.</p></div>
     </div>
   </div>
 
   <div class="bg-warm">
     <div class="sec">
-      <h2>Технологии и материалы</h2>
-      <div class="grid">
-        <div class="service">
-          <h3>Литьё по выплавляемым моделям</h3>
-          <p>Высокая точность, сложная геометрия, минимальная постобработка. Идеально для скульптур и детализированных изделий.</p>
-        </div>
-        <div class="service">
-          <h3>Литьё в песчано-глинистые формы</h3>
-          <p>Для крупных изделий и серийных партий. Чугун, бронза, алюминий — вес до 500 кг.</p>
-        </div>
-        <div class="service">
-          <h3>3D-моделирование</h3>
-          <p>Создаём модель по эскизу, фото или словесному описанию. Согласование с заказчиком до начала литья.</p>
-        </div>
+      <h2>Примеры работ</h2>
+      <div class="gallery">
+        <div class="gal-item reveal" onclick="openLightbox('images/olen.jpg')"><img src="images/olen.jpg" alt="Бронзовая скульптура оленя" width="600" height="400" loading="lazy"><div class="caption"><h3>Скульптура «Олень»</h3><p>Бронза, патина, высота 80 см</p></div></div>
+        <div class="gal-item reveal" onclick="openLightbox('images/barelef.jpg')"><img src="images/barelef.jpg" alt="Бронзовый барельеф" width="600" height="400" loading="lazy"><div class="caption"><h3>Барельеф с орнаментом</h3><p>Бронза, художественное литьё</p></div></div>
+        <div class="gal-item reveal" onclick="openLightbox('images/fontan.jpg')"><img src="images/fontan.jpg" alt="Чугунный фонтан" width="600" height="400" loading="lazy"><div class="caption"><h3>Парковый фонтан</h3><p>Чугун, классический стиль, реставрация</p></div></div>
       </div>
-    </div>
-  </div>
-
-  <div class="sec">
-    <h2>Примеры работ</h2>
-    <div class="gallery">
-      <div class="gal-item"><h3>Скульптура «Олень»</h3><p>Бронза, патина, высота 80 см</p></div>
-      <div class="gal-item"><h3>Барельеф фасада</h3><p>Алюминий, 120×80 см</p></div>
-      <div class="gal-item"><h3>Чугунный фонтан</h3><p>Парковая скульптура, восстановление</p></div>
-      <div class="gal-item"><h3>Корпоративная награда</h3><p>Бронза, серия 50 шт.</p></div>
-      <div class="gal-item"><h3>Адресная табличка</h3><p>Бронза, гравировка, частный дом</p></div>
-      <div class="gal-item"><h3>Каминный гарнитур</h3><p>Чугун, классический орнамент</p></div>
     </div>
   </div>
 
   <div class="bg-dark">
     <div class="sec" style="text-align:center">
       <h2>Есть идея — воплотим в металле</h2>
-      <p style="max-width:600px;margin:0 auto 25px;color:#a89878;font-family:Arial,sans-serif">Пришлите эскиз, фото или просто опишите, что хотите получить. Инженер подготовит 3D-модель и расчёт стоимости.</p>
+      <p style="max-width:600px;margin:0 auto 25px;color:#a89878;font-family:Arial,sans-serif">Пришлите эскиз, фото или просто опишите, что хотите получить. Инженер подготовит 3D-модель и расчёт стоимости бесплатно.</p>
       <a href="#contacts" data-page="contacts" class="btn">Отправить эскиз</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ЦЕНЫ ================= -->
+<section class="page" id="page-price">
+  <div class="hero">
+    <h1>Ориентировочные цены</h1>
+    <p>Точная стоимость рассчитывается индивидуально после консультации. Ниже — базовые цены на популярные позиции.</p>
+  </div>
+
+  <div class="sec">
+    <h2>Памятники</h2>
+    <div class="price-grid">
+      <div class="price-card reveal"><h4>Одинарный памятник</h4><div class="price">от 35 000 ₽</div><p>Гранит, стандартная форма, гравировка ФИО и дат</p></div>
+      <div class="price-card reveal"><h4>Двойной памятник</h4><div class="price">от 65 000 ₽</div><p>Гранит, две секции, гравировка, портрет</p></div>
+      <div class="price-card reveal"><h4>Семейный памятник</h4><div class="price">от 120 000 ₽</div><p>Индивидуальный проект, несколько секций</p></div>
+      <div class="price-card reveal"><h4>Бронзовый портрет</h4><div class="price">от 18 000 ₽</div><p>Художественное литьё по фотографии</p></div>
+      <div class="price-card reveal"><h4>Ограда стандартная</h4><div class="price">от 25 000 ₽</div><p>Металл с элементами ковки, за погонный метр</p></div>
+      <div class="price-card reveal"><h4>Благоустройство</h4><div class="price">от 40 000 ₽</div><p>Плитка, бордюры, отсыпка под ключ</p></div>
+    </div>
+  </div>
+
+  <div class="bg-warm">
+    <div class="sec">
+      <h2>Художественное литьё</h2>
+      <div class="price-grid">
+        <div class="price-card reveal"><h4>Табличка адресная</h4><div class="price">от 3 500 ₽</div><p>Бронза или чугун, гравировка</p></div>
+        <div class="price-card reveal"><h4>Скульптура малая</h4><div class="price">от 25 000 ₽</div><p>Высота до 50 см, бронза</p></div>
+        <div class="price-card reveal"><h4>Скульптура средняя</h4><div class="price">от 80 000 ₽</div><p>Высота 50–100 см, бронза</p></div>
+        <div class="price-card reveal"><h4>Барельеф</h4><div class="price">от 15 000 ₽</div><p>За 1 кв.дм, зависит от сложности</p></div>
+        <div class="price-card reveal"><h4>Фонтан парковый</h4><div class="price">от 150 000 ₽</div><p>Чугун или бронза, под ключ</p></div>
+        <div class="price-card reveal"><h4>3D-модель</h4><div class="price">от 8 000 ₽</div><p>Разработка модели по эскизу</p></div>
+      </div>
+      <p style="text-align:center;margin-top:30px;color:#666;font-family:Arial,sans-serif;font-size:14px">* Точная стоимость рассчитывается после консультации. Выезд замерщика бесплатно.</p>
     </div>
   </div>
 </section>
@@ -414,26 +515,10 @@ footer a{color:#d4af37;text-decoration:none}
     <div class="sec">
       <h2>Наши принципы</h2>
       <div class="grid">
-        <div class="step">
-          <div class="step-num">01</div>
-          <h3>Качество без компромиссов</h3>
-          <p>Используем только проверенные материалы: гранит из Карелии и Украины, бронзу по ГОСТ, чугун высоких марок.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">02</div>
-          <h3>Тактичность и уважение</h3>
-          <p>В мемориальной работе особенно важно слышать заказчика. Мы работаем деликатно, без давления и спешки.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">03</div>
-          <h3>Прозрачная цена</h3>
-          <p>Фиксируем стоимость в договоре. Никаких доплат «по ходу работы» — только согласованные изменения.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">04</div>
-          <h3>Гарантия 5 лет</h3>
-          <p>Отвечаем за свои работы. Если что-то пойдёт не так — устраним за свой счёт.</p>
-        </div>
+        <div class="step reveal"><div class="step-num">01</div><h3>Качество без компромиссов</h3><p>Используем только проверенные материалы: гранит из Карелии, бронзу по ГОСТ, чугун высоких марок.</p></div>
+        <div class="step reveal"><div class="step-num">02</div><h3>Тактичность и уважение</h3><p>В мемориальной работе особенно важно слышать заказчика. Мы работаем деликатно, без давления.</p></div>
+        <div class="step reveal"><div class="step-num">03</div><h3>Прозрачная цена</h3><p>Фиксируем стоимость в договоре. Никаких доплат «по ходу работы» — только согласованные изменения.</p></div>
+        <div class="step reveal"><div class="step-num">04</div><h3>Гарантия 5 лет</h3><p>Отвечаем за свои работы. Если что-то пойдёт не так — устраним за свой счёт.</p></div>
       </div>
     </div>
   </div>
@@ -441,10 +526,10 @@ footer a{color:#d4af37;text-decoration:none}
   <div class="sec">
     <h2>Цифры</h2>
     <div class="stats">
-      <div><div class="stat-num">18</div><div class="stat-label">лет на рынке</div></div>
-      <div><div class="stat-num">800+</div><div class="stat-label">установленных памятников</div></div>
-      <div><div class="stat-num">150+</div><div class="stat-label">скульптур и изделий</div></div>
-      <div><div class="stat-num">12</div><div class="stat-label">мастеров в команде</div></div>
+      <div class="reveal"><div class="stat-num">18</div><div class="stat-label">лет на рынке</div></div>
+      <div class="reveal"><div class="stat-num">800+</div><div class="stat-label">установленных памятников</div></div>
+      <div class="reveal"><div class="stat-num">150+</div><div class="stat-label">скульптур и изделий</div></div>
+      <div class="reveal"><div class="stat-num">12</div><div class="stat-label">мастеров в команде</div></div>
     </div>
   </div>
 </section>
@@ -463,27 +548,34 @@ footer a{color:#d4af37;text-decoration:none}
           <h3>Мастерская</h3>
           <p><b>Адрес:</b> г. Екатеринбург, ул. Варшавская, 26</p>
           <p><b>Телефон:</b> <a href="tel:+79221828076">+7 (922) 182-80-76</a></p>
-          <p><b>Email:</b> <a href="mailto:info@urallityo.ru">info@urallityo.ru</a></p>
+          <p><b>Email:</b> <a href="mailto:maf27@mail.ru">maf27@mail.ru</a></p>
           <p><b>Режим работы:</b><br>Пн–Пт: 09:00–18:00<br>Сб: 10:00–15:00<br>Вс: выходной</p>
         </div>
-        <div class="contact-block" style="margin-top:20px">
+        <div class="contact-block">
           <h3>Как добраться</h3>
           <p style="font-family:Arial,sans-serif;font-size:14px">От метро «Ботаническая» — 10 минут на транспорте. Есть парковка для клиентов. При заказе памятника — бесплатный выезд замерщика по Екатеринбургу.</p>
+          <iframe class="map-frame" src="https://yandex.ru/map-widget/v1/?ll=60.6122,56.8389&z=16&pt=60.6122,56.8389,pm2rdm" allowfullscreen loading="lazy"></iframe>
         </div>
       </div>
 
-      <form class="form" id="orderForm">
+      <form class="form" id="orderForm" action="https://formsubmit.co/maf27@mail.ru" method="POST">
+        <input type="hidden" name="_subject" value="Новая заявка с сайта Урал Литьё">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://urallityo.ru/#contacts">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
         <h3 style="margin:0 0 10px;color:#2a2a2a;text-align:center">Оставить заявку</h3>
         <p style="text-align:center;color:#888;font-family:Arial,sans-serif;font-size:13px;margin:0 0 15px">Перезвоним в течение 2 часов</p>
 
         <label for="name">Ваше имя *</label>
-        <input id="name" name="name" type="text" placeholder="Иван Петров" required>
+        <input id="name" name="Имя" type="text" placeholder="Иван Петров" required minlength="2">
 
         <label for="phone">Телефон *</label>
-        <input id="phone" name="phone" type="tel" placeholder="+7 (999) 000-00-00" pattern="[\+\d\s\(\)\-]{10,18}" required>
+        <input id="phone" name="Телефон" type="tel" placeholder="+7 (___) ___-__-__" required>
 
         <label for="topic">Что вас интересует?</label>
-        <select id="topic" name="topic">
+        <select id="topic" name="Тема">
           <option>Изготовление памятника</option>
           <option>Установка / благоустройство</option>
           <option>Художественное литьё</option>
@@ -492,10 +584,10 @@ footer a{color:#d4af37;text-decoration:none}
         </select>
 
         <label for="desc">Комментарий</label>
-        <textarea id="desc" name="desc" rows="3" placeholder="Кратко опишите задачу"></textarea>
+        <textarea id="desc" name="Комментарий" rows="3" placeholder="Кратко опишите задачу"></textarea>
 
-        <button type="submit" class="btn btn-full" style="width:100%">Отправить заявку</button>
-        <p style="font-size:11px;color:#999;text-align:center;margin:14px 0 0;font-family:Arial,sans-serif">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных</p>
+        <button type="submit" class="btn btn-full">Отправить заявку</button>
+        <p class="form-note">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных</p>
       </form>
     </div>
   </div>
@@ -503,59 +595,201 @@ footer a{color:#d4af37;text-decoration:none}
 
 </main>
 
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">×</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<!-- WhatsApp виджет -->
+<a href="https://wa.me/79221828076?text=Здравствуйте!%20Хочу%20узнать%20подробнее%20о%20ваших%20услугах" class="wa-widget" target="_blank" aria-label="Написать в WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<!-- Кнопка наверх -->
+<button class="to-top" id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Наверх">↑</button>
+
+<!-- Cookie -->
+<div class="cookie" id="cookie">
+  <span>Мы используем cookies для улучшения работы сайта. Продолжая пользоваться сайтом, вы соглашаетесь с этим.</span>
+  <button onclick="acceptCookie()">Принять</button>
+</div>
+
+<!-- Футер -->
 <footer>
-  © 2026 Мастерская «Урал Литьё» · Екатеринбург · <a href="tel:+79221828076">+7 (922) 182-80-76</a>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Урал Литьё</h4>
+      <p style="color:#888;font-size:13px;line-height:1.6">Мастерская памятников и художественного литья в Екатеринбурге. Работаем с 2008 года.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Разделы</h4>
+      <a href="#home" data-page="home">Главная</a>
+      <a href="#pamyatniki" data-page="pamyatniki">Памятники</a>
+      <a href="#hudozhestvennoe" data-page="hudozhestvennoe">Художественное литьё</a>
+      <a href="#price" data-page="price">Цены</a>
+      <a href="#about" data-page="about">О нас</a>
+      <a href="#contacts" data-page="contacts">Контакты</a>
+    </div>
+    <div class="footer-col">
+      <h4>Контакты</h4>
+      <a href="tel:+79221828076">+7 (922) 182-80-76</a>
+      <a href="mailto:maf27@mail.ru">maf27@mail.ru</a>
+      <a href="#">г. Екатеринбург, ул. Варшавская, 26</a>
+      <a href="#">Пн–Пт: 09:00–18:00</a>
+      <a href="#">Сб: 10:00–15:00</a>
+    </div>
+    <div class="footer-col">
+      <h4>Соцсети</h4>
+      <a href="#">ВКонтакте</a>
+      <a href="#">Telegram</a>
+      <a href="#">WhatsApp</a>
+      <a href="#">Одноклассники</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 Мастерская «Урал Литьё» · Все права защищены · <a href="#" style="color:#d4af37">Политика конфиденциальности</a>
+  </div>
 </footer>
 
-<div class="toast" id="toast">Заявка отправлена! Мы перезвоним в ближайшее время.</div>
+<div class="toast" id="toast"></div>
 
 <script>
-// Роутинг по хэшу
-const pages = document.querySelectorAll('.page');
-const links = document.querySelectorAll('[data-page]');
-const menu = document.getElementById('menu');
+// Прелоадер
+window.addEventListener('load',()=>{
+  setTimeout(()=>document.getElementById('preloader').classList.add('hide'),400);
+});
+
+// Прогресс-бар
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const pct=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100;
+  document.getElementById('progressBar').style.width=pct+'%';
+  document.getElementById('toTop').classList.toggle('show',h.scrollTop>400);
+});
+
+// Роутинг
+const pages=document.querySelectorAll('.page');
+const links=document.querySelectorAll('[data-page]');
+const menu=document.getElementById('menu');
+const burger=document.getElementById('burger');
 
 function showPage(id){
-  pages.forEach(p=>p.classList.toggle('active', p.id === 'page-'+id));
-  links.forEach(l=>l.classList.toggle('active', l.dataset.page === id));
-  window.scrollTo({top:0, behavior:'instant'});
-  if(menu.classList.contains('open')) menu.classList.remove('open');
+  pages.forEach(p=>p.classList.toggle('active',p.id==='page-'+id));
+  links.forEach(l=>l.classList.toggle('active',l.dataset.page===id));
+  window.scrollTo({top:0,behavior:'instant'});
+  menu.classList.remove('open');
+  burger.classList.remove('open');
+  // Повторно запускаем reveal-анимации
+  setTimeout(initReveal,100);
 }
 
 links.forEach(l=>{
-  l.addEventListener('click', e=>{
+  l.addEventListener('click',e=>{
     e.preventDefault();
-    const id = l.dataset.page;
-    history.pushState(null, '', '#'+id);
+    const id=l.dataset.page;
+    history.pushState(null,'','#'+id);
     showPage(id);
   });
 });
 
-window.addEventListener('popstate', ()=>{
-  const id = location.hash.replace('#','') || 'home';
-  showPage(id);
+window.addEventListener('popstate',()=>{
+  showPage(location.hash.replace('#','')||'home');
 });
 
-// Инициализация
-const initId = location.hash.replace('#','') || 'home';
-showPage(initId);
+burger.addEventListener('click',()=>{
+  menu.classList.toggle('open');
+  burger.classList.toggle('open');
+});
 
-// Форма
-document.getElementById('orderForm').addEventListener('submit', function(e){
-  e.preventDefault();
-  const data = {
-    name: this.name.value.trim(),
-    phone: this.phone.value.trim(),
-    topic: this.topic.value,
-    desc: this.desc.value.trim()
-  };
-  console.log('Заявка:', data);
-  // TODO: сюда можно вставить отправку в Telegram или на почту
+showPage(location.hash.replace('#','')||'home');
 
-  this.reset();
-  const toast = document.getElementById('toast');
+// Lightbox
+function openLightbox(src){
+  document.getElementById('lightbox-img').src=src;
+  document.getElementById('lightbox').classList.add('show');
+  document.body.style.overflow='hidden';
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('show');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
+
+// FAQ
+document.querySelectorAll('.faq-item').forEach(item=>{
+  item.querySelector('.faq-q').addEventListener('click',()=>{
+    item.classList.toggle('open');
+  });
+});
+
+// Reveal-анимации
+function initReveal(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
+  },{threshold:0.1});
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el=>obs.observe(el));
+}
+initReveal();
+
+// Маска телефона
+const phoneInput=document.getElementById('phone');
+if(phoneInput){
+  phoneInput.addEventListener('input',e=>{
+    let v=e.target.value.replace(/\D/g,'');
+    if(v.startsWith('8'))v='7'+v.slice(1);
+    if(!v.startsWith('7'))v='7'+v;
+    v=v.slice(0,11);
+    let f='+7';
+    if(v.length>1)f+=' ('+v.slice(1,4);
+    if(v.length>=4)f+=') '+v.slice(4,7);
+    if(v.length>=7)f+='-'+v.slice(7,9);
+    if(v.length>=9)f+='-'+v.slice(9,11);
+    e.target.value=f;
+  });
+}
+
+// Таймер акции (до конца текущего месяца)
+function updateTimer(){
+  const now=new Date();
+  const end=new Date(now.getFullYear(),now.getMonth()+1,0,23,59,59);
+  const diff=end-now;
+  if(diff<=0)return;
+  const d=Math.floor(diff/86400000);
+  const h=Math.floor((diff%86400000)/3600000);
+  const m=Math.floor((diff%3600000)/60000);
+  const s=Math.floor((diff%60000)/1000);
+  const el=id=>document.getElementById(id);
+  if(el('t-days'))el('t-days').textContent=String(d).padStart(2,'0');
+  if(el('t-hours'))el('t-hours').textContent=String(h).padStart(2,'0');
+  if(el('t-mins'))el('t-mins').textContent=String(m).padStart(2,'0');
+  if(el('t-secs'))el('t-secs').textContent=String(s).padStart(2,'0');
+}
+updateTimer();
+setInterval(updateTimer,1000);
+
+// Cookie
+function acceptCookie(){
+  document.getElementById('cookie').classList.remove('show');
+  localStorage.setItem('cookieAccepted','1');
+}
+if(!localStorage.getItem('cookieAccepted')){
+  setTimeout(()=>document.getElementById('cookie').classList.add('show'),2000);
+}
+
+// Форма (доп. защита + toast)
+document.getElementById('orderForm').addEventListener('submit',function(e){
+  const honey=this.querySelector('[name="_honey"]');
+  if(honey&&honey.value.trim()!==''){
+    e.preventDefault();
+    return;
+  }
+  // Показываем toast перед отправкой
+  const toast=document.getElementById('toast');
+  toast.textContent='Заявка отправляется...';
+  toast.style.background='#2a7a3a';
   toast.classList.add('show');
-  setTimeout(()=>toast.classList.remove('show'), 3500);
+  setTimeout(()=>toast.classList.remove('show'),2000);
 });
 </script>
 
