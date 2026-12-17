@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0e0e0e">
 <title>Урал Литьё — бронзовые памятники от 2 000 000 ₽ в Екатеринбурге</title>
 <meta name="description" content="Мастерская «Урал Литьё» — бронзовые памятники от 2 000 000 ₽, корпоративная сувенирная продукция из бронзы от 40 000 ₽. Собственное производство в Екатеринбурге с 2008 года.">
-<meta name="keywords" content="бронзовые памятники, литьё из бронзы, сувенирная продукция, Екатеринбург, памятники из бронзы">
+<meta name="keywords" content="бронзовые памятники, литьё из бронзы, сувенирная продукция, Екатеринбург">
 <meta property="og:title" content="Урал Литьё — бронзовые памятники от 2 000 000 ₽">
 <meta property="og:description" content="Мастерская полного цикла. Бронзовые памятники от 2 000 000 ₽. Сувенирная продукция от 40 000 ₽.">
 <meta property="og:type" content="website">
@@ -31,88 +31,113 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Georgia,'Times New Roman',serif;color:#d8cdb5;line-height:1.6;background:#0e0e0e;overflow-x:hidden;cursor:default}
-a{color:inherit;text-decoration:none}
+body{font-family:Georgia,'Times New Roman',serif;color:#d8cdb5;line-height:1.6;background:#0e0e0e;overflow-x:hidden;cursor:none}
+@media(max-width:768px){body{cursor:auto}}
+a{color:inherit;text-decoration:none;cursor:none}
 img{max-width:100%;height:auto;display:block}
-button{font-family:inherit;cursor:pointer;border:none;background:none}
+button{font-family:inherit;cursor:none;border:none;background:none}
+@media(max-width:768px){a,button{cursor:auto}}
 
-/* Кастомный курсор */
-.cursor{position:fixed;width:20px;height:20px;border:1px solid #b8860b;border-radius:50%;pointer-events:none;z-index:9998;transition:transform .15s,opacity .15s;mix-blend-mode:difference}
-.cursor-dot{position:fixed;width:4px;height:4px;background:#b8860b;border-radius:50%;pointer-events:none;z-index:9998}
-@media(max-width:768px){.cursor,.cursor-dot{display:none}}
+/* ===== КАСТОМНЫЙ КУРСОР ===== */
+.cursor{position:fixed;width:30px;height:30px;border:1px solid #b8860b;border-radius:50%;pointer-events:none;z-index:9999;transition:transform .15s,width .3s,height .3s,border-color .3s,background .3s;mix-blend-mode:difference;transform:translate(-50%,-50%)}
+.cursor-dot{position:fixed;width:6px;height:6px;background:#d4af37;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s}
+.cursor-trail{position:fixed;width:8px;height:8px;background:rgba(184,134,11,.6);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:opacity .5s}
+.cursor.hover{width:60px;height:60px;background:rgba(212,175,55,.15);border-color:#d4af37}
+.cursor.click{width:20px;height:20px;background:rgba(212,175,55,.4)}
+@media(max-width:768px){.cursor,.cursor-dot,.cursor-trail{display:none}}
 
-/* Прелоадер */
-.preloader{position:fixed;inset:0;background:#0e0e0e;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s}
+/* ===== ПРЕЛОАДЕР ===== */
+.preloader{position:fixed;inset:0;background:#0e0e0e;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1s}
 .preloader.hide{opacity:0;pointer-events:none}
-.preloader-logo{color:#b8860b;font-size:36px;letter-spacing:6px;animation:pulse 1.6s infinite;margin-bottom:20px}
-.preloader-bar{width:200px;height:2px;background:#1a1a1a;overflow:hidden;border-radius:2px}
-.preloader-bar-inner{height:100%;background:linear-gradient(90deg,#b8860b,#d4af37);width:0;animation:load 2s ease forwards}
+.preloader-logo{color:#b8860b;font-size:42px;letter-spacing:8px;animation:pulse 1.6s infinite;margin-bottom:30px;font-weight:bold}
+.preloader-bar{width:240px;height:2px;background:#1a1a1a;overflow:hidden;border-radius:2px}
+.preloader-bar-inner{height:100%;background:linear-gradient(90deg,#b8860b,#d4af37,#b8860b);width:0;animation:load 2s ease forwards}
+.preloader-percent{color:#6a5a3a;font-family:Arial,sans-serif;font-size:12px;margin-top:15px;letter-spacing:2px}
 @keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
 @keyframes load{to{width:100%}}
 
-/* Частицы */
+/* ===== ЧАСТИЦЫ ===== */
 #particles{position:fixed;inset:0;z-index:0;pointer-events:none}
 
-/* Прогресс-бар */
+/* ===== ПРОГРЕСС-БАР ===== */
 .progress-bar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,#b8860b,#d4af37,#b8860b);width:0;z-index:999;transition:width .1s}
+.page-progress{position:fixed;top:2px;left:0;height:1px;background:rgba(212,175,55,.3);width:0;z-index:998;transition:width .5s}
 
-/* Верхняя панель */
+/* ===== TOPBAR ===== */
 .topbar{background:#0a0a0a;color:#8a7a5a;padding:10px 20px;font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:Arial,sans-serif;letter-spacing:.5px;border-bottom:1px solid #1a1a1a;position:relative;z-index:10}
 .topbar a{color:#b8860b;transition:color .2s}
 .topbar a:hover{color:#d4af37}
 .online-dot{display:inline-block;width:7px;height:7px;background:#4caf50;border-radius:50%;margin-right:6px;animation:blink 2s infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
 .online-count{color:#4caf50;font-weight:bold}
+.sound-toggle{background:none;color:#8a7a5a;font-size:14px;cursor:none;padding:2px 8px;border:1px solid #2a2a2a;border-radius:2px;transition:all .2s}
+.sound-toggle:hover{color:#d4af37;border-color:#b8860b}
+.sound-toggle.active{color:#d4af37;border-color:#b8860b}
 
-/* Навигация */
+/* ===== НАВИГАЦИЯ ===== */
 header.nav{background:rgba(14,14,14,.97);backdrop-filter:blur(12px);padding:0 20px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.5);transition:all .3s}
+header.nav.scrolled{padding:0;box-shadow:0 4px 20px rgba(0,0,0,.8)}
 .nav-wrap{max-width:1300px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.logo{font-size:22px;font-weight:bold;color:#e8d9b8;padding:18px 0;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:color .3s}
-.logo:hover{color:#b8860b}
+.logo{font-size:22px;font-weight:bold;color:#e8d9b8;padding:18px 0;letter-spacing:2px;text-transform:uppercase;cursor:none;transition:all .3s;position:relative}
+.logo:hover{color:#b8860b;transform:scale(1.03)}
 .logo span{color:#b8860b}
+.logo::after{content:"";position:absolute;bottom:15px;left:0;width:0;height:1px;background:#b8860b;transition:width .4s}
+.logo:hover::after{width:100%}
 nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap}
-nav a{display:block;padding:20px 18px;color:#a89878;text-decoration:none;font-family:Arial,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:1.5px;transition:all .25s;border-bottom:2px solid transparent;position:relative}
+nav a{display:block;padding:20px 18px;color:#a89878;text-decoration:none;font-family:Arial,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:1.5px;transition:all .25s;position:relative}
+nav a::before{content:"";position:absolute;top:50%;left:50%;width:0;height:100%;background:rgba(184,134,11,.05);transition:all .3s;transform:translate(-50%,-50%)}
+nav a:hover::before{width:100%}
 nav a::after{content:"";position:absolute;bottom:0;left:50%;width:0;height:2px;background:#b8860b;transition:all .3s;transform:translateX(-50%)}
-nav a:hover::after,nav a.active::after{width:100%}
+nav a:hover::after,nav a.active::after{width:80%}
 nav a:hover,nav a.active{color:#d4af37}
 .burger{display:none;background:none;color:#b8860b;font-size:28px;padding:10px;transition:transform .3s}
 .burger.open{transform:rotate(90deg)}
 
-/* Breadcrumbs */
+/* ===== BREADCRUMBS ===== */
 .breadcrumbs{max-width:1300px;margin:0 auto;padding:15px 20px;font-family:Arial,sans-serif;font-size:12px;color:#6a5a3a;position:relative;z-index:5}
 .breadcrumbs a{color:#8a7a5a;transition:color .2s}
 .breadcrumbs a:hover{color:#b8860b}
-.breadcrumbs span{margin:0 8px}
+.breadcrumbs span{margin:0 8px;color:#3a2a1a}
 
-/* Страницы */
+/* ===== СТРАНИЦЫ ===== */
 .page{display:none;animation:fade .6s ease;position:relative;z-index:1}
 .page.active{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 
-/* Hero */
+/* ===== HERO ===== */
 .hero{background:linear-gradient(rgba(10,10,10,.85),rgba(10,10,10,.95)),repeating-linear-gradient(45deg,#0e0e0e,#0e0e0e 2px,#141414 2px,#141414 4px);color:#e8d9b8;padding:140px 20px;text-align:center;position:relative;overflow:hidden;border-bottom:1px solid #1a1a1a}
 .hero::before{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(184,134,11,.08) 0%,transparent 70%);animation:rotate 40s linear infinite}
+.hero::after{content:"";position:absolute;bottom:0;left:0;width:100%;height:100px;background:linear-gradient(to top,#0e0e0e,transparent);pointer-events:none}
 @keyframes rotate{to{transform:rotate(360deg)}}
-.hero h1{font-size:56px;margin:0 0 20px;color:#fff;font-weight:normal;letter-spacing:2px;position:relative;text-transform:uppercase;min-height:1.2em}
-.hero h1 span{color:#b8860b}
-.typewriter{display:inline-block;border-right:2px solid #b8860b;animation:caret 1s infinite}
+.hero h1{font-size:56px;margin:0 0 20px;color:#fff;font-weight:normal;letter-spacing:2px;position:relative;text-transform:uppercase;min-height:1.3em;line-height:1.2}
+.hero h1 span{color:#b8860b;position:relative;display:inline-block}
+.typewriter{display:inline-block;border-right:2px solid #b8860b;animation:caret 1s infinite;padding-right:5px}
 @keyframes caret{50%{border-color:transparent}}
-.hero p{max-width:720px;margin:0 auto 35px;font-size:19px;color:#a89878;position:relative;font-style:italic}
-.hero-sub{font-size:12px;color:#6a5a3a;font-family:Arial,sans-serif;margin-top:20px;position:relative;letter-spacing:2px;text-transform:uppercase}
-.hero-cta{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;position:relative}
+.hero p{max-width:720px;margin:0 auto 35px;font-size:19px;color:#a89878;position:relative;font-style:italic;z-index:2}
+.hero-sub{font-size:12px;color:#6a5a3a;font-family:Arial,sans-serif;margin-top:20px;position:relative;letter-spacing:2px;text-transform:uppercase;z-index:2}
+.hero-cta{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2}
+.hero-3d{position:absolute;inset:0;pointer-events:none}
+.hero-3d .shape{position:absolute;border:1px solid rgba(184,134,11,.2);animation:float 6s infinite ease-in-out}
+.hero-3d .shape.s1{width:100px;height:100px;top:20%;left:10%;animation-delay:0s;border-radius:50%}
+.hero-3d .shape.s2{width:60px;height:60px;top:60%;left:5%;animation-delay:1s}
+.hero-3d .shape.s3{width:80px;height:80px;top:30%;right:10%;animation-delay:2s;border-radius:50%}
+.hero-3d .shape.s4{width:120px;height:120px;top:70%;right:15%;animation-delay:3s}
+.hero-3d .shape.s5{width:40px;height:40px;top:15%;left:40%;animation-delay:1.5s;border-radius:50%}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-30px) rotate(180deg)}}
 
-/* Секции */
+/* ===== СЕКЦИИ ===== */
 .sec{max-width:1200px;margin:0 auto;padding:90px 20px;position:relative}
-.sec h2{text-align:center;font-size:36px;margin:0 0 20px;color:#e8d9b8;font-weight:normal;letter-spacing:2px;text-transform:uppercase}
+.sec h2{text-align:center;font-size:36px;margin:0 0 20px;color:#e8d9b8;font-weight:normal;letter-spacing:2px;text-transform:uppercase;position:relative}
 .sec h2::after{content:"";display:block;width:60px;height:1px;background:#b8860b;margin:20px auto 0}
 .sec .lead{text-align:center;max-width:720px;margin:0 auto 50px;color:#8a7a5a;font-family:Arial,sans-serif;font-size:15px;line-height:1.8}
 .bg-dark{background:#0a0a0a;border-top:1px solid #1a1a1a;border-bottom:1px solid #1a1a1a}
 .bg-warm{background:#12100d;border-top:1px solid #1a1a1a;border-bottom:1px solid #1a1a1a}
+.bg-gradient{background:linear-gradient(135deg,#0e0e0e 0%,#1a1410 50%,#0e0e0e 100%);border-top:1px solid #1a1a1a;border-bottom:1px solid #1a1a1a}
 
-/* Кнопки */
-.btn{display:inline-block;background:#b8860b;color:#0e0e0e;padding:16px 36px;text-decoration:none;font-family:Arial,sans-serif;font-weight:bold;font-size:12px;text-transform:uppercase;letter-spacing:2px;border:none;cursor:pointer;border-radius:0;transition:all .3s;position:relative;overflow:hidden}
+/* ===== КНОПКИ ===== */
+.btn{display:inline-block;background:#b8860b;color:#0e0e0e;padding:16px 36px;text-decoration:none;font-family:Arial,sans-serif;font-weight:bold;font-size:12px;text-transform:uppercase;letter-spacing:2px;border:none;cursor:none;border-radius:0;transition:all .3s;position:relative;overflow:hidden}
 .btn::before{content:"";position:absolute;top:50%;left:50%;width:0;height:0;background:rgba(255,255,255,.2);border-radius:50%;transform:translate(-50%,-50%);transition:width .6s,height .6s}
-.btn:hover::before{width:300px;height:300px}
+.btn:hover::before{width:400px;height:400px}
 .btn:hover{background:#d4af37;transform:translateY(-2px);box-shadow:0 8px 24px rgba(184,134,11,.4)}
 .btn-outline{background:transparent;color:#b8860b;border:1px solid #b8860b}
 .btn-outline::before{background:rgba(184,134,11,.1)}
@@ -120,66 +145,89 @@ nav a:hover,nav a.active{color:#d4af37}
 .btn-full{width:100%}
 .btn-pulse{animation:btnPulse 2s infinite}
 @keyframes btnPulse{0%,100%{box-shadow:0 0 0 0 rgba(184,134,11,.4)}50%{box-shadow:0 0 0 15px rgba(184,134,11,0)}}
+.btn-magnetic{transition:transform .2s}
 
-/* Сетки */
+/* ===== СЕТКИ ===== */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:30px}
 .grid-4{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:40px}
 
-/* Карточки */
-.service{background:#141414;border:1px solid #1e1e1e;padding:40px 30px;transition:all .4s;position:relative;overflow:hidden;cursor:pointer}
+/* ===== КАРТОЧКИ ===== */
+.service{background:#141414;border:1px solid #1e1e1e;padding:40px 30px;transition:all .4s;position:relative;overflow:hidden;cursor:none;transform-style:preserve-3d}
 .service::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,#b8860b,transparent);transform:translateX(-100%);transition:transform .6s}
 .service::after{content:"→";position:absolute;bottom:30px;right:30px;color:#b8860b;font-size:20px;opacity:0;transform:translateX(-10px);transition:all .3s}
 .service:hover{border-color:#b8860b;transform:translateY(-6px);box-shadow:0 16px 48px rgba(0,0,0,.5)}
 .service:hover::before{transform:translateX(100%)}
 .service:hover::after{opacity:1;transform:translateX(0)}
-.service .ico{width:56px;height:56px;background:linear-gradient(135deg,#b8860b,#d4af37);color:#0e0e0e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:20px;font-weight:bold;transition:transform .3s}
+.service .ico{width:56px;height:56px;background:linear-gradient(135deg,#b8860b,#d4af37);color:#0e0e0e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:20px;font-weight:bold;transition:transform .5s}
 .service:hover .ico{transform:rotate(360deg) scale(1.1)}
 .service h3{margin:0 0 12px;color:#e8d9b8;font-size:20px;letter-spacing:1px}
 .service p{margin:0;color:#8a7a5a;font-family:Arial,sans-serif;font-size:14px;line-height:1.7}
 .service .price{display:block;margin-top:15px;color:#b8860b;font-size:14px;font-family:Arial,sans-serif;letter-spacing:1px;font-weight:bold}
 
-/* Галерея */
+/* ===== ГАЛЕРЕЯ ===== */
 .gallery-filters{display:flex;justify-content:center;gap:10px;margin-bottom:30px;flex-wrap:wrap}
-.filter-btn{padding:10px 20px;background:#141414;border:1px solid #1e1e1e;color:#8a7a5a;font-family:Arial,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:1px;cursor:pointer;transition:all .3s}
+.filter-btn{padding:10px 22px;background:#141414;border:1px solid #1e1e1e;color:#8a7a5a;font-family:Arial,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:1px;cursor:none;transition:all .3s;position:relative;overflow:hidden}
+.filter-btn::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(184,134,11,.2),transparent);transition:left .5s}
+.filter-btn:hover::before{left:100%}
 .filter-btn:hover,.filter-btn.active{background:#b8860b;color:#0e0e0e;border-color:#b8860b}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
-.gal-item{background:#141414;border:1px solid #1e1e1e;overflow:hidden;transition:all .4s;cursor:pointer;position:relative}
-.gal-item.hidden{display:none}
+.gal-item{background:#141414;border:1px solid #1e1e1e;overflow:hidden;transition:all .4s;cursor:none;position:relative;transform-style:preserve-3d}
+.gal-item.hidden{display:none;opacity:0;transform:scale(.8)}
+.gal-item.showing{opacity:1;transform:scale(1)}
 .gal-item::before{content:"🔍";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);font-size:40px;color:#b8860b;z-index:2;transition:transform .3s;opacity:0}
 .gal-item:hover::before{transform:translate(-50%,-50%) scale(1);opacity:1}
 .gal-item:hover{border-color:#b8860b;transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.5)}
 .gal-item img{width:100%;height:280px;object-fit:cover;transition:transform .6s;filter:grayscale(20%)}
 .gal-item:hover img{transform:scale(1.08);filter:grayscale(0)}
-.gal-item .caption{padding:22px 24px}
+.gal-item .caption{padding:22px 24px;position:relative}
 .gal-item h3{color:#e8d9b8;margin:0 0 6px;font-size:17px;letter-spacing:1px}
 .gal-item p{margin:0;color:#8a7a5a;font-size:13px;font-family:Arial,sans-serif}
+.gal-item .vote-btn{position:absolute;top:15px;right:15px;background:rgba(14,14,14,.8);border:1px solid #b8860b;color:#b8860b;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .2s;cursor:none}
+.gal-item .vote-btn:hover{background:#b8860b;color:#0e0e0e}
+.gal-item .vote-btn.voted{background:#b8860b;color:#0e0e0e}
+.gal-item .vote-count{position:absolute;top:15px;left:15px;background:rgba(14,14,14,.8);color:#d4af37;padding:4px 10px;border-radius:10px;font-size:11px;font-family:Arial,sans-serif}
 
-/* Lightbox */
+/* ===== LIGHTBOX ===== */
 .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.97);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px}
 .lightbox.show{display:flex;animation:fade .3s}
 .lightbox img{max-width:90%;max-height:90vh;border:1px solid #b8860b;box-shadow:0 0 60px rgba(184,134,11,.2)}
-.lightbox-close{position:absolute;top:20px;right:30px;color:#b8860b;font-size:44px;cursor:pointer;background:none;border:none;transition:color .2s}
-.lightbox-close:hover{color:#d4af37}
-.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(184,134,11,.2);color:#b8860b;width:50px;height:50px;border-radius:50%;font-size:24px;cursor:pointer;transition:all .3s}
+.lightbox-close{position:absolute;top:20px;right:30px;color:#b8860b;font-size:44px;cursor:none;background:none;border:none;transition:color .2s,transform .3s}
+.lightbox-close:hover{color:#d4af37;transform:rotate(90deg)}
+.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(184,134,11,.2);color:#b8860b;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:none;transition:all .3s;font-size:18px;border:none}
 .lightbox-nav:hover{background:#b8860b;color:#0e0e0e}
 .lightbox-prev{left:20px}
 .lightbox-next{right:20px}
+.lightbox-counter{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);color:#b8860b;font-family:Arial,sans-serif;font-size:13px;letter-spacing:2px}
 
-/* Этапы */
+/* ===== 360 ПРОСМОТР ===== */
+.viewer-360{background:#141414;border:1px solid #1e1e1e;padding:30px;max-width:600px;margin:0 auto;position:relative}
+.viewer-360 h3{text-align:center;color:#e8d9b8;margin-bottom:20px;letter-spacing:1px}
+.viewer-canvas{width:100%;height:400px;background:#0a0a0a;border:1px solid #2a2a2a;position:relative;overflow:hidden;cursor:grab}
+.viewer-canvas:active{cursor:grabbing}
+.viewer-object{position:absolute;top:50%;left:50%;transform-style:preserve-3d;transition:transform .1s linear}
+.viewer-controls{display:flex;justify-content:space-between;align-items:center;margin-top:15px;padding:10px;background:#0a0a0a}
+.viewer-controls input{flex:1;margin:0 15px;accent-color:#b8860b}
+.viewer-hint{text-align:center;color:#6a5a3a;font-family:Arial,sans-serif;font-size:12px;margin-top:10px;letter-spacing:1px}
+
+/* ===== ЭТАПЫ ===== */
 .step{background:#141414;padding:32px;border:1px solid #1e1e1e;transition:all .3s;position:relative}
 .step:hover{border-color:#b8860b;transform:translateX(5px)}
 .step-num{color:#b8860b;font-size:36px;font-weight:bold;margin-bottom:10px;font-family:Georgia,serif}
 .step h3{color:#e8d9b8;margin:0 0 10px;font-size:18px;letter-spacing:1px}
 .step p{margin:0;color:#8a7a5a;font-family:Arial,sans-serif;font-size:14px;line-height:1.7}
 
-/* Статистика */
+/* ===== СТАТИСТИКА ===== */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:40px;text-align:center}
-.stat-num{font-size:52px;color:#b8860b;font-weight:bold;font-family:Georgia,serif}
+.stat-item{padding:20px;position:relative}
+.stat-item::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:0;height:1px;background:#b8860b;transition:width .5s}
+.stat-item:hover::before{width:80%}
+.stat-num{font-size:52px;color:#b8860b;font-weight:bold;font-family:Georgia,serif;display:block}
 .stat-label{color:#6a5a3a;font-size:12px;font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:2px;margin-top:8px}
 
-/* Прайс */
+/* ===== ПРАЙС ===== */
 .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
-.price-card{background:#141414;padding:35px 30px;border:1px solid #1e1e1e;text-align:center;transition:all .4s;position:relative;cursor:pointer}
+.price-card{background:#141414;padding:35px 30px;border:1px solid #1e1e1e;text-align:center;transition:all .4s;position:relative;cursor:none;overflow:hidden}
 .price-card::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:0;height:2px;background:#b8860b;transition:width .4s}
 .price-card:hover{border-color:#b8860b;transform:translateY(-4px)}
 .price-card:hover::before{width:100%}
@@ -188,33 +236,40 @@ nav a:hover,nav a.active{color:#d4af37}
 .price-card .price small{display:block;font-size:11px;color:#6a5a3a;margin-top:5px;font-family:Arial,sans-serif;letter-spacing:1px}
 .price-card p{color:#8a7a5a;font-size:13px;font-family:Arial,sans-serif;line-height:1.6;margin:0}
 
-/* Калькулятор */
-.calc{background:#141414;border:1px solid #1e1e1e;padding:40px;max-width:600px;margin:0 auto}
-.calc h3{text-align:center;color:#e8d9b8;margin-bottom:25px;font-size:22px;letter-spacing:1px}
-.calc-row{margin-bottom:20px}
+/* ===== КАЛЬКУЛЯТОР ===== */
+.calc{background:#141414;border:1px solid #1e1e1e;padding:40px;max-width:600px;margin:0 auto;position:relative;overflow:hidden}
+.calc::before{content:"";position:absolute;top:-50px;right:-50px;width:150px;height:150px;background:radial-gradient(circle,rgba(184,134,11,.1),transparent);border-radius:50%}
+.calc h3{text-align:center;color:#e8d9b8;margin-bottom:25px;font-size:22px;letter-spacing:1px;position:relative}
+.calc-row{margin-bottom:20px;position:relative}
 .calc-row label{display:block;color:#8a7a5a;font-family:Arial,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
-.calc-row input,.calc-row select{width:100%;padding:12px;background:#0e0e0e;border:1px solid #2a2a2a;color:#e8d9b8;font-size:15px;font-family:Arial,sans-serif}
+.calc-row input,.calc-row select{width:100%;padding:12px;background:#0e0e0e;border:1px solid #2a2a2a;color:#e8d9b8;font-size:15px;font-family:Arial,sans-serif;transition:border-color .3s}
 .calc-row input:focus,.calc-row select:focus{outline:none;border-color:#b8860b}
-.calc-result{background:#0a0a0a;padding:20px;text-align:center;margin-top:20px;border:1px solid #b8860b}
+.calc-result{background:#0a0a0a;padding:25px;text-align:center;margin-top:20px;border:1px solid #b8860b;position:relative;overflow:hidden}
+.calc-result::before{content:"";position:absolute;inset:0;background:linear-gradient(45deg,transparent,rgba(184,134,11,.05),transparent);animation:shimmer 3s infinite}
+@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
 .calc-result .label{color:#8a7a5a;font-size:12px;text-transform:uppercase;letter-spacing:1px;font-family:Arial,sans-serif}
-.calc-result .value{color:#b8860b;font-size:32px;font-weight:bold;margin-top:8px;font-family:Georgia,serif}
+.calc-result .value{color:#b8860b;font-size:36px;font-weight:bold;margin-top:8px;font-family:Georgia,serif;transition:all .3s}
+.calc-result .value.changing{animation:countPulse .3s}
+@keyframes countPulse{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
 
-/* FAQ */
+/* ===== FAQ ===== */
 .faq-search{max-width:500px;margin:0 auto 30px;position:relative}
-.faq-search input{width:100%;padding:14px 20px 14px 45px;background:#141414;border:1px solid #1e1e1e;color:#e8d9b8;font-size:14px;font-family:Arial,sans-serif}
+.faq-search input{width:100%;padding:14px 20px 14px 45px;background:#141414;border:1px solid #1e1e1e;color:#e8d9b8;font-size:14px;font-family:Arial,sans-serif;transition:border-color .3s}
 .faq-search input:focus{outline:none;border-color:#b8860b}
 .faq-search::before{content:"🔍";position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:16px}
-.faq-item{background:#141414;border:1px solid #1e1e1e;margin-bottom:12px;transition:border-color .3s}
+.faq-search-count{position:absolute;right:15px;top:50%;transform:translateY(-50%);color:#6a5a3a;font-family:Arial,sans-serif;font-size:11px}
+.faq-item{background:#141414;border:1px solid #1e1e1e;margin-bottom:12px;transition:border-color .3s;overflow:hidden}
 .faq-item:hover{border-color:#3a3a3a}
 .faq-item.hidden{display:none}
-.faq-q{padding:22px 28px;cursor:pointer;font-family:Arial,sans-serif;font-weight:bold;color:#e8d9b8;display:flex;justify-content:space-between;align-items:center;transition:background .2s;letter-spacing:.5px}
+.faq-q{padding:22px 28px;cursor:none;font-family:Arial,sans-serif;font-weight:bold;color:#e8d9b8;display:flex;justify-content:space-between;align-items:center;transition:background .2s;letter-spacing:.5px}
 .faq-q:hover{background:#1a1a1a}
-.faq-q::after{content:"+";font-size:26px;color:#b8860b;transition:transform .3s;font-weight:normal}
+.faq-q::after{content:"+";font-size:26px;color:#b8860b;transition:transform .3s;font-weight:normal;min-width:26px;text-align:center}
 .faq-item.open .faq-q::after{transform:rotate(45deg)}
 .faq-a{max-height:0;overflow:hidden;transition:max-height .4s,padding .4s;padding:0 28px;color:#8a7a5a;font-family:Arial,sans-serif;font-size:14px;line-height:1.7}
 .faq-item.open .faq-a{max-height:400px;padding:0 28px 22px}
+mark{background:#b8860b;color:#0e0e0e;padding:0 2px}
 
-/* Форма */
+/* ===== ФОРМА ===== */
 .form{max-width:580px;margin:0 auto;background:#141414;padding:45px;border:1px solid #1e1e1e;position:relative}
 .form-progress{position:absolute;top:0;left:0;height:3px;background:#b8860b;width:0;transition:width .3s}
 .form label{display:block;margin-top:16px;font-family:Arial,sans-serif;font-size:11px;color:#6a5a3a;text-transform:uppercase;letter-spacing:2px;font-weight:bold}
@@ -223,7 +278,7 @@ nav a:hover,nav a.active{color:#d4af37}
 .form .btn{margin-top:24px}
 .form-note{font-size:11px;color:#5a4a2a;text-align:center;margin:16px 0 0;font-family:Arial,sans-serif}
 
-/* Контакты */
+/* ===== КОНТАКТЫ ===== */
 .contacts-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
 .contact-block{background:#141414;padding:35px;border:1px solid #1e1e1e;margin-bottom:20px}
 .contact-block h3{margin:0 0 18px;color:#e8d9b8;font-size:18px;letter-spacing:1px}
@@ -234,56 +289,134 @@ nav a:hover,nav a.active{color:#d4af37}
 .map-frame{width:100%;height:320px;border:0;margin-top:20px;filter:grayscale(80%) brightness(.7);transition:filter .4s}
 .map-frame:hover{filter:grayscale(0) brightness(1)}
 
-/* Отзывы карусель */
+/* ===== ОТЗЫВЫ КАРУСЕЛЬ ===== */
 .reviews-carousel{position:relative;overflow:hidden;max-width:900px;margin:0 auto}
 .reviews-track{display:flex;transition:transform .5s}
 .review{min-width:100%;padding:0 20px;box-sizing:border-box}
-.review-inner{background:#141414;padding:40px;border:1px solid #1e1e1e;position:relative}
+.review-inner{background:#141414;padding:40px;border:1px solid #1e1e1e;position:relative;transition:all .3s}
+.review-inner:hover{border-color:#b8860b}
 .review-inner::before{content:"“";position:absolute;top:10px;left:20px;font-size:80px;color:#b8860b;opacity:.15;font-family:Georgia,serif}
 .review-text{font-style:italic;color:#a89878;margin:0 0 20px;font-size:16px;line-height:1.8;position:relative;z-index:1}
 .review-author{font-weight:bold;color:#e8d9b8;letter-spacing:1px}
 .review-company{color:#6a5a3a;font-size:12px;font-family:Arial,sans-serif;margin-top:4px}
 .stars{color:#b8860b;margin-bottom:15px;letter-spacing:3px;font-size:16px}
 .carousel-dots{display:flex;justify-content:center;gap:10px;margin-top:25px}
-.carousel-dot{width:10px;height:10px;border-radius:50%;background:#2a2a2a;cursor:pointer;transition:background .3s}
-.carousel-dot.active{background:#b8860b}
-.carousel-arrows{position:absolute;top:50%;width:100%;display:flex;justify-content:space-between;transform:translateY(-50%);pointer-events:none}
-.carousel-arrow{width:40px;height:40px;background:rgba(184,134,11,.2);color:#b8860b;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto;transition:all .3s;font-size:18px}
+.carousel-dot{width:10px;height:10px;border-radius:50%;background:#2a2a2a;cursor:none;transition:all .3s}
+.carousel-dot.active{background:#b8860b;transform:scale(1.3)}
+.carousel-arrows{position:absolute;top:50%;width:100%;display:flex;justify-content:space-between;transform:translateY(-50%);pointer-events:none;padding:0 10px}
+.carousel-arrow{width:40px;height:40px;background:rgba(184,134,11,.2);color:#b8860b;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:none;pointer-events:auto;transition:all .3s;font-size:18px;border:none}
 .carousel-arrow:hover{background:#b8860b;color:#0e0e0e}
 
-/* Живые уведомления */
-.live-notification{position:fixed;bottom:100px;left:20px;background:#141414;border:1px solid #b8860b;padding:15px 20px;border-radius:4px;box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:800;transform:translateX(-120%);transition:transform .5s;max-width:300px;font-family:Arial,sans-serif}
+/* ===== ЖИВЫЕ УВЕДОМЛЕНИЯ ===== */
+.live-notification{position:fixed;bottom:100px;left:20px;background:#141414;border:1px solid #b8860b;padding:15px 20px;box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:800;transform:translateX(-120%);transition:transform .5s;max-width:320px;font-family:Arial,sans-serif;border-left:3px solid #b8860b}
 .live-notification.show{transform:translateX(0)}
 .live-notification .text{color:#e8d9b8;font-size:13px;line-height:1.5}
+.live-notification .text strong{color:#b8860b}
 .live-notification .time{color:#6a5a3a;font-size:11px;margin-top:5px}
 
-/* Модальное окно */
+/* ===== МОДАЛЬНЫЕ ОКНА ===== */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:1500;display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
 .modal.show{display:flex;animation:fade .3s}
-.modal-content{background:#141414;border:1px solid #b8860b;max-width:600px;width:100%;padding:40px;position:relative;max-height:90vh;overflow-y:auto}
-.modal-close{position:absolute;top:15px;right:20px;color:#b8860b;font-size:30px;cursor:pointer;background:none;border:none}
-.modal-close:hover{color:#d4af37}
+.modal-content{background:#141414;border:1px solid #b8860b;max-width:600px;width:100%;padding:40px;position:relative;max-height:90vh;overflow-y:auto;animation:modalIn .3s}
+@keyframes modalIn{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-close{position:absolute;top:15px;right:20px;color:#b8860b;font-size:30px;cursor:none;background:none;border:none;transition:all .3s}
+.modal-close:hover{color:#d4af37;transform:rotate(90deg)}
 .modal h3{color:#e8d9b8;margin-bottom:20px;font-size:24px;letter-spacing:1px}
 .modal p{color:#8a7a5a;font-family:Arial,sans-serif;line-height:1.7;margin-bottom:15px}
 
-/* WhatsApp виджет */
+/* ===== КОНФИГУРАТОР ===== */
+.configurator{background:#141414;border:1px solid #1e1e1e;padding:30px;max-width:700px;margin:0 auto}
+.configurator h3{text-align:center;color:#e8d9b8;margin-bottom:20px;letter-spacing:1px}
+.config-preview{width:100%;height:200px;background:#0a0a0a;border:1px solid #2a2a2a;margin-bottom:20px;display:flex;align-items:center;justify-content:center;color:#b8860b;font-size:48px;position:relative;overflow:hidden;transition:all .5s}
+.config-preview .material{position:absolute;inset:0;transition:all .5s}
+.config-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;margin-bottom:20px}
+.config-opt{padding:15px;background:#0a0a0a;border:1px solid #2a2a2a;text-align:center;cursor:none;transition:all .2s;font-family:Arial,sans-serif;font-size:12px;color:#8a7a5a;text-transform:uppercase;letter-spacing:1px}
+.config-opt:hover{border-color:#b8860b;color:#d4af37}
+.config-opt.active{background:#b8860b;color:#0e0e0e;border-color:#b8860b}
+.config-total{text-align:center;padding:15px;background:#0a0a0a;border:1px solid #b8860b;margin-top:15px}
+.config-total .value{color:#b8860b;font-size:24px;font-weight:bold;font-family:Georgia,serif}
+
+/* ===== ТАЙМЛАЙН ===== */
+.timeline{position:relative;max-width:800px;margin:0 auto;padding:20px 0}
+.timeline::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:#2a2a2a}
+.timeline-item{position:relative;margin-bottom:50px;width:50%;padding:0 40px}
+.timeline-item:nth-child(odd){left:0;text-align:right}
+.timeline-item:nth-child(even){left:50%}
+.timeline-item::before{content:"";position:absolute;top:20px;width:16px;height:16px;background:#b8860b;border-radius:50%;border:3px solid #0e0e0e;transition:all .3s}
+.timeline-item:nth-child(odd)::before{right:-8px}
+.timeline-item:nth-child(even)::before{left:-8px}
+.timeline-item:hover::before{transform:scale(1.5);box-shadow:0 0 20px rgba(184,134,11,.5)}
+.timeline-content{background:#141414;border:1px solid #1e1e1e;padding:20px;transition:all .3s}
+.timeline-item:hover .timeline-content{border-color:#b8860b;transform:translateY(-3px)}
+.timeline-year{color:#b8860b;font-size:14px;font-family:Arial,sans-serif;letter-spacing:2px;margin-bottom:8px}
+.timeline-content h4{color:#e8d9b8;margin:0 0 8px;font-size:16px}
+.timeline-content p{color:#8a7a5a;font-size:13px;font-family:Arial,sans-serif;margin:0}
+@media(max-width:768px){
+  .timeline::before{left:20px}
+  .timeline-item{width:100%;left:0!important;padding-left:50px;padding-right:0;text-align:left!important}
+  .timeline-item::before{left:12px!important;right:auto!important}
+}
+
+/* ===== КВИЗ ===== */
+.quiz{background:#141414;border:1px solid #1e1e1e;padding:40px;max-width:600px;margin:0 auto;position:relative}
+.quiz-progress{height:3px;background:#1e1e1e;margin-bottom:25px;overflow:hidden}
+.quiz-progress-bar{height:100%;background:#b8860b;width:0;transition:width .3s}
+.quiz-step{display:none;animation:fade .4s}
+.quiz-step.active{display:block}
+.quiz-step h4{color:#e8d9b8;margin:0 0 20px;font-size:18px;letter-spacing:1px}
+.quiz-options{display:grid;gap:10px}
+.quiz-option{padding:15px;background:#0a0a0a;border:1px solid #2a2a2a;color:#e8d9b8;cursor:none;transition:all .2s;font-family:Arial,sans-serif;font-size:14px;text-align:left}
+.quiz-option:hover{border-color:#b8860b;transform:translateX(5px)}
+.quiz-option.selected{background:#b8860b;color:#0e0e0e;border-color:#b8860b}
+.quiz-result{display:none;padding:30px;text-align:center}
+.quiz-result.show{display:block;animation:fade .5s}
+.quiz-result h4{color:#b8860b;margin-bottom:15px;font-size:22px}
+.quiz-result p{color:#a89878;font-family:Arial,sans-serif;margin-bottom:20px;line-height:1.7}
+
+/* ===== ПАСХАЛКА KONAMI ===== */
+.konami-overlay{position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:3000;display:none;align-items:center;justify-content:center;flex-direction:column;color:#d4af37}
+.konami-overlay.show{display:flex;animation:fade .5s}
+.konami-text{font-size:48px;font-weight:bold;letter-spacing:5px;animation:glitch 2s infinite}
+.konami-code{font-size:20px;margin-top:20px;color:#b8860b;font-family:Arial,sans-serif}
+@keyframes glitch{0%,100%{text-shadow:2px 0 #d4af37,-2px 0 #b8860b}25%{text-shadow:-2px 0 #d4af37,2px 0 #b8860b}50%{text-shadow:2px 2px #d4af37,-2px -2px #b8860b}75%{text-shadow:-2px 2px #d4af37,2px -2px #b8860b}}
+
+/* ===== ДОСТИЖЕНИЯ ===== */
+.achievements{position:fixed;top:90px;right:20px;z-index:600;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.achievement{background:#141414;border:1px solid #b8860b;padding:12px 18px;display:flex;align-items:center;gap:12px;transform:translateX(400px);transition:transform .5s;font-family:Arial,sans-serif;max-width:280px;border-left:3px solid #b8860b}
+.achievement.show{transform:translateX(0)}
+.achievement .ico{font-size:24px}
+.achievement .text{font-size:12px}
+.achievement .text strong{display:block;color:#d4af37;margin-bottom:2px;letter-spacing:1px;text-transform:uppercase;font-size:10px}
+.achievement .text span{color:#a89878}
+
+/* ===== МИНИ-ИГРА ===== */
+.minigame{position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:2500;display:none;align-items:center;justify-content:center;flex-direction:column}
+.minigame.show{display:flex;animation:fade .3s}
+.minigame-canvas{width:600px;height:400px;background:#0a0a0a;border:2px solid #b8860b;position:relative;overflow:hidden;max-width:95vw}
+.minigame-hud{display:flex;justify-content:space-between;width:600px;max-width:95vw;margin-bottom:10px;color:#b8860b;font-family:Arial,sans-serif;letter-spacing:2px}
+.minigame-close{position:absolute;top:20px;right:20px;color:#b8860b;font-size:30px;cursor:none;background:none;border:none}
+.coin{position:absolute;width:30px;height:30px;background:radial-gradient(circle,#d4af37,#b8860b);border-radius:50%;box-shadow:0 0 10px rgba(212,175,55,.5);animation:coinSpin 1s infinite linear}
+@keyframes coinSpin{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.2)}}
+.minigame-paddle{position:absolute;bottom:20px;width:100px;height:15px;background:#b8860b;left:50%;transform:translateX(-50%);transition:left .05s}
+
+/* ===== WHATSAPP ===== */
 .wa-widget{position:fixed;bottom:25px;right:25px;width:60px;height:60px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.4);z-index:500;transition:transform .3s;animation:waPulse 2.5s infinite}
 .wa-widget:hover{transform:scale(1.1)}
 @keyframes waPulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.4)}50%{box-shadow:0 4px 30px rgba(37,211,102,.7)}}
 .wa-widget svg{width:32px;height:32px;fill:#fff}
 
-/* Кнопка наверх */
+/* ===== КНОПКА НАВЕРХ ===== */
 .to-top{position:fixed;bottom:25px;left:25px;width:48px;height:48px;background:#141414;color:#b8860b;border:1px solid #2a2a2a;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:20px;z-index:500;transition:all .3s}
 .to-top.show{display:flex}
 .to-top:hover{background:#b8860b;color:#0e0e0e;border-color:#b8860b;transform:translateY(-3px)}
 
-/* Cookie */
+/* ===== COOKIE ===== */
 .cookie{position:fixed;bottom:0;left:0;right:0;background:#0a0a0a;color:#a89878;padding:18px 24px;z-index:800;display:none;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:Arial,sans-serif;font-size:13px;border-top:1px solid #1e1e1e}
 .cookie.show{display:flex}
 .cookie button{background:#b8860b;color:#0e0e0e;padding:10px 22px;font-weight:bold;font-size:12px;text-transform:uppercase;letter-spacing:1px;transition:background .2s}
 .cookie button:hover{background:#d4af37}
 
-/* Футер */
+/* ===== ФУТЕР ===== */
 footer{background:#080808;color:#5a4a2a;padding:60px 20px 20px;font-family:Arial,sans-serif;font-size:13px;border-top:1px solid #1a1a1a;position:relative;z-index:1}
 .footer-grid{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:50px;margin-bottom:40px}
 .footer-col h4{color:#b8860b;margin:0 0 18px;font-size:13px;text-transform:uppercase;letter-spacing:2px}
@@ -292,22 +425,46 @@ footer{background:#080808;color:#5a4a2a;padding:60px 20px 20px;font-family:Arial
 .footer-col p{color:#6a5a3a;font-size:13px;line-height:1.7}
 .footer-bottom{max-width:1300px;margin:0 auto;padding-top:24px;border-top:1px solid #1a1a1a;text-align:center;color:#3a2a1a;font-size:11px;letter-spacing:1px}
 .share-buttons{display:flex;gap:10px;margin-top:15px}
-.share-btn{width:36px;height:36px;background:#1a1a1a;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#8a7a5a;transition:all .3s;font-size:14px}
-.share-btn:hover{background:#b8860b;color:#0e0e0e}
+.share-btn{width:36px;height:36px;background:#1a1a1a;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#8a7a5a;transition:all .3s;font-size:14px;border:1px solid #2a2a2a}
+.share-btn:hover{background:#b8860b;color:#0e0e0e;border-color:#b8860b;transform:translateY(-3px)}
 
-/* Уведомление */
+/* ===== TOAST ===== */
 .toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(100px);background:#2a7a3a;color:#fff;padding:14px 28px;box-shadow:0 4px 24px rgba(0,0,0,.4);opacity:0;transition:all .4s;z-index:1000;max-width:90%;text-align:center;font-family:Arial,sans-serif;font-size:14px}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .toast.error{background:#c0392b}
 
-/* Анимации появления */
+/* ===== REVEAL ===== */
 .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s}
 .reveal.visible{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
 
-/* Параллакс */
-.parallax{background-attachment:fixed;background-position:center;background-repeat:no-repeat;background-size:cover}
+/* ===== GLITCH ТЕКСТ ===== */
+.glitch{position:relative;display:inline-block}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;top:0;left:0;width:100%;height:100%}
+.glitch::before{color:#d4af37;animation:glitch1 2s infinite;z-index:-1}
+.glitch::after{color:#b8860b;animation:glitch2 3s infinite;z-index:-2}
+@keyframes glitch1{0%,100%{transform:translate(0)}20%{transform:translate(-2px,2px)}40%{transform:translate(-2px,-2px)}60%{transform:translate(2px,2px)}80%{transform:translate(2px,-2px)}}
+@keyframes glitch2{0%,100%{transform:translate(0)}20%{transform:translate(2px,-2px)}40%{transform:translate(2px,2px)}60%{transform:translate(-2px,-2px)}80%{transform:translate(-2px,2px)}}
 
-/* Мобильная версия */
+/* ===== МАГНИТНЫЕ КНОПКИ ===== */
+.magnetic{transition:transform .2s ease-out}
+
+/* ===== ПУЛЬС ЦЕН ===== */
+.price-pulse{animation:pricePulse 3s infinite}
+@keyframes pricePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+
+/* ===== SHIMMER ===== */
+.shimmer{position:relative;overflow:hidden}
+.shimmer::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(212,175,55,.1),transparent);transform:translateX(-100%);animation:shimmerAnim 2.5s infinite}
+@keyframes shimmerAnim{to{transform:translateX(100%)}}
+
+/* ===== TILT 3D ===== */
+.tilt{transition:transform .3s;transform-style:preserve-3d}
+
+/* ===== МОБАЙЛ ===== */
 @media(max-width:768px){
   .burger{display:block}
   nav ul{display:none;width:100%;flex-direction:column;background:#0e0e0e;max-height:0;overflow:hidden;transition:max-height .4s}
@@ -328,51 +485,62 @@ footer{background:#080808;color:#5a4a2a;padding:60px 20px 20px;font-family:Arial
   .to-top{bottom:15px;left:15px;width:42px;height:42px}
   .form{padding:30px 22px}
   .live-notification{left:10px;right:10px;max-width:none;bottom:90px}
+  .achievements{top:70px;right:10px}
+  .achievement{max-width:240px}
+  .grid-2{grid-template-columns:1fr}
+  .hero-3d .shape{display:none}
 }
 </style>
 </head>
 <body>
 
-<!-- Кастомный курсор -->
+<!-- КАСТОМНЫЙ КУРСОР -->
 <div class="cursor" id="cursor"></div>
 <div class="cursor-dot" id="cursorDot"></div>
 
-<!-- Частицы -->
+<!-- ЧАСТИЦЫ -->
 <canvas id="particles"></canvas>
 
-<!-- Прелоадер -->
+<!-- ПРЕЛОАДЕР -->
 <div class="preloader" id="preloader">
   <div class="preloader-logo">УРАЛ ЛИТЬЁ</div>
   <div class="preloader-bar"><div class="preloader-bar-inner"></div></div>
+  <div class="preloader-percent" id="preloaderPercent">0%</div>
 </div>
 
-<!-- Прогресс-бар -->
+<!-- ПРОГРЕСС -->
 <div class="progress-bar" id="progressBar"></div>
+<div class="page-progress" id="pageProgress"></div>
 
-<!-- Верхняя панель -->
+<!-- TOPBAR -->
 <div class="topbar">
   <span>г. Екатеринбург, ул. Варшавская, 26 · Пн–Сб: 09:00–18:00</span>
-  <span><span class="online-dot"></span>Сейчас на сайте: <span class="online-count" id="onlineCount">12</span> · <a href="tel:+79221828076">+7 (922) 182-80-76</a> · <a href="mailto:maf27@mail.ru">maf27@mail.ru</a></span>
+  <span>
+    <span class="online-dot"></span>Сейчас на сайте: <span class="online-count" id="onlineCount">12</span> · 
+    <a href="tel:+79221828076">+7 (922) 182-80-76</a> · 
+    <a href="mailto:maf27@mail.ru">maf27@mail.ru</a>
+    <button class="sound-toggle" id="soundToggle" title="Включить звуки">🔇</button>
+  </span>
 </div>
 
-<!-- Навигация -->
-<header class="nav">
+<!-- НАВИГАЦИЯ -->
+<header class="nav" id="mainNav">
   <div class="nav-wrap">
     <div class="logo" onclick="showPage('home')">УРАЛ <span>ЛИТЬЁ</span></div>
     <button class="burger" id="burger" aria-label="Меню">☰</button>
     <nav>
       <ul id="menu">
-        <li><a href="#home" data-page="home" class="active">Главная</a></li>
-        <li><a href="#pamyatniki" data-page="pamyatniki">Памятники</a></li>
-        <li><a href="#suveniry" data-page="suveniry">Сувениры</a></li>
-        <li><a href="#about" data-page="about">О мастерской</a></li>
-        <li><a href="#contacts" data-page="contacts">Контакты</a></li>
+        <li><a href="#home" data-page="home" class="active magnetic">Главная</a></li>
+        <li><a href="#pamyatniki" data-page="pamyatniki" class="magnetic">Памятники</a></li>
+        <li><a href="#suveniry" data-page="suveniry" class="magnetic">Сувениры</a></li>
+        <li><a href="#about" data-page="about" class="magnetic">О мастерской</a></li>
+        <li><a href="#contacts" data-page="contacts" class="magnetic">Контакты</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
-<!-- Breadcrumbs -->
+<!-- BREADCRUMBS -->
 <div class="breadcrumbs" id="breadcrumbs">
   <a href="#home" data-page="home">Главная</a>
 </div>
@@ -382,51 +550,63 @@ footer{background:#080808;color:#5a4a2a;padding:60px 20px 20px;font-family:Arial
 <!-- ================= ГЛАВНАЯ ================= -->
 <section class="page active" id="page-home">
   <div class="hero">
-    <h1><span class="typewriter" id="typewriter"></span></h1>
+    <div class="hero-3d">
+      <div class="shape s1"></div>
+      <div class="shape s2"></div>
+      <div class="shape s3"></div>
+      <div class="shape s4"></div>
+      <div class="shape s5"></div>
+    </div>
+    <h1>
+      <span class="typewriter glitch" id="typewriter" data-text="Бронзовые памятники"></span>
+    </h1>
     <p>Мастерская полного цикла в Екатеринбурге. Работаем только с бронзой — от монументальных памятников до корпоративной сувенирной продукции.</p>
     <div class="hero-cta">
-      <a href="#contacts" data-page="contacts" class="btn btn-pulse">Обсудить проект</a>
-      <button class="btn btn-outline" onclick="openModal('calc')">Калькулятор стоимости</button>
+      <a href="#contacts" data-page="contacts" class="btn btn-pulse magnetic">Обсудить проект</a>
+      <button class="btn btn-outline magnetic" onclick="openModal('calc')">Калькулятор стоимости</button>
+      <button class="btn btn-outline magnetic" onclick="openModal('quiz')">Подобрать изделие</button>
     </div>
     <div class="hero-sub">★ Собственное производство · Гарантия качества · Работаем с 2008 года</div>
   </div>
 
+  <!-- НАПРАВЛЕНИЯ -->
   <div class="sec">
     <h2>Два направления — одна мастерская</h2>
     <p class="lead">Специализируемся на бронзе. Используем метод литья по выплавляемым моделям — он обеспечивает высочайшую детализацию и долговечность изделий.</p>
     <div class="grid">
-      <div class="service reveal" onclick="showPage('pamyatniki')">
+      <div class="service reveal tilt" onclick="showPage('pamyatniki')">
         <div class="ico">✦</div>
         <h3>Бронзовые памятники</h3>
         <p>Монументальные и камерные памятники из бронзы. Индивидуальный проект, портретное сходство, вечный материал.</p>
-        <span class="price">от 2 000 000 ₽</span>
+        <span class="price price-pulse">от 2 000 000 ₽</span>
       </div>
-      <div class="service reveal" onclick="showPage('suveniry')">
+      <div class="service reveal tilt" onclick="showPage('suveniry')">
         <div class="ico">◆</div>
         <h3>Сувенирная продукция</h3>
         <p>Корпоративные награды, таблички, номера домов, подарочные изделия из бронзы. Тиражи от 1 штуки.</p>
-        <span class="price">от 40 000 ₽</span>
+        <span class="price price-pulse">от 40 000 ₽</span>
       </div>
     </div>
   </div>
 
+  <!-- ЦИФРЫ -->
   <div class="bg-dark">
     <div class="sec">
       <h2>Цифры мастерской</h2>
       <div class="stats">
-        <div class="reveal"><div class="stat-num" data-count="18">0</div><div class="stat-label">лет опыта</div></div>
-        <div class="reveal"><div class="stat-num" data-count="240">0</div><div class="stat-label">бронзовых памятников</div></div>
-        <div class="reveal"><div class="stat-num" data-count="500">0</div><div class="stat-label">изделий из бронзы</div></div>
-        <div class="reveal"><div class="stat-num" data-count="5">0</div><div class="stat-label">лет гарантии</div></div>
+        <div class="reveal"><span class="stat-num" data-count="18">0</span><div class="stat-label">лет опыта</div></div>
+        <div class="reveal"><span class="stat-num" data-count="240">0</span><div class="stat-label">бронзовых памятников</div></div>
+        <div class="reveal"><span class="stat-num" data-count="500">0</span><div class="stat-label">изделий из бронзы</div></div>
+        <div class="reveal"><span class="stat-num" data-count="5">0</span><div class="stat-label">лет гарантии</div></div>
       </div>
     </div>
   </div>
 
-  <!-- Калькулятор -->
+  <!-- КАЛЬКУЛЯТОР -->
   <div class="sec">
     <h2>Калькулятор стоимости</h2>
-    <p class="lead">Рассчитайте примерную стоимость бронзового изделия</p>
-    <div class="calc">
+    <p class="lead">Рассчитайте примерную стоимость бронзового изделия в реальном времени</p>
+    <div class="calc reveal">
       <h3>Быстрый расчёт</h3>
       <div class="calc-row">
         <label>Тип изделия</label>
@@ -438,26 +618,60 @@ footer{background:#080808;color:#5a4a2a;padding:60px 20px 20px;font-family:Arial
         </select>
       </div>
       <div class="calc-row">
-        <label>Вес бронзы (кг)</label>
-        <input type="number" id="calcWeight" value="10" min="1" max="1000">
+        <label>Вес бронзы (кг): <span id="weightVal">10</span></label>
+        <input type="range" id="calcWeight" value="10" min="1" max="500" step="1">
       </div>
       <div class="calc-row">
         <label>Сложность</label>
         <select id="calcComplexity">
-          <option value="1">Простая</option>
-          <option value="1.3" selected>Средняя</option>
-          <option value="1.7">Высокая</option>
-          <option value="2.2">Эксклюзив</option>
+          <option value="1">Простая (×1.0)</option>
+          <option value="1.3" selected>Средняя (×1.3)</option>
+          <option value="1.7">Высокая (×1.7)</option>
+          <option value="2.2">Эксклюзив (×2.2)</option>
+        </select>
+      </div>
+      <div class="calc-row">
+        <label>Срочность</label>
+        <select id="calcUrgency">
+          <option value="1">Стандарт (×1.0)</option>
+          <option value="1.2">Ускоренный (×1.2)</option>
+          <option value="1.5">Срочный (×1.5)</option>
         </select>
       </div>
       <div class="calc-result">
         <div class="label">Примерная стоимость</div>
         <div class="value" id="calcResult">2 600 000 ₽</div>
       </div>
-      <button class="btn btn-full" style="margin-top:20px" onclick="openModal('quick')">Получить точный расчёт</button>
+      <button class="btn btn-full magnetic" style="margin-top:20px" onclick="openModal('quick')">Получить точный расчёт</button>
     </div>
   </div>
 
+  <!-- 360 ПРОСМОТР -->
+  <div class="bg-warm">
+    <div class="sec">
+      <h2>Интерактивный просмотр</h2>
+      <p class="lead">Покрутите бронзовое изделие на 360°. Зажмите и перетаскивайте мышью.</p>
+      <div class="viewer-360 reveal">
+        <h3>Памятник «Портретный»</h3>
+        <div class="viewer-canvas" id="viewerCanvas">
+          <div class="viewer-object" id="viewerObject">
+            <div style="width:150px;height:200px;background:linear-gradient(135deg,#b8860b,#8b6508);border:2px solid #d4af37;display:flex;align-items:center;justify-content:center;color:#0e0e0e;font-weight:bold;font-size:16px;box-shadow:0 10px 30px rgba(184,134,11,.5);position:relative">
+              <div style="position:absolute;top:20px;left:50%;transform:translateX(-50%);width:80px;height:80px;background:radial-gradient(circle,#d4af37,#8b6508);border-radius:50%"></div>
+              <div style="position:absolute;bottom:30px;font-size:12px;letter-spacing:2px">УРАЛ ЛИТЬЁ</div>
+            </div>
+          </div>
+        </div>
+        <div class="viewer-controls">
+          <span style="color:#8a7a5a;font-family:Arial,sans-serif;font-size:12px">Авто</span>
+          <input type="range" id="viewerAngle" min="0" max="360" value="0">
+          <span style="color:#8a7a5a;font-family:Arial,sans-serif;font-size:12px" id="viewerAngleVal">0°</span>
+        </div>
+        <div class="viewer-hint">← Перетаскивайте мышью для вращения →</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ОТЗЫВЫ -->
   <div class="sec">
     <h2>Отзывы клиентов</h2>
     <div class="reviews-carousel">
@@ -486,14 +700,32 @@ footer{background:#080808;color:#5a4a2a;padding:60px 20px 20px;font-family:Arial
             <div class="review-company">частный заказчик</div>
           </div>
         </div>
+        <div class="review">
+          <div class="review-inner">
+            <div class="stars">★★★★★</div>
+            <p class="review-text">«Заказывал бронзовую табличку на дом. Получилось лучше, чем представлял. Соседи завидуют, все спрашивают, где делал. Рекомендую!»</p>
+            <div class="review-author">Игорь М.</div>
+            <div class="review-company">Верхняя Пышма</div>
+          </div>
+        </div>
       </div>
       <div class="carousel-arrows">
-        <div class="carousel-arrow" onclick="moveCarousel(-1)">‹</div>
-        <div class="carousel-arrow" onclick="moveCarousel(1)">›</div>
+        <div class="carousel-arrow magnetic" onclick="moveCarousel(-1)">‹</div>
+        <div class="carousel-arrow magnetic" onclick="moveCarousel(1)">›</div>
       </div>
       <div class="carousel-dots" id="carouselDots"></div>
     </div>
   </div>
+
+  <!-- МИНИ-ИГРА ПРИЗЫВ -->
+  <div class="bg-gradient">
+    <div class="sec" style="text-align:center">
+      <h2>Собери монеты — получи скидку</h2>
+      <p class="lead">Найдите все бронзовые монеты за 30 секунд и получите промокод на скидку 5%!</p>
+      <button class="btn btn-pulse magnetic" onclick="startMinigame()">Начать игру</button>
+    </div>
+  </div>
+
 </section>
 
 <!-- ================= ПАМЯТНИКИ ================= -->
@@ -501,32 +733,32 @@ footer{background:#080808;color:#5a4a2a;padding:60px 20px 20px;font-family:Arial
   <div class="hero">
     <h1>Бронзовые <span>памятники</span></h1>
     <p>Монументальные и камерные памятники из бронзы. Индивидуальный проект, портретное сходство, материал, который переживает века.</p>
-    <a href="#contacts" data-page="contacts" class="btn">Обсудить проект</a>
+    <a href="#contacts" data-page="contacts" class="btn magnetic">Обсудить проект</a>
   </div>
 
   <div class="sec">
     <h2>Наши услуги</h2>
     <p class="lead">Бронзовый памятник — это не просто мемориал, это произведение искусства, которое будет стоять столетиями. Мы работаем только с бронзой высоких марок (БрОФ, БрАЖ), используем метод литья по выплавляемым моделям для максимальной детализации.</p>
     <div class="grid">
-      <div class="service reveal">
+      <div class="service reveal tilt">
         <div class="ico">✦</div>
         <h3>Портретные памятники</h3>
         <p>Полноростовые и поясные фигуры с портретным сходством. Работаем по фотографии, создаём 3D-модель, согласовываем каждый этап.</p>
         <span class="price">от 2 000 000 ₽</span>
       </div>
-      <div class="service reveal">
+      <div class="service reveal tilt">
         <div class="ico">❖</div>
         <h3>Мемориальные композиции</h3>
         <p>Семейные и групповые композиции, скульптурные ансамбли. Индивидуальная архитектура, интеграция с ландшафтом.</p>
         <span class="price">от 2 000 000 ₽</span>
       </div>
-      <div class="service reveal">
+      <div class="service reveal tilt">
         <div class="ico">◆</div>
         <h3>Камерные памятники</h3>
         <p>Бронзовые таблички, барельефы, портретные медальоны для установки на существующие мемориалы.</p>
         <span class="price">от 2 000 000 ₽</span>
       </div>
-      <div class="service reveal">
+      <div class="service reveal tilt">
         <div class="ico">▲</div>
         <h3>Реставрация памятников</h3>
         <p>Восстановление утраченных бронзовых элементов, очистка патины, воссоздание деталей по архивным фото.</p>
@@ -538,24 +770,30 @@ footer{background:#080808;color:#5a4a2a;padding:60px 20px 20px;font-family:Arial
   <div class="bg-warm">
     <div class="sec">
       <h2>Примеры работ</h2>
-      <p class="lead">Нажмите на фото, чтобы увеличить</p>
+      <p class="lead">Нажмите на фото, чтобы увеличить. Голосуйте за понравившиеся работы!</p>
       <div class="gallery-filters">
-        <button class="filter-btn active" data-filter="all">Все</button>
-        <button class="filter-btn" data-filter="portrait">Портреты</button>
-        <button class="filter-btn" data-filter="composition">Композиции</button>
-        <button class="filter-btn" data-filter="restoration">Реставрация</button>
+        <button class="filter-btn active magnetic" data-filter="all">Все</button>
+        <button class="filter-btn magnetic" data-filter="portrait">Портреты</button>
+        <button class="filter-btn magnetic" data-filter="composition">Композиции</button>
+        <button class="filter-btn magnetic" data-filter="restoration">Реставрация</button>
       </div>
-      <div class="gallery">
-        <div class="gal-item reveal" data-category="portrait" onclick="openLightbox('images/pamyatnik.jpg',0)">
-          <img src="images/pamyatnik.jpg" alt="Бронзовый памятник" width="600" height="400" loading="lazy">
+      <div class="gallery" id="galleryPamyatniki">
+        <div class="gal-item reveal tilt" data-category="portrait" onclick="openLightbox('images/pamyatnik.jpg',0)">
+          <span class="vote-count">♥ <span class="vote-num">47</span></span>
+          <button class="vote-btn" onclick="event.stopPropagation();voteItem(this)">♡</button>
+          <img src="images/pamyatnik.jpg" alt="Бронзовый памятник" loading="lazy">
           <div class="caption"><h3>Портретный памятник</h3><p>Бронза БрОФ, высота 180 см, патинирование</p></div>
         </div>
-        <div class="gal-item reveal" data-category="portrait" onclick="openLightbox('images/portret.jpg',1)">
-          <img src="images/portret.jpg" alt="Бронзовый портрет" width="600" height="400" loading="lazy">
+        <div class="gal-item reveal tilt" data-category="portrait" onclick="openLightbox('images/portret.jpg',1)">
+          <span class="vote-count">♥ <span class="vote-num">32</span></span>
+          <button class="vote-btn" onclick="event.stopPropagation();voteItem(this)">♡</button>
+          <img src="images/portret.jpg" alt="Бронзовый портрет" loading="lazy">
           <div class="caption"><h3>Бронзовый барельеф-портрет</h3><p>Высокая детализация, ручная доводка</p></div>
         </div>
-        <div class="gal-item reveal" data-category="composition" onclick="openLightbox('images/ograda.jpg',2)">
-          <img src="images/ograda.jpg" alt="Бронзовая ограда" width="600" height="400" loading="lazy">
+        <div class="gal-item reveal tilt" data-category="composition" onclick="openLightbox('images/ograda.jpg',2)">
+          <span class="vote-count">♥ <span class="vote-num">28</span></span>
+          <button class="vote-btn" onclick="event.stopPropagation();voteItem(this)">♡</button>
+          <img src="images/ograda.jpg" alt="Бронзовая ограда" loading="lazy">
           <div class="caption"><h3>Мемориальная ограда</h3><p>Бронза с элементами художественной ковки</p></div>
         </div>
       </div>
@@ -578,6 +816,7 @@ footer{background:#080808;color:#5a4a2a;padding:60px 20px 20px;font-family:Arial
     <h2>Частые вопросы</h2>
     <div class="faq-search">
       <input type="text" id="faqSearch" placeholder="Поиск по вопросам...">
+      <span class="faq-search-count" id="faqCount">5 вопросов</span>
     </div>
     <div class="faq-item"><div class="faq-q">Почему бронзовый памятник стоит от 2 000 000 ₽?</div><div class="faq-a">Бронза — дорогой сплав, а процесс создания памятника включает работу скульптора, 3D-моделирование, изготовление восковой модели, литьё, ручную доводку и патинирование. Это месяцы труда высококвалифицированных мастеров. Срок службы бронзового памятника — сотни лет без потери качества.</div></div>
     <div class="faq-item"><div class="faq-q">Сколько времени занимает изготовление?</div><div class="faq-a">Стандартный срок — 4–8 месяцев в зависимости от сложности. Срочные заказы обсуждаются индивидуально с доплатой.</div></div>
@@ -592,39 +831,39 @@ footer{background:#080808;color:#5a4a2a;padding:60px 20px 20px;font-family:Arial
   <div class="hero">
     <h1>Сувенирная <span>продукция</span></h1>
     <p>Корпоративные награды, таблички, номера домов, подарочные изделия из бронзы. Тиражи от 1 штуки. Статус, который ощущается в руке.</p>
-    <button class="btn" onclick="scrollToForm('Сувенирная продукция')">Заказать партию</button>
+    <button class="btn magnetic" onclick="scrollToForm('Сувенирная продукция')">Заказать партию</button>
   </div>
 
   <div class="sec">
     <h2>Каталог направлений</h2>
     <p class="lead">Минимальный заказ — от 40 000 ₽. Работаем с единичными экземплярами и серийными партиями до нескольких тысяч штук.</p>
     <div class="price-grid">
-      <div class="price-card reveal" onclick="scrollToForm('Корпоративные награды')">
+      <div class="price-card reveal shimmer tilt" onclick="scrollToForm('Корпоративные награды')">
         <h4>Корпоративные награды</h4>
         <div class="price">от 40 000 ₽<small>за экземпляр</small></div>
         <p>Медали, плакетки, статуэтки, кубки с индивидуальным дизайном. Гравировка, эмаль, патинирование.</p>
       </div>
-      <div class="price-card reveal" onclick="scrollToForm('Адресные таблички')">
+      <div class="price-card reveal shimmer tilt" onclick="scrollToForm('Адресные таблички')">
         <h4>Адресные таблички</h4>
         <div class="price">от 45 000 ₽<small>за изделие</small></div>
         <p>Бронзовые таблички для частных домов, офисов, учреждений. Долговечнее любых аналогов.</p>
       </div>
-      <div class="price-card reveal" onclick="scrollToForm('Номера домов')">
+      <div class="price-card reveal shimmer tilt" onclick="scrollToForm('Номера домов')">
         <h4>Номера домов</h4>
         <div class="price">от 50 000 ₽<small>за комплект</small></div>
         <p>Индивидуальный шрифт, орнамент, крепёж. Изготавливаем по вашему эскизу или предлагаем готовые решения.</p>
       </div>
-      <div class="price-card reveal" onclick="scrollToForm('Подарочные изделия')">
+      <div class="price-card reveal shimmer tilt" onclick="scrollToForm('Подарочные изделия')">
         <h4>Подарочные изделия</h4>
         <div class="price">от 60 000 ₽<small>за экземпляр</small></div>
         <p>Пепельницы, пресс-папье, ручки, брелоки, мини-скульптуры. Премиальный корпоративный подарок.</p>
       </div>
-      <div class="price-card reveal" onclick="scrollToForm('Тиражная сувенирка')">
+      <div class="price-card reveal shimmer tilt" onclick="scrollToForm('Тиражная сувенирка')">
         <h4>Тиражная сувенирка</h4>
         <div class="price">от 40 000 ₽<small>за партию</small></div>
         <p>Серийные изделия для мероприятий, конференций, юбилеев. Скидки на тиражи от 50 штук.</p>
       </div>
-      <div class="price-card reveal" onclick="scrollToForm('Индивидуальный проект')">
+      <div class="price-card reveal shimmer tilt" onclick="scrollToForm('Индивидуальный проект')">
         <h4>Индивидуальный проект</h4>
         <div class="price">по запросу</div>
         <p>Любая идея из бронзы. Разработка 3D-модели, согласование, изготовление под ключ.</p>
@@ -632,21 +871,52 @@ footer{background:#080808;color:#5a4a2a;padding:60px 20px 20px;font-family:Arial
     </div>
   </div>
 
+  <!-- КОНФИГУРАТОР -->
   <div class="bg-warm">
     <div class="sec">
-      <h2>Почему бронзовая сувенирка</h2>
-      <div class="grid">
-        <div class="step reveal"><div class="step-num">01</div><h3>Вечный материал</h3><p>Бронза не ржавеет, не выцветает, не теряет вид десятилетиями. Изделие остаётся презентабельным через 50 лет.</p></div>
-        <div class="step reveal"><div class="step-num">02</div><h3>Ощутимый вес</h3><p>Бронзовое изделие в руке сразу говорит о статусе. Это не пластик и не цинковый сплав — это чувствуется.</p></div>
-        <div class="step reveal"><div class="step-num">03</div><h3>Уникальность</h3><p>Каждое изделие изготавливается по вашей модели. Никакого масс-маркета — только эксклюзив.</p></div>
+      <h2>Конфигуратор изделия</h2>
+      <p class="lead">Соберите своё бронзовое изделие онлайн и узнайте примерную стоимость</p>
+      <div class="configurator reveal">
+        <h3>Настройте параметры</h3>
+        <div class="config-preview" id="configPreview">
+          <div class="material" id="configMaterial" style="background:linear-gradient(135deg,#b8860b,#8b6508)"></div>
+          <span id="configIcon">🏆</span>
+        </div>
+        <label style="color:#8a7a5a;font-family:Arial,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;display:block">Тип изделия</label>
+        <div class="config-options" id="configType">
+          <div class="config-opt active" data-icon="🏆" data-price="40000">Награда</div>
+          <div class="config-opt" data-icon="🏠" data-price="45000">Табличка</div>
+          <div class="config-opt" data-icon="🔢" data-price="50000">Номер</div>
+          <div class="config-opt" data-icon="🎁" data-price="60000">Подарок</div>
+        </div>
+        <label style="color:#8a7a5a;font-family:Arial,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;display:block">Материал</label>
+        <div class="config-options" id="configMat">
+          <div class="config-opt active" data-gradient="linear-gradient(135deg,#b8860b,#8b6508)" data-mult="1">Бронза</div>
+          <div class="config-opt" data-gradient="linear-gradient(135deg,#d4af37,#b8860b)" data-mult="1.3">Бронза премиум</div>
+        </div>
+        <label style="color:#8a7a5a;font-family:Arial,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;display:block">Тираж</label>
+        <div class="config-options" id="configQty">
+          <div class="config-opt active" data-mult="1">1 шт</div>
+          <div class="config-opt" data-mult="0.85">10 шт</div>
+          <div class="config-opt" data-mult="0.7">50 шт</div>
+          <div class="config-opt" data-mult="0.55">100+ шт</div>
+        </div>
+        <div class="config-total">
+          <div style="color:#8a7a5a;font-family:Arial,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px">Примерная стоимость</div>
+          <div class="value" id="configTotal">40 000 ₽</div>
+        </div>
+        <button class="btn btn-full magnetic" style="margin-top:15px" onclick="scrollToForm('Конфигуратор')">Заказать по этой конфигурации</button>
       </div>
     </div>
   </div>
 
-  <div class="sec" style="text-align:center">
-    <h2>Получить расчёт партии</h2>
-    <p class="lead">Опишите задачу — количество, бюджет, сроки. Инженер подготовит коммерческое предложение в течение 1 рабочего дня.</p>
-    <button class="btn btn-pulse" onclick="scrollToForm('Сувенирная продукция')">Запросить расчёт</button>
+  <div class="sec">
+    <h2>Почему бронзовая сувенирка</h2>
+    <div class="grid">
+      <div class="step reveal"><div class="step-num">01</div><h3>Вечный материал</h3><p>Бронза не ржавеет, не выцветает, не теряет вид десятилетиями. Изделие остаётся презентабельным через 50 лет.</p></div>
+      <div class="step reveal"><div class="step-num">02</div><h3>Ощутимый вес</h3><p>Бронзовое изделие в руке сразу говорит о статусе. Это не пластик и не цинковый сплав — это чувствуется.</p></div>
+      <div class="step reveal"><div class="step-num">03</div><h3>Уникальность</h3><p>Каждое изделие изготавливается по вашей модели. Никакого масс-маркета — только эксклюзив.</p></div>
+    </div>
   </div>
 </section>
 
@@ -659,10 +929,49 @@ footer{background:#080808;color:#5a4a2a;padding:60px 20px 20px;font-family:Arial
 
   <div class="sec">
     <h2>Наша история</h2>
-    <div style="max-width:760px;margin:0 auto;font-family:Arial,sans-serif;color:#a89878;font-size:16px;line-height:1.9">
-      <p>Мастерская «Урал Литьё» основана в 2008 году в Екатеринбурге. Начинали как небольшой цех художественного литья, со временем выросли в полноценное производство с собственным модельным участком, литейным цехом и патинировочной мастерской.</p>
-      <p>За эти годы мы изготовили более 240 бронзовых памятников и свыше 500 изделий художественного литья — от миниатюрных табличек до монументальных скульптур. Работаем с частными заказчиками, архитекторами, муниципалитетами и корпоративными клиентами.</p>
-      <p>Мы сознательно не гонимся за массовостью. Каждый проект — это диалог с заказчиком, внимание к деталям и ответственность за результат, который будет стоять десятилетиями.</p>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-content">
+          <div class="timeline-year">2008</div>
+          <h4>Основание мастерской</h4>
+          <p>Небольшой цех художественного литья в Екатеринбурге. Первые заказы — декор для частных домов.</p>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-content">
+          <div class="timeline-year">2012</div>
+          <h4>Первый крупный памятник</h4>
+          <p>Установка бронзового памятника в Свердловской области. Начало работы с муниципальными заказами.</p>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-content">
+          <div class="timeline-year">2016</div>
+          <h4>Собственный литейный цех</h4>
+          <p>Открытие полноценного производства с модельным участком и патинировочной мастерской.</p>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-content">
+          <div class="timeline-year">2020</div>
+          <h4>3D-моделирование</h4>
+          <p>Внедрение современных технологий цифрового моделирования. Точность и скорость на новом уровне.</p>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-content">
+          <div class="timeline-year">2024</div>
+          <h4>200+ бронзовых памятников</h4>
+          <p>Знаковая цифра. Работаем по всей России и СНГ, расширяем ассортимент сувенирной продукции.</p>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-content">
+          <div class="timeline-year">2026</div>
+          <h4>Сегодня</h4>
+          <p>12 мастеров, собственное производство, гарантия 5 лет. Работаем над каждым проектом как над произведением искусства.</p>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -681,10 +990,10 @@ footer{background:#080808;color:#5a4a2a;padding:60px 20px 20px;font-family:Arial
   <div class="sec">
     <h2>Цифры</h2>
     <div class="stats">
-      <div class="reveal"><div class="stat-num" data-count="18">0</div><div class="stat-label">лет на рынке</div></div>
-      <div class="reveal"><div class="stat-num" data-count="240">0</div><div class="stat-label">бронзовых памятников</div></div>
-      <div class="reveal"><div class="stat-num" data-count="500">0</div><div class="stat-label">изделий из бронзы</div></div>
-      <div class="reveal"><div class="stat-num" data-count="12">0</div><div class="stat-label">мастеров в команде</div></div>
+      <div class="reveal"><span class="stat-num" data-count="18">0</span><div class="stat-label">лет на рынке</div></div>
+      <div class="reveal"><span class="stat-num" data-count="240">0</span><div class="stat-label">бронзовых памятников</div></div>
+      <div class="reveal"><span class="stat-num" data-count="500">0</span><div class="stat-label">изделий из бронзы</div></div>
+      <div class="reveal"><span class="stat-num" data-count="12">0</span><div class="stat-label">мастеров в команде</div></div>
     </div>
   </div>
 </section>
@@ -718,7 +1027,6 @@ footer{background:#080808;color:#5a4a2a;padding:60px 20px 20px;font-family:Arial
         <input type="hidden" name="_subject" value="Новая заявка с сайта Урал Литьё">
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_next" value="https://urallityo.ru/#contacts">
         <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
         <h3 style="margin:0 0 10px;color:#e8d9b8;text-align:center;letter-spacing:1px">Оставить заявку</h3>
@@ -747,7 +1055,7 @@ footer{background:#080808;color:#5a4a2a;padding:60px 20px 20px;font-family:Arial
         <label for="desc">Комментарий</label>
         <textarea id="desc" name="Комментарий" rows="4" placeholder="Кратко опишите задачу: материал, тираж, сроки"></textarea>
 
-        <button type="submit" class="btn btn-full">Отправить заявку</button>
+        <button type="submit" class="btn btn-full magnetic">Отправить заявку</button>
         <p class="form-note">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных</p>
       </form>
     </div>
@@ -756,72 +1064,138 @@ footer{background:#080808;color:#5a4a2a;padding:60px 20px 20px;font-family:Arial
 
 </main>
 
-<!-- Lightbox -->
+<!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox">
   <button class="lightbox-close" onclick="closeLightbox()">×</button>
-  <button class="lightbox-nav lightbox-prev" onclick="changeLightbox(-1)">‹</button>
+  <button class="lightbox-nav lightbox-prev magnetic" onclick="changeLightbox(-1)">‹</button>
   <img id="lightbox-img" src="" alt="">
-  <button class="lightbox-nav lightbox-next" onclick="changeLightbox(1)">›</button>
+  <button class="lightbox-nav lightbox-next magnetic" onclick="changeLightbox(1)">›</button>
+  <div class="lightbox-counter" id="lightboxCounter"></div>
 </div>
 
-<!-- Модальное окно быстрого заказа -->
+<!-- МОДАЛКИ -->
 <div class="modal" id="modalQuick">
   <div class="modal-content">
     <button class="modal-close" onclick="closeModal('quick')">×</button>
     <h3>Быстрый заказ</h3>
     <p>Оставьте номер телефона — инженер перезвонит в течение 15 минут и обсудит ваш проект.</p>
-    <form onsubmit="event.preventDefault();closeModal('quick');showToast('Заявка принята! Перезвоним в течение 15 минут.');this.reset();">
+    <form onsubmit="event.preventDefault();closeModal('quick');showToast('Заявка принята! Перезвоним в течение 15 минут.');this.reset();unlockAchievement('first_request','📞','Первая заявка','Вы отправили заявку')">
       <label style="display:block;margin-top:15px;color:#8a7a5a;font-family:Arial,sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:1px">Ваше имя</label>
-      <input type="text" required style="width:100%;padding:12px;margin-top:5px;background:#0e0e0e;border:1px solid #2a2a2a;color:#e8d9b8">
+      <input type="text" required style="width:100%;padding:12px;margin-top:5px;background:#0e0e0e;border:1px solid #2a2a2a;color:#e8d9b8;cursor:none">
       <label style="display:block;margin-top:15px;color:#8a7a5a;font-family:Arial,sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:1px">Телефон *</label>
-      <input type="tel" required placeholder="+7 (___) ___-__-__" style="width:100%;padding:12px;margin-top:5px;background:#0e0e0e;border:1px solid #2a2a2a;color:#e8d9b8">
-      <button type="submit" class="btn btn-full" style="margin-top:20px">Перезвоните мне</button>
+      <input type="tel" required placeholder="+7 (___) ___-__-__" style="width:100%;padding:12px;margin-top:5px;background:#0e0e0e;border:1px solid #2a2a2a;color:#e8d9b8;cursor:none">
+      <button type="submit" class="btn btn-full magnetic" style="margin-top:20px">Перезвоните мне</button>
     </form>
   </div>
 </div>
 
-<!-- Модальное окно калькулятора -->
 <div class="modal" id="modalCalc">
   <div class="modal-content">
     <button class="modal-close" onclick="closeModal('calc')">×</button>
-    <h3>Калькулятор стоимости</h3>
+    <h3>Точный расчёт</h3>
     <p>Для точного расчёта необходимо учесть множество факторов: сложность модели, вес бронзы, срочность, дополнительные услуги.</p>
     <p>Оставьте заявку — инженер подготовит коммерческое предложение в течение 1 рабочего дня.</p>
-    <button class="btn btn-full" style="margin-top:20px" onclick="closeModal('calc');scrollToForm('')">Получить расчёт</button>
+    <button class="btn btn-full magnetic" style="margin-top:20px" onclick="closeModal('calc');scrollToForm('')">Получить расчёт</button>
   </div>
 </div>
 
-<!-- Живые уведомления -->
+<div class="modal" id="modalQuiz">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal('quiz')">×</button>
+    <h3>Подобрать изделие</h3>
+    <div class="quiz">
+      <div class="quiz-progress"><div class="quiz-progress-bar" id="quizProgressBar"></div></div>
+      <div class="quiz-step active" data-step="1">
+        <h4>Что вас интересует?</h4>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="selectQuizOption(this,'pamyatnik')">Бронзовый памятник</button>
+          <button class="quiz-option" onclick="selectQuizOption(this,'suvenir')">Сувенир / награда</button>
+          <button class="quiz-option" onclick="selectQuizOption(this,'skulptura')">Скульптура</button>
+          <button class="quiz-option" onclick="selectQuizOption(this,'tablichka')">Табличка / номер</button>
+        </div>
+      </div>
+      <div class="quiz-step" data-step="2">
+        <h4>Какой бюджет?</h4>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="selectQuizOption(this,'40-100')">40 000 – 100 000 ₽</button>
+          <button class="quiz-option" onclick="selectQuizOption(this,'100-500')">100 000 – 500 000 ₽</button>
+          <button class="quiz-option" onclick="selectQuizOption(this,'500-2000')">500 000 – 2 000 000 ₽</button>
+          <button class="quiz-option" onclick="selectQuizOption(this,'2000+')">от 2 000 000 ₽</button>
+        </div>
+      </div>
+      <div class="quiz-step" data-step="3">
+        <h4>Когда нужен результат?</h4>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="selectQuizOption(this,'asap')">Срочно (до 1 месяца)</button>
+          <button class="quiz-option" onclick="selectQuizOption(this,'soon')">В течение 2–3 месяцев</button>
+          <button class="quiz-option" onclick="selectQuizOption(this,'planned')">Планирую заранее (от 4 месяцев)</button>
+          <button class="quiz-option" onclick="selectQuizOption(this,'noidea')">Пока не решил</button>
+        </div>
+      </div>
+      <div class="quiz-result" id="quizResult">
+        <h4 id="quizResultTitle">Мы подобрали для вас</h4>
+        <p id="quizResultText"></p>
+        <button class="btn magnetic" onclick="closeModal('quiz');scrollToForm('Подбор по квизу')">Оставить заявку</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- МИНИ-ИГРА -->
+<div class="minigame" id="minigame">
+  <button class="minigame-close" onclick="closeMinigame()">×</button>
+  <div class="minigame-hud">
+    <span>Счёт: <span id="minigameScore">0</span></span>
+    <span>Время: <span id="minigameTime">30</span>с</span>
+  </div>
+  <div class="minigame-canvas" id="minigameCanvas">
+    <div class="minigame-paddle" id="minigamePaddle"></div>
+  </div>
+  <div style="color:#6a5a3a;font-family:Arial,sans-serif;font-size:12px;margin-top:15px;letter-spacing:1px">Двигайте мышью, чтобы ловить монеты!</div>
+</div>
+
+<!-- KONAMI ПАСХАЛКА -->
+<div class="konami-overlay" id="konamiOverlay">
+  <div class="konami-text">СЕКРЕТНЫЙ КОД АКТИВИРОВАН</div>
+  <div class="konami-code">Промокод: BRONZE2026 → скидка 10%</div>
+  <button class="btn magnetic" style="margin-top:30px" onclick="closeKonami()">Забрать и закрыть</button>
+</div>
+
+<!-- ЖИВЫЕ УВЕДОМЛЕНИЯ -->
 <div class="live-notification" id="liveNotification">
   <div class="text" id="liveText"></div>
   <div class="time" id="liveTime"></div>
 </div>
 
-<!-- WhatsApp виджет -->
-<a href="https://wa.me/79221828076?text=Здравствуйте!%20Хочу%20узнать%20подробнее%20о%20ваших%20услугах" class="wa-widget" target="_blank" aria-label="Написать в WhatsApp">
+<!-- ДОСТИЖЕНИЯ -->
+<div class="achievements" id="achievements"></div>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/79221828076?text=Здравствуйте!%20Хочу%20узнать%20подробнее%20о%20ваших%20услугах" class="wa-widget magnetic" target="_blank" aria-label="Написать в WhatsApp">
   <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
 </a>
 
-<!-- Кнопка наверх -->
-<button class="to-top" id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Наверх">↑</button>
+<!-- КНОПКА НАВЕРХ -->
+<button class="to-top magnetic" id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Наверх">↑</button>
 
-<!-- Cookie -->
+<!-- COOKIE -->
 <div class="cookie" id="cookie">
   <span>Мы используем cookies для улучшения работы сайта. Продолжая пользоваться сайтом, вы соглашаетесь с этим.</span>
-  <button onclick="acceptCookie()">Принять</button>
+  <button class="magnetic" onclick="acceptCookie()">Принять</button>
 </div>
 
-<!-- Футер -->
+<!-- ФУТЕР -->
 <footer>
   <div class="footer-grid">
     <div class="footer-col">
       <h4>Урал Литьё</h4>
       <p>Мастерская бронзового литья в Екатеринбурге. Работаем с 2008 года. Специализация — бронза.</p>
       <div class="share-buttons">
-        <a href="#" class="share-btn" title="ВКонтакте">VK</a>
-        <a href="#" class="share-btn" title="Telegram">TG</a>
-        <a href="#" class="share-btn" title="WhatsApp">WA</a>
+        <a href="#" class="share-btn magnetic" title="ВКонтакте">VK</a>
+        <a href="#" class="share-btn magnetic" title="Telegram">TG</a>
+        <a href="#" class="share-btn magnetic" title="WhatsApp">WA</a>
       </div>
+      <p style="margin-top:15px;color:#3a2a1a;font-size:11px">💡 Попробуйте ввести Konami Code на клавиатуре</p>
     </div>
     <div class="footer-col">
       <h4>Разделы</h4>
@@ -845,89 +1219,261 @@ footer{background:#080808;color:#5a4a2a;padding:60px 20px 20px;font-family:Arial
       <a href="#">Договор оферты</a>
       <a href="#">Доставка и оплата</a>
       <a href="#">Гарантия</a>
+      <div style="margin-top:15px">
+        <button class="btn btn-outline magnetic" style="padding:8px 16px;font-size:10px" onclick="startMinigame()">🎮 Мини-игра</button>
+      </div>
     </div>
   </div>
   <div class="footer-bottom">
-    © 2026 МАСТЕРСКАЯ «УРАЛ ЛИТЬЁ» · ВСЕ ПРАВА ЗАЩИЩЕНЫ
+    © 2026 МАСТЕРСКАЯ «УРАЛ ЛИТЬЁ» · ВСЕ ПРАВА ЗАЩИЩЕНЫ · Статистика посещений: <span id="visitCount">0</span>
   </div>
 </footer>
 
 <div class="toast" id="toast"></div>
 
 <script>
-// Кастомный курсор
+// ====================== КАСТОМНЫЙ КУРСОР С ШЛЕЙФОМ ======================
 const cursor=document.getElementById('cursor');
 const cursorDot=document.getElementById('cursorDot');
+const cursorTrails=[];
+const TRAIL_COUNT=5;
+
+for(let i=0;i<TRAIL_COUNT;i++){
+  const trail=document.createElement('div');
+  trail.className='cursor-trail';
+  trail.style.opacity=(1-i/TRAIL_COUNT)*0.6;
+  trail.style.width=trail.style.height=(8-i)+'px';
+  document.body.appendChild(trail);
+  cursorTrails.push({el:trail,x:0,y:0});
+}
+
+let mouseX=0,mouseY=0,cursorX=0,cursorY=0;
+
 if(window.innerWidth>768){
   document.addEventListener('mousemove',e=>{
-    cursor.style.left=e.clientX-10+'px';
-    cursor.style.top=e.clientY-10+'px';
-    cursorDot.style.left=e.clientX-2+'px';
-    cursorDot.style.top=e.clientY-2+'px';
+    mouseX=e.clientX;
+    mouseY=e.clientY;
+    cursorDot.style.left=mouseX+'px';
+    cursorDot.style.top=mouseY+'px';
   });
-  document.querySelectorAll('a,button,.service,.price-card,.gal-item').forEach(el=>{
-    el.addEventListener('mouseenter',()=>{cursor.style.transform='scale(2)';cursor.style.borderColor='#d4af37'});
-    el.addEventListener('mouseleave',()=>{cursor.style.transform='scale(1)';cursor.style.borderColor='#b8860b'});
+
+  function animateCursor(){
+    cursorX+=(mouseX-cursorX)*0.2;
+    cursorY+=(mouseY-cursorY)*0.2;
+    cursor.style.left=cursorX+'px';
+    cursor.style.top=cursorY+'px';
+    
+    for(let i=cursorTrails.length-1;i>0;i--){
+      cursorTrails[i].x=cursorTrails[i-1].x;
+      cursorTrails[i].y=cursorTrails[i-1].y;
+    }
+    cursorTrails[0].x=cursorX;
+    cursorTrails[0].y=cursorY;
+    
+    cursorTrails.forEach(t=>{
+      t.el.style.left=t.x+'px';
+      t.el.style.top=t.y+'px';
+    });
+    
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  document.addEventListener('mousedown',()=>cursor.classList.add('click'));
+  document.addEventListener('mouseup',()=>cursor.classList.remove('click'));
+  
+  document.querySelectorAll('a,button,.service,.price-card,.gal-item,.filter-btn,.quiz-option,.config-opt,.carousel-dot,.carousel-arrow,.lightbox-nav,.share-btn,.step,.timeline-item,.to-top,.wa-widget,.sound-toggle,.magnetic,.faq-q').forEach(el=>{
+    el.addEventListener('mouseenter',()=>cursor.classList.add('hover'));
+    el.addEventListener('mouseleave',()=>cursor.classList.remove('hover'));
   });
 }
 
-// Частицы
+// ====================== ЧАСТИЦЫ С РЕАКЦИЕЙ НА МЫШЬ ======================
 const canvas=document.getElementById('particles');
 const ctx=canvas.getContext('2d');
 let particles=[];
 function resizeCanvas(){canvas.width=window.innerWidth;canvas.height=window.innerHeight}
 resizeCanvas();
 window.addEventListener('resize',resizeCanvas);
+
 class Particle{
-  constructor(){this.x=Math.random()*canvas.width;this.y=Math.random()*canvas.height;this.size=Math.random()*2+.5;this.speedX=Math.random()*.3-.15;this.speedY=Math.random()*.3-.15;this.opacity=Math.random()*.5+.1}
-  update(){this.x+=this.speedX;this.y+=this.speedY;if(this.x>canvas.width)this.x=0;if(this.x<0)this.x=canvas.width;if(this.y>canvas.height)this.y=0;if(this.y<0)this.y=canvas.height}
-  draw(){ctx.fillStyle=`rgba(184,134,11,${this.opacity})`;ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fill()}
+  constructor(){
+    this.reset();
+  }
+  reset(){
+    this.x=Math.random()*canvas.width;
+    this.y=Math.random()*canvas.height;
+    this.size=Math.random()*2+.5;
+    this.speedX=Math.random()*.3-.15;
+    this.speedY=Math.random()*.3-.15;
+    this.opacity=Math.random()*.5+.1;
+    this.baseOpacity=this.opacity;
+  }
+  update(){
+    this.x+=this.speedX;
+    this.y+=this.speedY;
+    if(this.x>canvas.width)this.x=0;
+    if(this.x<0)this.x=canvas.width;
+    if(this.y>canvas.height)this.y=0;
+    if(this.y<0)this.y=canvas.height;
+    
+    // Реакция на курсор
+    const dx=mouseX-this.x;
+    const dy=mouseY-this.y;
+    const dist=Math.sqrt(dx*dx+dy*dy);
+    if(dist<100){
+      const force=(100-dist)/100;
+      this.x-=dx*force*0.05;
+      this.y-=dy*force*0.05;
+      this.opacity=this.baseOpacity+force*0.5;
+    }else{
+      this.opacity+=(this.baseOpacity-this.opacity)*0.1;
+    }
+  }
+  draw(){
+    ctx.fillStyle=`rgba(184,134,11,${this.opacity})`;
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+    ctx.fill();
+  }
 }
-for(let i=0;i<50;i++)particles.push(new Particle());
-function animateParticles(){ctx.clearRect(0,0,canvas.width,canvas.height);particles.forEach(p=>{p.update();p.draw()});requestAnimationFrame(animateParticles)}
+
+for(let i=0;i<80;i++)particles.push(new Particle());
+
+function animateParticles(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  
+  // Линии между близкими частицами
+  for(let i=0;i<particles.length;i++){
+    for(let j=i+1;j<particles.length;j++){
+      const dx=particles[i].x-particles[j].x;
+      const dy=particles[i].y-particles[j].y;
+      const dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<100){
+        ctx.strokeStyle=`rgba(184,134,11,${0.15*(1-dist/100)})`;
+        ctx.lineWidth=.5;
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x,particles[i].y);
+        ctx.lineTo(particles[j].x,particles[j].y);
+        ctx.stroke();
+      }
+    }
+  }
+  
+  particles.forEach(p=>{p.update();p.draw()});
+  requestAnimationFrame(animateParticles);
+}
 animateParticles();
 
-// Прелоадер
+// ====================== ПРЕЛОАДЕР С % ======================
+let loadProgress=0;
+const preloaderInterval=setInterval(()=>{
+  loadProgress+=Math.random()*15;
+  if(loadProgress>=100){
+    loadProgress=100;
+    clearInterval(preloaderInterval);
+  }
+  document.getElementById('preloaderPercent').textContent=Math.floor(loadProgress)+'%';
+},100);
+
 window.addEventListener('load',()=>{
-  setTimeout(()=>document.getElementById('preloader').classList.add('hide'),800);
+  setTimeout(()=>{
+    document.getElementById('preloader').classList.add('hide');
+    unlockAchievement('welcome','👋','Добро пожаловать!','Начните исследование сайта');
+  },2000);
 });
 
-// Typewriter
-const typewriterTexts=['Бронзовые памятники','Художественное литьё','Сувенирная продукция'];
-let twIndex=0,twChar=0,twDeleting=false;
-function typewriter(){
-  const el=document.getElementById('typewriter');
-  if(!el)return;
-  const current=typewriterTexts[twIndex];
-  if(twDeleting){
-    el.textContent=current.substring(0,twChar-1);
-    twChar--;
-  }else{
-    el.textContent=current.substring(0,twChar+1);
-    twChar++;
-  }
-  let speed=twDeleting?50:100;
-  if(!twDeleting&&twChar===current.length){speed=2000;twDeleting=true}
-  else if(twDeleting&&twChar===0){twDeleting=false;twIndex=(twIndex+1)%typewriterTexts.length;speed=500}
-  setTimeout(typewriter,speed);
-}
-typewriter();
+// ====================== ЗВУКИ (Web Audio API) ======================
+let audioCtx=null;
+let soundEnabled=false;
+const soundToggle=document.getElementById('soundToggle');
 
-// Прогресс-бар
+function initAudio(){
+  if(!audioCtx){
+    try{
+      audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+    }catch(e){
+      console.log('Audio not supported');
+    }
+  }
+}
+
+function playSound(freq,duration=0.1,type='sine',volume=0.1){
+  if(!soundEnabled||!audioCtx)return;
+  try{
+    const osc=audioCtx.createOscillator();
+    const gain=audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.frequency.value=freq;
+    osc.type=type;
+    gain.gain.setValueAtTime(volume,audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+duration);
+    osc.start();
+    osc.stop(audioCtx.currentTime+duration);
+  }catch(e){}
+}
+
+function playClick(){playSound(800,0.05,'square',0.05)}
+function playHover(){playSound(400,0.03,'sine',0.03)}
+function playSuccess(){playSound(523,0.1);setTimeout(()=>playSound(659,0.1),100);setTimeout(()=>playSound(784,0.15),200)}
+function playCoin(){playSound(988,0.05,'square',0.08);setTimeout(()=>playSound(1319,0.08,'square',0.08),50)}
+function playAchievement(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>playSound(f,0.15,'sine',0.1),i*80))}
+function playError(){playSound(200,0.2,'sawtooth',0.08)}
+
+soundToggle.addEventListener('click',()=>{
+  initAudio();
+  soundEnabled=!soundEnabled;
+  soundToggle.classList.toggle('active',soundEnabled);
+  soundToggle.textContent=soundEnabled?'🔊':'🔇';
+  if(soundEnabled){
+    playSuccess();
+    unlockAchievement('sound_on','🔊','Звук включён','Теперь сайт звучит');
+  }
+});
+
+// ====================== ПРОГРЕСС-БАРЫ ======================
 window.addEventListener('scroll',()=>{
   const h=document.documentElement;
   const pct=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100;
   document.getElementById('progressBar').style.width=pct+'%';
   document.getElementById('toTop').classList.toggle('show',h.scrollTop>400);
+  document.getElementById('mainNav').classList.toggle('scrolled',h.scrollTop>50);
 });
 
-// Роутинг
+// ====================== TYPEWRITER С НЕСКОЛЬКИМИ ФРАЗАМИ ======================
+const typewriterTexts=['БРОНЗОВЫЕ ПАМЯТНИКИ','ХУДОЖЕСТВЕННОЕ ЛИТЬЁ','СУВЕНИРНАЯ ПРОДУКЦИЯ','ОТ 2 000 000 ₽'];
+let twIndex=0,twChar=0,twDeleting=false;
+const typewriterEl=document.getElementById('typewriter');
+
+function typewriter(){
+  if(!typewriterEl)return;
+  const current=typewriterTexts[twIndex];
+  if(twDeleting){
+    typewriterEl.textContent=current.substring(0,twChar-1);
+    typewriterEl.dataset.text=typewriterEl.textContent;
+    twChar--;
+  }else{
+    typewriterEl.textContent=current.substring(0,twChar+1);
+    typewriterEl.dataset.text=typewriterEl.textContent;
+    twChar++;
+  }
+  let speed=twDeleting?40:80;
+  if(!twDeleting&&twChar===current.length){speed=2500;twDeleting=true}
+  else if(twDeleting&&twChar===0){twDeleting=false;twIndex=(twIndex+1)%typewriterTexts.length;speed=500}
+  setTimeout(typewriter,speed);
+}
+typewriter();
+
+// ====================== РОУТИНГ ======================
 const pages=document.querySelectorAll('.page');
 const links=document.querySelectorAll('[data-page]');
 const menu=document.getElementById('menu');
 const burger=document.getElementById('burger');
 const breadcrumbs=document.getElementById('breadcrumbs');
 const pageNames={home:'Главная',pamyatniki:'Памятники',suveniry:'Сувениры',about:'О мастерской',contacts:'Контакты'};
+let currentPage='home';
+const visitedPages=new Set(['home']);
 
 function showPage(id){
   pages.forEach(p=>p.classList.toggle('active',p.id==='page-'+id));
@@ -936,7 +1482,19 @@ function showPage(id){
   menu.classList.remove('open');
   burger.classList.remove('open');
   breadcrumbs.innerHTML=`<a href="#home" data-page="home">Главная</a>${id!=='home'?`<span>›</span><a href="#${id}" data-page="${id}">${pageNames[id]}</a>`:''}`;
+  currentPage=id;
+  visitedPages.add(id);
+  
+  // Обновляем прогресс исследования
+  document.getElementById('pageProgress').style.width=(visitedPages.size/5*100)+'%';
+  
+  // Достижение за исследование
+  if(visitedPages.size===5&&!localStorage.getItem('ach_explorer')){
+    unlockAchievement('explorer','🗺️','Исследователь','Вы посетили все разделы');
+  }
+  
   setTimeout(()=>{initReveal();initCountUp()},100);
+  playClick();
 }
 
 links.forEach(l=>{
@@ -946,6 +1504,7 @@ links.forEach(l=>{
     history.pushState(null,'','#'+id);
     showPage(id);
   });
+  l.addEventListener('mouseenter',playHover);
 });
 
 window.addEventListener('popstate',()=>{
@@ -955,11 +1514,12 @@ window.addEventListener('popstate',()=>{
 burger.addEventListener('click',()=>{
   menu.classList.toggle('open');
   burger.classList.toggle('open');
+  playClick();
 });
 
 showPage(location.hash.replace('#','')||'home');
 
-// Прокрутка к форме с автовыбором темы
+// ====================== ПРОКРУТКА К ФОРМЕ ======================
 function scrollToForm(topic){
   showPage('contacts');
   setTimeout(()=>{
@@ -978,65 +1538,88 @@ function scrollToForm(topic){
   },300);
 }
 
-// Lightbox
+// ====================== LIGHTBOX ======================
 const galleryImages=['images/pamyatnik.jpg','images/portret.jpg','images/ograda.jpg'];
 let currentLightbox=0;
+
 function openLightbox(src,index){
   currentLightbox=index||0;
   document.getElementById('lightbox-img').src=src;
+  document.getElementById('lightboxCounter').textContent=`${currentLightbox+1} / ${galleryImages.length}`;
   document.getElementById('lightbox').classList.add('show');
   document.body.style.overflow='hidden';
+  playClick();
 }
+
 function closeLightbox(){
   document.getElementById('lightbox').classList.remove('show');
   document.body.style.overflow='';
 }
+
 function changeLightbox(dir){
   currentLightbox=(currentLightbox+dir+galleryImages.length)%galleryImages.length;
   document.getElementById('lightbox-img').src=galleryImages[currentLightbox];
+  document.getElementById('lightboxCounter').textContent=`${currentLightbox+1} / ${galleryImages.length}`;
+  playClick();
 }
+
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape')closeLightbox();
   if(e.key==='ArrowLeft')changeLightbox(-1);
   if(e.key==='ArrowRight')changeLightbox(1);
 });
 
-// Модальные окна
+// ====================== МОДАЛЬНЫЕ ОКНА ======================
 function openModal(type){
   document.getElementById('modal'+type.charAt(0).toUpperCase()+type.slice(1)).classList.add('show');
   document.body.style.overflow='hidden';
+  playClick();
 }
 function closeModal(type){
   document.getElementById('modal'+type.charAt(0).toUpperCase()+type.slice(1)).classList.remove('show');
   document.body.style.overflow='';
 }
 document.querySelectorAll('.modal').forEach(m=>{
-  m.addEventListener('click',e=>{if(e.target===m){m.classList.remove('show');document.body.style.overflow=''}});
+  m.addEventListener('click',e=>{
+    if(e.target===m){
+      m.classList.remove('show');
+      document.body.style.overflow='';
+    }
+  });
 });
 
-// Карусель отзывов
+// ====================== КАРУСЕЛЬ ОТЗЫВОВ ======================
 let currentReview=0;
 const reviewsTrack=document.getElementById('reviewsTrack');
-const reviewCount=3;
+const reviewCount=4;
 const dotsContainer=document.getElementById('carouselDots');
+
 for(let i=0;i<reviewCount;i++){
   const dot=document.createElement('div');
   dot.className='carousel-dot'+(i===0?' active':'');
   dot.onclick=()=>goToReview(i);
   dotsContainer.appendChild(dot);
 }
+
 function goToReview(index){
   currentReview=index;
   reviewsTrack.style.transform=`translateX(-${index*100}%)`;
   document.querySelectorAll('.carousel-dot').forEach((d,i)=>d.classList.toggle('active',i===index));
 }
+
 function moveCarousel(dir){
   currentReview=(currentReview+dir+reviewCount)%reviewCount;
   goToReview(currentReview);
+  playClick();
 }
-setInterval(()=>moveCarousel(1),6000);
 
-// Фильтры галереи
+let carouselTimer=setInterval(()=>moveCarousel(1),6000);
+document.querySelector('.reviews-carousel').addEventListener('mouseenter',()=>clearInterval(carouselTimer));
+document.querySelector('.reviews-carousel').addEventListener('mouseleave',()=>{
+  carouselTimer=setInterval(()=>moveCarousel(1),6000);
+});
+
+// ====================== ФИЛЬТРЫ ГАЛЕРЕИ ======================
 document.querySelectorAll('.filter-btn').forEach(btn=>{
   btn.addEventListener('click',()=>{
     document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
@@ -1045,71 +1628,424 @@ document.querySelectorAll('.filter-btn').forEach(btn=>{
     document.querySelectorAll('.gal-item').forEach(item=>{
       if(filter==='all'||item.dataset.category===filter){
         item.classList.remove('hidden');
+        item.classList.add('showing');
+      }else{
+        item.classList.add('hidden');
+        item.classList.remove('showing');
+      }
+    });
+    playClick();
+  });
+});
+
+// ====================== ГОЛОСОВАНИЕ ======================
+function voteItem(btn){
+  btn.classList.toggle('voted');
+  const countEl=btn.parentElement.querySelector('.vote-num');
+  let count=parseInt(countEl.textContent);
+  if(btn.classList.contains('voted')){
+    btn.textContent='♥';
+    countEl.textContent=count+1;
+    playSuccess();
+    if(!localStorage.getItem('ach_voted')){
+      unlockAchievement('voted','❤️','Голос подан','Вы оценили работу');
+    }
+  }else{
+    btn.textContent='♡';
+    countEl.textContent=count-1;
+  }
+}
+
+// ====================== FAQ ПОИСК С ПОДСВЕТКОЙ ======================
+const faqSearch=document.getElementById('faqSearch');
+const faqCount=document.getElementById('faqCount');
+
+if(faqSearch){
+  faqSearch.addEventListener('input',e=>{
+    const query=e.target.value.toLowerCase();
+    let visibleCount=0;
+    document.querySelectorAll('.faq-item').forEach(item=>{
+      const q=item.querySelector('.faq-q');
+      const a=item.querySelector('.faq-a');
+      const qText=q.textContent.toLowerCase();
+      const aText=a.textContent.toLowerCase();
+      const originalQ=q.dataset.original||(q.dataset.original=q.textContent);
+      const originalA=a.dataset.original||(a.dataset.original=a.textContent);
+      
+      if(!query){
+        item.classList.remove('hidden');
+        q.innerHTML=originalQ;
+        a.innerHTML=originalA;
+        visibleCount++;
+      }else if(qText.includes(query)||aText.includes(query)){
+        item.classList.remove('hidden');
+        q.innerHTML=originalQ.replace(new RegExp(query,'gi'),m=>`<mark>${m}</mark>`);
+        a.innerHTML=originalA.replace(new RegExp(query,'gi'),m=>`<mark>${m}</mark>`);
+        visibleCount++;
       }else{
         item.classList.add('hidden');
       }
     });
+    faqCount.textContent=`${visibleCount} ${visibleCount===1?'вопрос':visibleCount<5?'вопроса':'вопросов'}`;
   });
-});
+}
 
-// FAQ поиск
-document.getElementById('faqSearch').addEventListener('input',e=>{
-  const query=e.target.value.toLowerCase();
-  document.querySelectorAll('.faq-item').forEach(item=>{
-    const q=item.querySelector('.faq-q').textContent.toLowerCase();
-    const a=item.querySelector('.faq-a').textContent.toLowerCase();
-    item.classList.toggle('hidden',!q.includes(query)&&!a.includes(query));
-  });
-});
-
-// FAQ аккордеон
 document.querySelectorAll('.faq-item').forEach(item=>{
   item.querySelector('.faq-q').addEventListener('click',()=>{
     item.classList.toggle('open');
+    playClick();
   });
 });
 
-// Count-up анимация
-function initCountUp(){
-  document.querySelectorAll('.stat-num[data-count]').forEach(el=>{
-    if(el.dataset.animated)return;
-    const target=parseInt(el.dataset.count);
-    const duration=2000;
-    const step=target/(duration/16);
-    let current=0;
-    const timer=setInterval(()=>{
-      current+=step;
-      if(current>=target){current=target;clearInterval(timer);el.dataset.animated='true'}
-      el.textContent=Math.floor(current)+(target>100?'+':'');
-    },16);
-  });
-}
-
-// Reveal-анимации
-function initReveal(){
-  const obs=new IntersectionObserver(entries=>{
-    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
-  },{threshold:0.1});
-  document.querySelectorAll('.reveal:not(.visible)').forEach(el=>obs.observe(el));
-}
-initReveal();
-
-// Калькулятор
+// ====================== КАЛЬКУЛЯТОР ======================
 function updateCalc(){
   const type=parseInt(document.getElementById('calcType').value);
   const weight=parseInt(document.getElementById('calcWeight').value)||1;
   const complexity=parseFloat(document.getElementById('calcComplexity').value);
+  const urgency=parseFloat(document.getElementById('calcUrgency').value);
+  document.getElementById('weightVal').textContent=weight;
+  
   const basePrice=type;
   const weightPrice=weight*50000;
-  const total=Math.round((basePrice+weightPrice)*complexity);
-  document.getElementById('calcResult').textContent=total.toLocaleString('ru-RU')+' ₽';
+  const total=Math.round((basePrice+weightPrice)*complexity*urgency);
+  
+  const el=document.getElementById('calcResult');
+  el.classList.add('changing');
+  setTimeout(()=>el.classList.remove('changing'),300);
+  el.textContent=total.toLocaleString('ru-RU')+' ₽';
+  playHover();
 }
-['calcType','calcWeight','calcComplexity'].forEach(id=>{
-  document.getElementById(id).addEventListener('input',updateCalc);
+
+['calcType','calcWeight','calcComplexity','calcUrgency'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el){
+    el.addEventListener('input',updateCalc);
+    el.addEventListener('change',updateCalc);
+  }
 });
 updateCalc();
 
-// Маска телефона
+// ====================== 360 ПРОСМОТР ======================
+const viewerCanvas=document.getElementById('viewerCanvas');
+const viewerObject=document.getElementById('viewerObject');
+const viewerAngle=document.getElementById('viewerAngle');
+const viewerAngleVal=document.getElementById('viewerAngleVal');
+let isDragging=false,startX=0,currentAngle=0,autoRotate=true;
+
+if(viewerCanvas){
+  viewerCanvas.addEventListener('mousedown',e=>{
+    isDragging=true;
+    startX=e.clientX;
+    autoRotate=false;
+    viewerCanvas.style.cursor='grabbing';
+  });
+  
+  document.addEventListener('mousemove',e=>{
+    if(isDragging){
+      const dx=e.clientX-startX;
+      currentAngle+=dx*0.5;
+      startX=e.clientX;
+      updateViewer();
+    }
+  });
+  
+  document.addEventListener('mouseup',()=>{
+    isDragging=false;
+    viewerCanvas.style.cursor='grab';
+  });
+  
+  viewerAngle.addEventListener('input',e=>{
+    currentAngle=parseFloat(e.target.value);
+    autoRotate=false;
+    updateViewer();
+  });
+  
+  function updateViewer(){
+    viewerObject.style.transform=`translate(-50%,-50%) rotateY(${currentAngle}deg)`;
+    const displayAngle=Math.round(((currentAngle%360)+360)%360);
+    viewerAngleVal.textContent=displayAngle+'°';
+    viewerAngle.value=displayAngle;
+  }
+  
+  // Автоповорот
+  setInterval(()=>{
+    if(autoRotate){
+      currentAngle+=0.5;
+      updateViewer();
+    }
+  },50);
+  
+  updateViewer();
+}
+
+// ====================== КОНФИГУРАТОР ======================
+let configData={type:40000,matMult:1,qtyMult:1,icon:'🏆',gradient:'linear-gradient(135deg,#b8860b,#8b6508)'};
+
+function updateConfig(){
+  const total=Math.round(configData.type*configData.matMult*configData.qtyMult);
+  document.getElementById('configTotal').textContent=total.toLocaleString('ru-RU')+' ₽';
+  document.getElementById('configIcon').textContent=configData.icon;
+  document.getElementById('configMaterial').style.background=configData.gradient;
+  playClick();
+}
+
+document.querySelectorAll('#configType .config-opt').forEach(opt=>{
+  opt.addEventListener('click',()=>{
+    document.querySelectorAll('#configType .config-opt').forEach(o=>o.classList.remove('active'));
+    opt.classList.add('active');
+    configData.type=parseInt(opt.dataset.price);
+    configData.icon=opt.dataset.icon;
+    updateConfig();
+  });
+});
+
+document.querySelectorAll('#configMat .config-opt').forEach(opt=>{
+  opt.addEventListener('click',()=>{
+    document.querySelectorAll('#configMat .config-opt').forEach(o=>o.classList.remove('active'));
+    opt.classList.add('active');
+    configData.matMult=parseFloat(opt.dataset.mult);
+    configData.gradient=opt.dataset.gradient;
+    updateConfig();
+  });
+});
+
+document.querySelectorAll('#configQty .config-opt').forEach(opt=>{
+  opt.addEventListener('click',()=>{
+    document.querySelectorAll('#configQty .config-opt').forEach(o=>o.classList.remove('active'));
+    opt.classList.add('active');
+    configData.qtyMult=parseFloat(opt.dataset.mult);
+    updateConfig();
+  });
+});
+
+updateConfig();
+
+// ====================== ТАЙМЛАЙН АНИМАЦИЯ ======================
+// (уже через reveal)
+
+// ====================== КВИЗ ======================
+let quizStep=1;
+let quizAnswers={};
+
+function selectQuizOption(btn,value){
+  btn.parentElement.querySelectorAll('.quiz-option').forEach(o=>o.classList.remove('selected'));
+  btn.classList.add('selected');
+  quizAnswers[quizStep]=value;
+  playClick();
+  
+  setTimeout(()=>{
+    if(quizStep<3){
+      document.querySelector(`.quiz-step[data-step="${quizStep}"]`).classList.remove('active');
+      quizStep++;
+      document.querySelector(`.quiz-step[data-step="${quizStep}"]`).classList.add('active');
+      document.getElementById('quizProgressBar').style.width=(quizStep/3*100)+'%';
+    }else{
+      showQuizResult();
+    }
+  },300);
+}
+
+function showQuizResult(){
+  document.querySelectorAll('.quiz-step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('quizProgressBar').style.width='100%';
+  
+  const type=quizAnswers[1];
+  const budget=quizAnswers[2];
+  const time=quizAnswers[3];
+  
+  let recommendation='';
+  if(type==='pamyatnik'){
+    recommendation='Мы рекомендуем портретный бронзовый памятник. Инженер свяжется с вами для обсуждения 3D-модели и портретного сходства.';
+  }else if(type==='suvenir'){
+    recommendation='Отличный выбор! Корпоративные награды из бронзы — статусный подарок. Поможем с дизайном.';
+  }else if(type==='skulptura'){
+    recommendation='Бронзовая скульптура — это произведение искусства. Предложим варианты по вашему бюджету.';
+  }else{
+    recommendation='Бронзовая табличка или номер дома — практично и престижно. Сделаем макет бесплатно.';
+  }
+  
+  document.getElementById('quizResultText').textContent=recommendation;
+  document.getElementById('quizResult').classList.add('show');
+  playSuccess();
+  unlockAchievement('quiz_done','🎯','Квиз пройден','Вы подобрали изделие');
+}
+
+// ====================== МИНИ-ИГРА ======================
+let minigameScore=0;
+let minigameTime=30;
+let minigameInterval=null;
+let minigameCoinInterval=null;
+let minigameActive=false;
+
+function startMinigame(){
+  document.getElementById('minigame').classList.add('show');
+  minigameScore=0;
+  minigameTime=30;
+  document.getElementById('minigameScore').textContent=0;
+  document.getElementById('minigameTime').textContent=30;
+  minigameActive=true;
+  
+  minigameInterval=setInterval(()=>{
+    minigameTime--;
+    document.getElementById('minigameTime').textContent=minigameTime;
+    if(minigameTime<=0)endMinigame();
+  },1000);
+  
+  minigameCoinInterval=setInterval(spawnCoin,800);
+  playSuccess();
+}
+
+function spawnCoin(){
+  if(!minigameActive)return;
+  const canvas=document.getElementById('minigameCanvas');
+  const coin=document.createElement('div');
+  coin.className='coin';
+  coin.style.left=Math.random()*(canvas.offsetWidth-30)+'px';
+  coin.style.top='-30px';
+  canvas.appendChild(coin);
+  
+  let posY=-30;
+  const fall=setInterval(()=>{
+    posY+=5;
+    coin.style.top=posY+'px';
+    
+    // Проверка столкновения с paddle
+    const paddle=document.getElementById('minigamePaddle');
+    const paddleRect=paddle.getBoundingClientRect();
+    const coinRect=coin.getBoundingClientRect();
+    
+    if(coinRect.bottom>=paddleRect.top&&coinRect.left<paddleRect.right&&coinRect.right>paddleRect.left){
+      minigameScore++;
+      document.getElementById('minigameScore').textContent=minigameScore;
+      coin.remove();
+      clearInterval(fall);
+      playCoin();
+    }
+    
+    if(posY>canvas.offsetHeight){
+      coin.remove();
+      clearInterval(fall);
+    }
+  },30);
+}
+
+function endMinigame(){
+  minigameActive=false;
+  clearInterval(minigameInterval);
+  clearInterval(minigameCoinInterval);
+  document.querySelectorAll('.coin').forEach(c=>c.remove());
+  
+  let msg='';
+  if(minigameScore>=20){
+    msg=`Отлично! Вы поймали ${minigameScore} монет! Ваш промокод: BRONZE20`;
+    unlockAchievement('game_master','🏆','Мастер игры','20+ монет за раунд');
+  }else if(minigameScore>=10){
+    msg=`Хороший результат! ${minigameScore} монет. Промокод: BRONZE10`;
+  }else{
+    msg=`Вы поймали ${minigameScore} монет. Попробуйте ещё раз!`;
+  }
+  
+  showToast(msg);
+  setTimeout(closeMinigame,3000);
+}
+
+function closeMinigame(){
+  document.getElementById('minigame').classList.remove('show');
+  minigameActive=false;
+  clearInterval(minigameInterval);
+  clearInterval(minigameCoinInterval);
+  document.querySelectorAll('.coin').forEach(c=>c.remove());
+}
+
+// Paddle движение
+const minigameCanvas=document.getElementById('minigameCanvas');
+const minigamePaddle=document.getElementById('minigamePaddle');
+if(minigameCanvas&&minigamePaddle){
+  minigameCanvas.addEventListener('mousemove',e=>{
+    const rect=minigameCanvas.getBoundingClientRect();
+    const x=e.clientX-rect.left-50;
+    minigamePaddle.style.left=Math.max(0,Math.min(x,rect.width-100))+'px';
+  });
+}
+
+// ====================== KONAMI CODE ======================
+const konamiCode=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+let konamiIndex=0;
+
+document.addEventListener('keydown',e=>{
+  if(e.key===konamiCode[konamiIndex]){
+    konamiIndex++;
+    if(konamiIndex===konamiCode.length){
+      document.getElementById('konamiOverlay').classList.add('show');
+      playAchievement();
+      unlockAchievement('konami','🎮','Секретный код','Konami Code активирован');
+      konamiIndex=0;
+    }
+  }else{
+    konamiIndex=0;
+  }
+});
+
+function closeKonami(){
+  document.getElementById('konamiOverlay').classList.remove('show');
+  showToast('Промокод BRONZE2026 скопирован! Скидка 10%');
+  playSuccess();
+}
+
+// ====================== ДОСТИЖЕНИЯ ======================
+function unlockAchievement(id,ico,title,text){
+  if(localStorage.getItem('ach_'+id))return;
+  localStorage.setItem('ach_'+id,'1');
+  
+  const ach=document.createElement('div');
+  ach.className='achievement';
+  ach.innerHTML=`<div class="ico">${ico}</div><div class="text"><strong>${title}</strong><span>${text}</span></div>`;
+  document.getElementById('achievements').appendChild(ach);
+  
+  setTimeout(()=>ach.classList.add('show'),50);
+  playAchievement();
+  
+  setTimeout(()=>{
+    ach.classList.remove('show');
+    setTimeout(()=>ach.remove(),500);
+  },4000);
+}
+
+// ====================== ЖИВЫЕ УВЕДОМЛЕНИЯ ======================
+const liveNotifications=[
+  {text:'<strong>Алексей</strong> из Москвы заказал бронзовый памятник',time:'2 минуты назад'},
+  {text:'<strong>ООО «УралСтрой»</strong> заказало партию наград',time:'5 минут назад'},
+  {text:'<strong>Мария</strong> из Челябинска оставила заявку на табличку',time:'8 минут назад'},
+  {text:'<strong>Дмитрий</strong> из Казани заказал номер дома',time:'12 минут назад'},
+  {text:'<strong>Елена</strong> из Перми заказала подарочные изделия',time:'15 минут назад'},
+  {text:'<strong>Администрация</strong> г. Нижний Тагил — реставрация памятника',time:'20 минут назад'},
+  {text:'<strong>Сергей</strong> из Тюмени — скульптура «Олень»',time:'25 минут назад'}
+];
+let notifIndex=0;
+
+function showLiveNotification(){
+  const notif=liveNotifications[notifIndex%liveNotifications.length];
+  document.getElementById('liveText').innerHTML=notif.text;
+  document.getElementById('liveTime').textContent=notif.time;
+  const el=document.getElementById('liveNotification');
+  el.classList.add('show');
+  playHover();
+  setTimeout(()=>el.classList.remove('show'),5000);
+  notifIndex++;
+}
+
+setTimeout(showLiveNotification,8000);
+setInterval(showLiveNotification,18000);
+
+// ====================== СЧЁТЧИК ОНЛАЙН ======================
+function updateOnline(){
+  const base=12;
+  const variation=Math.floor(Math.random()*7)-3;
+  document.getElementById('onlineCount').textContent=Math.max(8,base+variation);
+}
+setInterval(updateOnline,8000);
+
+// ====================== МАСКА ТЕЛЕФОНА ======================
 const phoneInput=document.getElementById('phone');
 if(phoneInput){
   phoneInput.addEventListener('input',e=>{
@@ -1126,9 +2062,10 @@ if(phoneInput){
   });
 }
 
-// Прогресс формы
+// ====================== ПРОГРЕСС ФОРМЫ ======================
 const formInputs=document.querySelectorAll('#orderForm input,#orderForm textarea,#orderForm select');
 const formProgress=document.getElementById('formProgress');
+
 function updateFormProgress(){
   let filled=0;
   formInputs.forEach(input=>{
@@ -1139,93 +2076,254 @@ function updateFormProgress(){
 }
 formInputs.forEach(input=>input.addEventListener('input',updateFormProgress));
 
-// Живые уведомления
-const liveNotifications=[
-  {text:'Алексей из Москвы заказал бронзовый памятник',time:'2 минуты назад'},
-  {text:'ООО «УралСтрой» заказало партию наград',time:'5 минут назад'},
-  {text:'Мария из Челябинска оставила заявку на табличку',time:'8 минут назад'},
-  {text:'Дмитрий из Казани заказал номер дома',time:'12 минут назад'},
-  {text:'Елена из Перми заказала подарочные изделия',time:'15 минут назад'}
-];
-let notifIndex=0;
-function showLiveNotification(){
-  const notif=liveNotifications[notifIndex%liveNotifications.length];
-  document.getElementById('liveText').textContent=notif.text;
-  document.getElementById('liveTime').textContent=notif.time;
-  const el=document.getElementById('liveNotification');
-  el.classList.add('show');
-  setTimeout(()=>el.classList.remove('show'),5000);
-  notifIndex++;
-}
-setTimeout(showLiveNotification,5000);
-setInterval(showLiveNotification,15000);
-
-// Счётчик онлайн
-function updateOnline(){
-  const base=12;
-  const variation=Math.floor(Math.random()*5)-2;
-  document.getElementById('onlineCount').textContent=Math.max(8,base+variation);
-}
-setInterval(updateOnline,8000);
-
-// Cookie
+// ====================== COOKIE ======================
 function acceptCookie(){
   document.getElementById('cookie').classList.remove('show');
   localStorage.setItem('cookieAccepted','1');
+  playClick();
 }
 if(!localStorage.getItem('cookieAccepted')){
-  setTimeout(()=>document.getElementById('cookie').classList.add('show'),3000);
+  setTimeout(()=>document.getElementById('cookie').classList.add('show'),3500);
 }
 
-// Toast
+// ====================== TOAST ======================
 function showToast(msg,type='success'){
   const toast=document.getElementById('toast');
   toast.textContent=msg;
   toast.className='toast show'+(type==='error'?' error':'');
-  setTimeout(()=>toast.classList.remove('show'),3500);
+  playSuccess();
+  setTimeout(()=>toast.classList.remove('show'),4000);
 }
 
-// Форма
+// ====================== ФОРМА ======================
 document.getElementById('orderForm').addEventListener('submit',function(e){
   const honey=this.querySelector('[name="_honey"]');
   if(honey&&honey.value.trim()!==''){
     e.preventDefault();
+    playError();
     return;
   }
   const toast=document.getElementById('toast');
   toast.textContent='Заявка отправляется...';
   toast.style.background='#2a7a3a';
   toast.classList.add('show');
-  setTimeout(()=>toast.classList.remove('show'),2500);
+  playSuccess();
+  setTimeout(()=>toast.classList.remove('show'),3000);
+  unlockAchievement('form_sent','✉️','Заявка отправлена','Спасибо за обращение!');
 });
 
-// Параллакс эффект для hero
+// ====================== REVEAL ======================
+function initReveal(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  },{threshold:0.1});
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el=>obs.observe(el));
+}
+initReveal();
+
+// ====================== COUNT-UP ======================
+function initCountUp(){
+  document.querySelectorAll('.stat-num[data-count]').forEach(el=>{
+    if(el.dataset.animated)return;
+    const rect=el.getBoundingClientRect();
+    if(rect.top>window.innerHeight)return;
+    
+    const target=parseInt(el.dataset.count);
+    const duration=2000;
+    const step=target/(duration/16);
+    let current=0;
+    
+    const timer=setInterval(()=>{
+      current+=step;
+      if(current>=target){
+        current=target;
+        clearInterval(timer);
+        el.dataset.animated='true';
+      }
+      el.textContent=Math.floor(current)+(target>=100?'+':'');
+    },16);
+  });
+}
+
+// Запуск count-up при скролле
+window.addEventListener('scroll',initCountUp);
+setTimeout(initCountUp,500);
+
+// ====================== 3D TILT ЭФФЕКТ ======================
+document.querySelectorAll('.tilt').forEach(el=>{
+  el.addEventListener('mousemove',e=>{
+    if(window.innerWidth<=768)return;
+    const rect=el.getBoundingClientRect();
+    const x=e.clientX-rect.left;
+    const y=e.clientY-rect.top;
+    const centerX=rect.width/2;
+    const centerY=rect.height/2;
+    const rotateX=((y-centerY)/centerY)*-8;
+    const rotateY=((x-centerX)/centerX)*8;
+    el.style.transform=`perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+  });
+  el.addEventListener('mouseleave',()=>{
+    el.style.transform='';
+  });
+});
+
+// ====================== МАГНИТНЫЕ КНОПКИ ======================
+document.querySelectorAll('.magnetic').forEach(el=>{
+  el.addEventListener('mousemove',e=>{
+    if(window.innerWidth<=768)return;
+    const rect=el.getBoundingClientRect();
+    const x=e.clientX-rect.left-rect.width/2;
+    const y=e.clientY-rect.top-rect.height/2;
+    el.style.transform=`translate(${x*0.15}px,${y*0.15}px)`;
+  });
+  el.addEventListener('mouseleave',()=>{
+    el.style.transform='';
+  });
+});
+
+// ====================== СЧЁТЧИК ПОСЕЩЕНИЙ ======================
+let visits=parseInt(localStorage.getItem('visits')||'0')+1;
+localStorage.setItem('visits',visits);
+const vc=document.getElementById('visitCount');
+if(vc)vc.textContent=visits;
+
+if(visits===1){
+  setTimeout(()=>unlockAchievement('first_visit','🎉','Первый визит','Добро пожаловать в Урал Литьё'),3000);
+}else if(visits===5){
+  setTimeout(()=>unlockAchievement('loyal','⭐','Постоянный гость','5 посещений сайта'),3000);
+}
+
+// ====================== ПАСХАЛКА: 5 КЛИКОВ ПО ЛОГО ======================
+let logoClicks=0;
+document.querySelector('.logo').addEventListener('click',()=>{
+  logoClicks++;
+  if(logoClicks>=5){
+    logoClicks=0;
+    showToast('🎁 Пасхалка найдена! Промокод: URAL5');
+    unlockAchievement('logo_secret','🔮','Секрет логотипа','5 кликов подряд');
+    playAchievement();
+  }
+});
+
+// ====================== ПАСХАЛКА: ТРОЙНОЙ КЛИК В HERO ======================
+let heroClicks=0;
+let heroTimer=null;
+document.querySelector('.hero')?.addEventListener('click',e=>{
+  if(e.target.closest('a,button'))return;
+  heroClicks++;
+  clearTimeout(heroTimer);
+  heroTimer=setTimeout(()=>heroClicks=0,500);
+  if(heroClicks>=3){
+    heroClicks=0;
+    showToast('✨ Бронзовая пыль! Промокод: DUST15');
+    unlockAchievement('triple_click','✨','Тройной клик','Секретная комбинация');
+    playAchievement();
+    // Визуальный эффект
+    for(let i=0;i<30;i++){
+      const spark=document.createElement('div');
+      spark.style.cssText=`position:fixed;left:${e.clientX}px;top:${e.clientY}px;width:5px;height:5px;background:#d4af37;border-radius:50%;pointer-events:none;z-index:9999;animation:spark ${Math.random()*1+0.5}s ease-out forwards`;
+      document.body.appendChild(spark);
+      setTimeout(()=>spark.remove(),1500);
+    }
+  }
+});
+
+// Добавляем анимацию spark
+const sparkStyle=document.createElement('style');
+sparkStyle.textContent=`@keyframes spark{to{transform:translate(${Math.random()*200-100}px,${Math.random()*200-100}px) scale(0);opacity:0}}`;
+document.head.appendChild(sparkStyle);
+
+// ====================== ПАСХАЛКА: SHAKE ТЕЛЕФОН (DESKTOP: ТРЯСКА ОКНА) ======================
+let lastScrollY=0;
+let shakeCount=0;
 window.addEventListener('scroll',()=>{
-  const scrolled=window.pageYOffset;
-  document.querySelectorAll('.hero').forEach(hero=>{
-    hero.style.backgroundPositionY=scrolled*.5+'px';
-  });
+  const delta=Math.abs(window.scrollY-lastScrollY);
+  if(delta>100){
+    shakeCount++;
+    if(shakeCount>=10&&!localStorage.getItem('ach_shaker')){
+      unlockAchievement('shaker','🌊','Активный скроллер','10 быстрых прокруток');
+    }
+  }
+  lastScrollY=window.scrollY;
 });
 
-// Анимация кнопок при клике
-document.querySelectorAll('.btn').forEach(btn=>{
-  btn.addEventListener('click',function(e){
-    const ripple=document.createElement('span');
-    ripple.style.cssText=`position:absolute;background:rgba(255,255,255,.3);border-radius:50%;transform:scale(0);animation:ripple .6s;pointer-events:none`;
-    const rect=this.getBoundingClientRect();
-    const size=Math.max(rect.width,rect.height);
-    ripple.style.width=ripple.style.height=size+'px';
-    ripple.style.left=e.clientX-rect.left-size/2+'px';
-    ripple.style.top=e.clientY-rect.top-size/2+'px';
-    this.appendChild(ripple);
-    setTimeout(()=>ripple.remove(),600);
-  });
+// ====================== HOVER SOUNDS НА ВСЕХ ИНТЕРАКТИВНЫХ ======================
+document.querySelectorAll('a,button,.service,.price-card,.gal-item,.step,.filter-btn,.config-opt,.quiz-option').forEach(el=>{
+  el.addEventListener('mouseenter',playHover);
 });
 
-// Добавляем анимацию ripple
-const style=document.createElement('style');
-style.textContent=`@keyframes ripple{to{transform:scale(4);opacity:0}}`;
-document.head.appendChild(style);
+// ====================== АВТО-ПОДСКАЗКА ЧЕРЕЗ 30 СЕК ======================
+setTimeout(()=>{
+  if(visitedPages.size===1&&!localStorage.getItem('hint_shown')){
+    showToast('💡 Попробуйте квиз — подберём изделие за 30 секунд');
+    localStorage.setItem('hint_shown','1');
+  }
+},30000);
+
+// ====================== EASTER EGG: КОНСОЛЬНОЕ СООБЩЕНИЕ ======================
+console.log('%c⚒ УРАЛ ЛИТЬЁ','color:#d4af37;font-size:40px;font-weight:bold;letter-spacing:5px');
+console.log('%cБронзовые памятники от 2 000 000 ₽','color:#b8860b;font-size:18px');
+console.log('%cВведите Konami Code (↑↑↓↓←→←→BA) для секрета!','color:#8a7a5a;font-size:14px');
+console.log('%cПопробуйте 5 раз кликнуть на логотип 😉','color:#8a7a5a;font-size:14px');
+
+// ====================== ОБРАБОТКА ESC ДЛЯ МОДАЛОК ======================
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show'));
+    document.body.style.overflow='';
+  }
+});
+
+// ====================== СТАТИСТИКА И ГЛАБАЛЬНЫЕ ПЕРЕМЕННЫЕ ======================
+window.UralLityo={
+  version:'2.0',
+  features:['particles','3d-viewer','minigame','konami','achievements','configurator','quiz','sounds','cursor-trail','magnetic-buttons','tilt-3d','parallax','live-notifications','voting','faq-search','timeline','carousel','calculator','lightbox','typewriter','glitch','reveal-animations','count-up','cookie','breadcrumbs','form-progress','visit-counter'],
+  achievements:localStorage.length,
+  visitedPages:visitedPages.size,
+  currentPage:currentPage
+};
+
+// ====================== ФИНАЛЬНАЯ ИНИЦИАЛИЗАЦИЯ ======================
+window.addEventListener('load',()=>{
+  initReveal();
+  setTimeout(initCountUp,1000);
+});
+
+// ====================== ДОП. ПАСХАЛКА: ДЛИТЕЛЬНОЕ ПРЕБЫВАНИЕ ======================
+setTimeout(()=>{
+  if(!localStorage.getItem('ach_time')){
+    unlockAchievement('time','⏱️','Ценитель','Провели на сайте 5 минут');
+  }
+},5*60*1000);
+
+// ====================== ДОП. ПАСХАЛКА: НОЧНОЙ РЕЖИМ (ПОСЛЕ 22:00) ======================
+const hour=new Date().getHours();
+if(hour>=22||hour<6){
+  setTimeout(()=>{
+    showToast('🌙 Ночной гость! Специальные условия — промокод NIGHT');
+    unlockAchievement('night_owl','🌙','Ночная сова','Посещение после 22:00');
+  },10000);
+}
+
+// ====================== KEYBOARD SHORTCUTS ======================
+document.addEventListener('keydown',e=>{
+  // Ctrl+K — открыть поиск по FAQ
+  if(e.ctrlKey&&e.key==='k'){
+    e.preventDefault();
+    showPage('pamyatniki');
+    setTimeout(()=>document.getElementById('faqSearch').focus(),500);
+  }
+  // Ctrl+M — открыть форму
+  if(e.ctrlKey&&e.key==='m'){
+    e.preventDefault();
+    scrollToForm('');
+  }
+});
 </script>
 
 </body>
