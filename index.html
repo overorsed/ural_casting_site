@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0a0d0c">
+<meta name="theme-color" content="#0a0a0a">
 <title>Лаборатория Литья — бронзовые памятники и художественное литьё в Екатеринбурге</title>
 <meta name="description" content="Лаборатория Литья — бронзовые памятники от 2 000 000 ₽ и художественное литьё из бронзы: скульптуры, барельефы, фонтаны, корпоративные награды и сувениры от 40 000 ₽. Собственное производство в Екатеринбурге с 2008 года.">
 <meta name="keywords" content="бронзовые памятники, художественное литьё, литьё из бронзы, скульптуры из бронзы, сувениры из бронзы, Екатеринбург">
@@ -30,231 +30,205 @@
 
 <style>
 :root{
-  --bg:#0a0d0c;--bg2:#0e1412;--surface:#121a17;--surface2:#16211d;
-  --line:#1e2b26;--line2:#2a3b34;--ember:#ff6b2c;--ember2:#ff9a3c;
-  --amber:#ffc46b;--patina:#2fd6b5;--patina2:#19b39a;--teal-deep:#0f766e;
-  --text:#f4ede2;--muted:#9db4ab;--dim:#6d847c;--faint:#41564e;
-  --success:#3ddc97;--danger:#ff5d5d;--info:#54c8ff;
-  --grad-ember:linear-gradient(135deg,#ff6b2c,#ffc46b);
-  --grad-patina:linear-gradient(135deg,#2fd6b5,#0f766e);
-  --grad-mix:linear-gradient(120deg,#ff6b2c,#ffc46b 40%,#2fd6b5);
-  --shadow:0 16px 48px rgba(0,0,0,.55);
-  --glow-ember:0 0 24px rgba(255,107,44,.35);
-  --glow-patina:0 0 24px rgba(47,214,181,.3);
+  --bg:#0a0a0a;
+  --bg2:#111;
+  --surface:#161616;
+  --surface2:#1c1c1c;
+  --line:#2a2a2a;
+  --line2:#333;
+  --orange:#f97316;
+  --orange2:#fb923c;
+  --orange3:#fdba74;
+  --amber:#fbbf24;
+  --text:#f5f5f5;
+  --muted:#a3a3a3;
+  --dim:#737373;
+  --faint:#525252;
+  --success:#22c55e;
+  --danger:#ef4444;
+  --info:#3b82f6;
+  --grad:linear-gradient(135deg,#f97316,#fbbf24);
+  --grad2:linear-gradient(135deg,#fb923c,#f97316);
+  --shadow:0 16px 48px rgba(0,0,0,.6);
+  --glow:0 0 24px rgba(249,115,22,.35);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Georgia,'Times New Roman',serif;color:var(--text);line-height:1.6;background:var(--bg);overflow-x:hidden;cursor:none}
-@media(max-width:768px){body{cursor:auto}}
-a{color:inherit;text-decoration:none;cursor:none}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--text);line-height:1.6;background:var(--bg);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
 img{max-width:100%;height:auto;display:block}
-button{font-family:inherit;cursor:none;border:none;background:none;color:inherit}
-@media(max-width:768px){a,button{cursor:auto}}
-::selection{background:var(--ember);color:#140b06}
-:focus-visible{outline:2px solid var(--patina);outline-offset:2px}
-*{scrollbar-width:thin;scrollbar-color:var(--ember) var(--bg2)}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+::selection{background:var(--orange);color:#000}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+*{scrollbar-width:thin;scrollbar-color:var(--orange) var(--bg2)}
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-track{background:var(--bg2)}
-::-webkit-scrollbar-thumb{background:linear-gradient(var(--ember),var(--patina));border-radius:6px;border:2px solid var(--bg2)}
-::-webkit-scrollbar-thumb:hover{background:var(--ember2)}
-::-webkit-scrollbar-corner{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--grad);border-radius:6px;border:2px solid var(--bg2)}
+::-webkit-scrollbar-thumb:hover{background:var(--orange2)}
 
-.grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-.aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;filter:blur(70px);opacity:.5}
-.aurora i{position:absolute;border-radius:50%;display:block}
-.aurora .a1{width:46vw;height:46vw;left:-8vw;top:-6vw;background:radial-gradient(circle,rgba(255,107,44,.22),transparent 65%);animation:drift1 26s ease-in-out infinite alternate}
-.aurora .a2{width:40vw;height:40vw;right:-6vw;top:12vh;background:radial-gradient(circle,rgba(47,214,181,.18),transparent 65%);animation:drift2 32s ease-in-out infinite alternate}
-.aurora .a3{width:34vw;height:34vw;left:26vw;bottom:-10vw;background:radial-gradient(circle,rgba(255,196,107,.14),transparent 65%);animation:drift1 38s ease-in-out infinite alternate-reverse}
-@keyframes drift1{to{transform:translate(9vw,7vh) scale(1.15)}}
-@keyframes drift2{to{transform:translate(-8vw,-6vh) scale(1.1)}}
-
-.cursor{position:fixed;width:30px;height:30px;border:1px solid var(--ember);border-radius:50%;pointer-events:none;z-index:9999;transition:width .25s,height .25s,border-color .25s,background .25s;mix-blend-mode:difference;transform:translate(-50%,-50%)}
-.cursor-dot{position:fixed;width:6px;height:6px;background:var(--amber);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
-.cursor-trail{position:fixed;background:rgba(255,107,44,.55);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%)}
-.cursor.hover{width:58px;height:58px;background:rgba(47,214,181,.14);border-color:var(--patina)}
-.cursor.click{width:20px;height:20px;background:rgba(255,196,107,.4)}
-@media(max-width:768px){.cursor,.cursor-dot,.cursor-trail{display:none}}
-
-.preloader{position:fixed;inset:0;background:var(--bg);z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .9s}
+.preloader{position:fixed;inset:0;background:var(--bg);z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s}
 .preloader.hide{opacity:0;pointer-events:none}
-.preloader-logo{font-size:40px;letter-spacing:12px;font-weight:bold;margin-bottom:10px;background:var(--grad-mix);-webkit-background-clip:text;background-clip:text;color:transparent;animation:pulse 1.6s infinite;text-align:center;padding:0 16px}
+.preloader-logo{font-size:40px;letter-spacing:10px;font-weight:bold;margin-bottom:10px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;animation:pulse 1.6s infinite;text-align:center}
 .preloader-sub{color:var(--dim);font-family:Arial,sans-serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;margin-bottom:24px}
 .preloader-bar{width:240px;height:2px;background:var(--line);overflow:hidden;border-radius:2px}
-.preloader-bar-inner{height:100%;background:var(--grad-mix);width:0;animation:load 2s ease forwards}
+.preloader-bar-inner{height:100%;background:var(--grad);width:0;animation:load 2s ease forwards}
 .preloader-percent{color:var(--dim);font-family:Arial,sans-serif;font-size:12px;margin-top:14px;letter-spacing:2px}
-@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
 @keyframes load{to{width:100%}}
 
-#particles{position:fixed;inset:0;z-index:1;pointer-events:none}
-.progress-bar{position:fixed;top:0;left:0;height:2px;background:var(--grad-mix);width:0;z-index:999;transition:width .1s}
-.page-progress{position:fixed;top:2px;left:0;height:1px;background:rgba(47,214,181,.4);width:0;z-index:998;transition:width .5s}
+.progress-bar{position:fixed;top:0;left:0;height:3px;background:var(--grad);width:0;z-index:999;transition:width .1s}
+.page-progress{position:fixed;top:3px;left:0;height:1px;background:var(--orange3);width:0;z-index:998;transition:width .5s}
 
 .topbar{background:var(--bg2);color:var(--muted);padding:10px 20px;font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:Arial,sans-serif;letter-spacing:.5px;border-bottom:1px solid var(--line);position:relative;z-index:10}
-.topbar a{color:var(--ember2);transition:color .2s}
+.topbar a{color:var(--orange2);transition:color .2s}
 .topbar a:hover{color:var(--amber)}
 .online-dot{display:inline-block;width:7px;height:7px;background:var(--success);border-radius:50%;margin-right:6px;animation:blink 2s infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
 .online-count{color:var(--success);font-weight:bold}
-.sound-toggle{color:var(--muted);font-size:14px;padding:2px 9px;border:1px solid var(--line2);border-radius:3px;transition:all .2s}
-.sound-toggle:hover{color:var(--amber);border-color:var(--ember)}
-.sound-toggle.active{color:var(--patina);border-color:var(--patina);box-shadow:var(--glow-patina)}
 
-header.nav{background:rgba(10,13,12,.92);backdrop-filter:blur(14px);padding:0 20px;position:sticky;top:0;z-index:100;box-shadow:0 2px 14px rgba(0,0,0,.5);transition:all .3s;border-bottom:1px solid var(--line)}
-header.nav.scrolled{box-shadow:0 6px 24px rgba(0,0,0,.75)}
+header.nav{background:rgba(10,10,10,.95);backdrop-filter:blur(12px);padding:0 20px;position:sticky;top:0;z-index:100;box-shadow:0 2px 14px rgba(0,0,0,.5);transition:all .3s;border-bottom:1px solid var(--line)}
+header.nav.scrolled{box-shadow:0 6px 24px rgba(0,0,0,.8)}
 .nav-wrap{max-width:1300px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
 .logo{font-size:19px;font-weight:bold;color:var(--text);padding:18px 0;letter-spacing:2px;text-transform:uppercase;transition:all .3s;position:relative;white-space:nowrap}
 .logo:hover{transform:scale(1.02)}
-.logo span{background:var(--grad-ember);-webkit-background-clip:text;background-clip:text;color:transparent}
-.logo::after{content:"";position:absolute;bottom:14px;left:0;width:0;height:1px;background:var(--grad-mix);transition:width .4s}
+.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo::after{content:"";position:absolute;bottom:14px;left:0;width:0;height:1px;background:var(--grad);transition:width .4s}
 .logo:hover::after{width:100%}
 nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap}
 nav a{display:block;padding:20px 16px;color:var(--muted);font-family:Arial,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:1.5px;transition:all .25s;position:relative}
-nav a::before{content:"";position:absolute;top:50%;left:50%;width:0;height:100%;background:rgba(255,107,44,.06);transition:all .3s;transform:translate(-50%,-50%)}
-nav a:hover::before{width:100%}
-nav a::after{content:"";position:absolute;bottom:0;left:50%;width:0;height:2px;background:var(--grad-ember);transition:all .3s;transform:translateX(-50%)}
+nav a::after{content:"";position:absolute;bottom:0;left:50%;width:0;height:2px;background:var(--grad);transition:all .3s;transform:translateX(-50%)}
 nav a:hover::after,nav a.active::after{width:80%}
-nav a:hover,nav a.active{color:var(--amber)}
-.burger{display:none;color:var(--ember);font-size:28px;padding:10px;transition:transform .3s}
+nav a:hover,nav a.active{color:var(--orange2)}
+.burger{display:none;color:var(--orange);font-size:28px;padding:10px;transition:transform .3s}
 .burger.open{transform:rotate(90deg)}
 
 .breadcrumbs{max-width:1300px;margin:0 auto;padding:15px 20px;font-family:Arial,sans-serif;font-size:12px;color:var(--dim);position:relative;z-index:5}
 .breadcrumbs a{color:var(--muted);transition:color .2s}
-.breadcrumbs a:hover{color:var(--patina)}
+.breadcrumbs a:hover{color:var(--orange)}
 .breadcrumbs span{margin:0 8px;color:var(--faint)}
 
-.page{display:none;animation:fade .6s ease;position:relative;z-index:3}
+.page{display:none;animation:fade .5s ease;position:relative;z-index:3}
 .page.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
 
-.hero{color:var(--text);padding:140px 20px;text-align:center;position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(60% 80% at 15% 20%,rgba(255,107,44,.16),transparent 60%),radial-gradient(50% 70% at 85% 30%,rgba(47,214,181,.13),transparent 60%),radial-gradient(80% 60% at 50% 100%,rgba(255,196,107,.09),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2))}
-.hero::before{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:conic-gradient(from 0deg,transparent,rgba(255,107,44,.06),transparent 30%,rgba(47,214,181,.06),transparent 60%);animation:rotate 46s linear infinite}
+.hero{color:var(--text);padding:140px 20px;text-align:center;position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(60% 80% at 20% 20%,rgba(249,115,22,.15),transparent 60%),radial-gradient(50% 70% at 80% 30%,rgba(251,191,36,.1),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2))}
+.hero::before{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:conic-gradient(from 0deg,transparent,rgba(249,115,22,.05),transparent 30%,rgba(251,191,36,.05),transparent 60%);animation:rotate 40s linear infinite}
 .hero::after{content:"";position:absolute;bottom:0;left:0;width:100%;height:110px;background:linear-gradient(to top,var(--bg),transparent);pointer-events:none}
 @keyframes rotate{to{transform:rotate(360deg)}}
 .hero h1{font-size:52px;margin:0 0 20px;color:var(--text);font-weight:normal;letter-spacing:2px;position:relative;text-transform:uppercase;min-height:1.3em;line-height:1.2}
-.hero h1 span{color:var(--ember2)}
-.typewriter{display:inline-block;border-right:2px solid var(--ember);animation:caret 1s infinite;padding-right:5px}
+.hero h1 span{color:var(--orange2)}
+.typewriter{display:inline-block;border-right:2px solid var(--orange);animation:caret 1s infinite;padding-right:5px}
 @keyframes caret{50%{border-color:transparent}}
 .hero p{max-width:720px;margin:0 auto 35px;font-size:19px;color:var(--muted);position:relative;font-style:italic;z-index:2}
 .hero-sub{font-size:12px;color:var(--dim);font-family:Arial,sans-serif;margin-top:20px;position:relative;letter-spacing:2px;text-transform:uppercase;z-index:2}
 .hero-cta{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2}
-.hero-3d{position:absolute;inset:0;pointer-events:none}
-.hero-3d .shape{position:absolute;border:1px solid rgba(47,214,181,.25);animation:float 6s infinite ease-in-out}
-.hero-3d .shape.s1{width:100px;height:100px;top:20%;left:10%;border-radius:50%;border-color:rgba(255,107,44,.3)}
-.hero-3d .shape.s2{width:60px;height:60px;top:60%;left:5%;animation-delay:1s}
-.hero-3d .shape.s3{width:80px;height:80px;top:30%;right:10%;animation-delay:2s;border-radius:50%}
-.hero-3d .shape.s4{width:120px;height:120px;top:70%;right:15%;animation-delay:3s;border-color:rgba(255,196,107,.25)}
-.hero-3d .shape.s5{width:40px;height:40px;top:15%;left:40%;animation-delay:1.5s;border-radius:50%}
-@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-30px) rotate(180deg)}}
 
 .sec{max-width:1200px;margin:0 auto;padding:90px 20px;position:relative}
 .sec h2{text-align:center;font-size:34px;margin:0 0 20px;color:var(--text);font-weight:normal;letter-spacing:2px;text-transform:uppercase;position:relative}
-.sec h2::after{content:"";display:block;width:70px;height:2px;background:var(--grad-mix);margin:20px auto 0;border-radius:2px}
+.sec h2::after{content:"";display:block;width:70px;height:2px;background:var(--grad);margin:20px auto 0;border-radius:2px}
 .sec .lead{text-align:center;max-width:720px;margin:0 auto 50px;color:var(--muted);font-family:Arial,sans-serif;font-size:15px;line-height:1.8}
 .bg-dark{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .bg-warm{background:linear-gradient(160deg,var(--surface),var(--bg2));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.bg-gradient{background:radial-gradient(70% 90% at 20% 10%,rgba(255,107,44,.1),transparent 60%),radial-gradient(60% 80% at 80% 90%,rgba(47,214,181,.1),transparent 60%),var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bg-gradient{background:radial-gradient(70% 90% at 20% 10%,rgba(249,115,22,.1),transparent 60%),radial-gradient(60% 80% at 80% 90%,rgba(251,191,36,.08),transparent 60%),var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 
-.btn{display:inline-block;background:var(--grad-ember);color:#140b06;padding:16px 34px;font-family:Arial,sans-serif;font-weight:bold;font-size:12px;text-transform:uppercase;letter-spacing:2px;border:none;border-radius:3px;transition:all .3s;position:relative;overflow:hidden;box-shadow:0 4px 18px rgba(255,107,44,.25)}
+.btn{display:inline-block;background:var(--grad);color:#000;padding:16px 34px;font-family:Arial,sans-serif;font-weight:bold;font-size:12px;text-transform:uppercase;letter-spacing:2px;border:none;border-radius:3px;transition:all .3s;position:relative;overflow:hidden;box-shadow:0 4px 18px rgba(249,115,22,.3)}
 .btn::before{content:"";position:absolute;top:50%;left:50%;width:0;height:0;background:rgba(255,255,255,.25);border-radius:50%;transform:translate(-50%,-50%);transition:width .6s,height .6s}
-.btn:hover::before{width:420px;height:420px}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,107,44,.45)}
+.btn:hover::before{width:400px;height:400px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(249,115,22,.5)}
 .btn:disabled{opacity:.6;pointer-events:none}
-.btn-outline{background:transparent;color:var(--patina);border:1px solid var(--patina);box-shadow:none}
-.btn-outline::before{background:rgba(47,214,181,.12)}
-.btn-outline:hover{background:var(--patina);color:#04211c;box-shadow:var(--glow-patina)}
+.btn-outline{background:transparent;color:var(--orange);border:1px solid var(--orange);box-shadow:none}
+.btn-outline::before{background:rgba(249,115,22,.1)}
+.btn-outline:hover{background:var(--orange);color:#000;box-shadow:var(--glow)}
 .btn-full{width:100%}
 .btn-pulse{animation:btnPulse 2.2s infinite}
-@keyframes btnPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,107,44,.45)}50%{box-shadow:0 0 0 16px rgba(255,107,44,0)}}
-.magnetic{transition:transform .2s ease-out}
+@keyframes btnPulse{0%,100%{box-shadow:0 0 0 0 rgba(249,115,22,.45)}50%{box-shadow:0 0 0 16px rgba(249,115,22,0)}}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:30px}
 .grid-4{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .grid-2{grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:40px}
 
-.service{background:var(--surface);border:1px solid var(--line);padding:40px 30px;transition:all .4s;position:relative;overflow:hidden;transform-style:preserve-3d;border-radius:6px}
-.service::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:var(--grad-mix);transform:translateX(-100%);transition:transform .6s}
-.service::after{content:"→";position:absolute;bottom:30px;right:30px;color:var(--patina);font-size:20px;opacity:0;transform:translateX(-10px);transition:all .3s}
-.service:hover{border-color:var(--ember);transform:translateY(-6px);box-shadow:var(--shadow)}
+.service{background:var(--surface);border:1px solid var(--line);padding:40px 30px;transition:all .4s;position:relative;overflow:hidden;border-radius:6px}
+.service::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:var(--grad);transform:translateX(-100%);transition:transform .6s}
+.service::after{content:"→";position:absolute;bottom:30px;right:30px;color:var(--orange);font-size:20px;opacity:0;transform:translateX(-10px);transition:all .3s}
+.service:hover{border-color:var(--orange);transform:translateY(-6px);box-shadow:var(--shadow)}
 .service:hover::before{transform:translateX(100%)}
 .service:hover::after{opacity:1;transform:translateX(0)}
-.service .ico{width:56px;height:56px;background:var(--grad-ember);color:#140b06;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:20px;font-weight:bold;transition:transform .5s;box-shadow:var(--glow-ember)}
+.service .ico{width:56px;height:56px;background:var(--grad);color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:20px;font-weight:bold;transition:transform .5s;box-shadow:var(--glow)}
 .service:hover .ico{transform:rotate(360deg) scale(1.1)}
 .service h3{margin:0 0 12px;color:var(--text);font-size:20px;letter-spacing:1px}
 .service p{margin:0;color:var(--muted);font-family:Arial,sans-serif;font-size:14px;line-height:1.7}
-.service .price{display:block;margin-top:15px;color:var(--ember2);font-size:14px;font-family:Arial,sans-serif;letter-spacing:1px;font-weight:bold}
+.service .price{display:block;margin-top:15px;color:var(--orange2);font-size:14px;font-family:Arial,sans-serif;letter-spacing:1px;font-weight:bold}
 
 .gallery-filters{display:flex;justify-content:center;gap:10px;margin-bottom:30px;flex-wrap:wrap}
-.filter-btn{padding:10px 22px;background:var(--surface);border:1px solid var(--line);color:var(--muted);font-family:Arial,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:1px;transition:all .3s;position:relative;overflow:hidden;border-radius:3px}
-.filter-btn::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(47,214,181,.2),transparent);transition:left .5s}
-.filter-btn:hover::before{left:100%}
-.filter-btn:hover,.filter-btn.active{background:var(--grad-ember);color:#140b06;border-color:var(--ember)}
+.filter-btn{padding:10px 22px;background:var(--surface);border:1px solid var(--line);color:var(--muted);font-family:Arial,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:1px;transition:all .3s;border-radius:3px}
+.filter-btn:hover,.filter-btn.active{background:var(--grad);color:#000;border-color:var(--orange)}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
-.gal-item{background:var(--surface);border:1px solid var(--line);overflow:hidden;transition:all .4s;position:relative;transform-style:preserve-3d;border-radius:6px}
+.gal-item{background:var(--surface);border:1px solid var(--line);overflow:hidden;transition:all .4s;position:relative;border-radius:6px;cursor:pointer}
 .gal-item.hidden{display:none}
 .gal-item::before{content:"🔍";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);font-size:40px;color:var(--amber);z-index:2;transition:transform .3s;opacity:0}
 .gal-item:hover::before{transform:translate(-50%,-50%) scale(1);opacity:1}
-.gal-item:hover{border-color:var(--patina);transform:translateY(-4px);box-shadow:var(--shadow)}
-.gal-item img{width:100%;height:280px;object-fit:cover;transition:transform .6s;filter:grayscale(20%) saturate(.9)}
-.gal-item:hover img{transform:scale(1.08);filter:grayscale(0) saturate(1.1)}
+.gal-item:hover{border-color:var(--orange);transform:translateY(-4px);box-shadow:var(--shadow)}
+.gal-item img{width:100%;height:280px;object-fit:cover;transition:transform .6s;filter:grayscale(15%)}
+.gal-item:hover img{transform:scale(1.08);filter:grayscale(0)}
 .gal-item .caption{padding:22px 24px;position:relative}
 .gal-item h3{color:var(--text);margin:0 0 6px;font-size:17px;letter-spacing:1px}
 .gal-item p{margin:0;color:var(--muted);font-size:13px;font-family:Arial,sans-serif}
-.gal-item .vote-btn{position:absolute;top:15px;right:15px;background:rgba(10,13,12,.8);border:1px solid var(--ember);color:var(--ember2);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .2s;z-index:3}
-.gal-item .vote-btn:hover{background:var(--ember);color:#140b06}
-.gal-item .vote-btn.voted{background:var(--grad-ember);color:#140b06;border-color:var(--ember)}
-.gal-item .vote-count{position:absolute;top:15px;left:15px;background:rgba(10,13,12,.8);color:var(--patina);padding:4px 10px;border-radius:10px;font-size:11px;font-family:Arial,sans-serif;z-index:3}
+.gal-item .vote-btn{position:absolute;top:15px;right:15px;background:rgba(10,10,10,.85);border:1px solid var(--orange);color:var(--orange2);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .2s;z-index:3}
+.gal-item .vote-btn:hover{background:var(--orange);color:#000}
+.gal-item .vote-btn.voted{background:var(--grad);color:#000;border-color:var(--orange)}
+.gal-item .vote-count{position:absolute;top:15px;left:15px;background:rgba(10,10,10,.85);color:var(--amber);padding:4px 10px;border-radius:10px;font-size:11px;font-family:Arial,sans-serif;z-index:3}
 
-.lightbox{position:fixed;inset:0;background:rgba(4,7,6,.97);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.97);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px}
 .lightbox.show{display:flex;animation:fade .3s}
-.lightbox img{max-width:90%;max-height:90vh;border:1px solid var(--ember);box-shadow:0 0 60px rgba(255,107,44,.25);border-radius:4px}
-.lightbox-close{position:absolute;top:20px;right:30px;color:var(--ember2);font-size:44px;transition:color .2s,transform .3s}
+.lightbox img{max-width:90%;max-height:90vh;border:1px solid var(--orange);box-shadow:0 0 60px rgba(249,115,22,.3);border-radius:4px}
+.lightbox-close{position:absolute;top:20px;right:30px;color:var(--orange2);font-size:44px;transition:color .2s,transform .3s}
 .lightbox-close:hover{color:var(--amber);transform:rotate(90deg)}
-.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(47,214,181,.15);color:var(--patina);width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .3s;font-size:18px}
-.lightbox-nav:hover{background:var(--patina);color:#04211c}
+.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(249,115,22,.2);color:var(--orange);width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .3s;font-size:18px}
+.lightbox-nav:hover{background:var(--orange);color:#000}
 .lightbox-prev{left:20px}
 .lightbox-next{right:20px}
-.lightbox-counter{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);color:var(--patina);font-family:Arial,sans-serif;font-size:13px;letter-spacing:2px}
+.lightbox-counter{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);color:var(--orange);font-family:Arial,sans-serif;font-size:13px;letter-spacing:2px}
 
 .viewer-360{background:var(--surface);border:1px solid var(--line);padding:30px;max-width:600px;margin:0 auto;position:relative;border-radius:6px}
 .viewer-360 h3{text-align:center;color:var(--text);margin-bottom:20px;letter-spacing:1px}
-.viewer-canvas{width:100%;height:400px;background:radial-gradient(60% 60% at 50% 40%,rgba(255,107,44,.08),transparent 70%),var(--bg2);border:1px solid var(--line2);position:relative;overflow:hidden;cursor:grab;border-radius:4px;perspective:900px}
+.viewer-canvas{width:100%;height:400px;background:radial-gradient(60% 60% at 50% 40%,rgba(249,115,22,.1),transparent 70%),var(--bg2);border:1px solid var(--line2);position:relative;overflow:hidden;cursor:grab;border-radius:4px;perspective:900px}
 .viewer-canvas:active{cursor:grabbing}
 .viewer-object{position:absolute;top:50%;left:50%;transform-style:preserve-3d}
 .viewer-controls{display:flex;justify-content:space-between;align-items:center;margin-top:15px;padding:10px;background:var(--bg2);border-radius:4px}
-.viewer-controls input{flex:1;margin:0 15px;accent-color:var(--ember)}
+.viewer-controls input{flex:1;margin:0 15px;accent-color:var(--orange)}
 .viewer-hint{text-align:center;color:var(--dim);font-family:Arial,sans-serif;font-size:12px;margin-top:10px;letter-spacing:1px}
 
-.step{background:var(--surface);padding:32px;border:1px solid var(--line);transition:all .3s;position:relative;border-radius:6px;border-left:3px solid var(--patina)}
-.step:hover{border-color:var(--ember);border-left-color:var(--ember);transform:translateX(5px)}
-.step-num{color:var(--ember2);font-size:36px;font-weight:bold;margin-bottom:10px;font-family:Georgia,serif}
+.step{background:var(--surface);padding:32px;border:1px solid var(--line);transition:all .3s;position:relative;border-radius:6px;border-left:3px solid var(--orange)}
+.step:hover{border-color:var(--orange);transform:translateX(5px)}
+.step-num{color:var(--orange2);font-size:36px;font-weight:bold;margin-bottom:10px;font-family:Georgia,serif}
 .step h3{color:var(--text);margin:0 0 10px;font-size:18px;letter-spacing:1px}
 .step p{margin:0;color:var(--muted);font-family:Arial,sans-serif;font-size:14px;line-height:1.7}
 
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:40px;text-align:center}
 .stat-item{padding:20px;position:relative}
-.stat-num{font-size:52px;font-weight:bold;font-family:Georgia,serif;display:block;background:var(--grad-mix);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat-num{font-size:52px;font-weight:bold;font-family:Georgia,serif;display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat-label{color:var(--dim);font-size:12px;font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:2px;margin-top:8px}
 
 .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
-.price-card{background:var(--surface);padding:35px 30px;border:1px solid var(--line);text-align:center;transition:all .4s;position:relative;overflow:hidden;border-radius:6px}
-.price-card::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:0;height:2px;background:var(--grad-mix);transition:width .4s}
-.price-card:hover{border-color:var(--patina);transform:translateY(-4px);box-shadow:var(--shadow)}
+.price-card{background:var(--surface);padding:35px 30px;border:1px solid var(--line);text-align:center;transition:all .4s;position:relative;overflow:hidden;border-radius:6px;cursor:pointer}
+.price-card::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:0;height:2px;background:var(--grad);transition:width .4s}
+.price-card:hover{border-color:var(--orange);transform:translateY(-4px);box-shadow:var(--shadow)}
 .price-card:hover::before{width:100%}
 .price-card h4{color:var(--text);margin:0 0 15px;font-size:18px;letter-spacing:1px}
-.price-card .price{color:var(--ember2);font-size:28px;font-weight:bold;margin:15px 0;font-family:Georgia,serif}
+.price-card .price{color:var(--orange2);font-size:28px;font-weight:bold;margin:15px 0;font-family:Georgia,serif}
 .price-card .price small{display:block;font-size:11px;color:var(--dim);margin-top:5px;font-family:Arial,sans-serif;letter-spacing:1px}
 .price-card p{color:var(--muted);font-size:13px;font-family:Arial,sans-serif;line-height:1.6;margin:0}
 
 .calc{background:var(--surface);border:1px solid var(--line);padding:40px;max-width:600px;margin:0 auto;position:relative;overflow:hidden;border-radius:6px}
-.calc::before{content:"";position:absolute;top:-50px;right:-50px;width:150px;height:150px;background:radial-gradient(circle,rgba(47,214,181,.12),transparent);border-radius:50%}
+.calc::before{content:"";position:absolute;top:-50px;right:-50px;width:150px;height:150px;background:radial-gradient(circle,rgba(251,191,36,.1),transparent);border-radius:50%}
 .calc h3{text-align:center;color:var(--text);margin-bottom:25px;font-size:22px;letter-spacing:1px;position:relative}
 .calc-row{margin-bottom:20px;position:relative}
 .calc-row label{display:block;color:var(--muted);font-family:Arial,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
 .calc-row input,.calc-row select{width:100%;padding:12px;background:var(--bg2);border:1px solid var(--line2);color:var(--text);font-size:15px;font-family:Arial,sans-serif;transition:border-color .3s;border-radius:4px}
-.calc-row input[type=range]{padding:0;accent-color:var(--ember);background:transparent;border:none}
-.calc-row input:focus,.calc-row select:focus{outline:none;border-color:var(--patina)}
-.calc-result{background:var(--bg2);padding:25px;text-align:center;margin-top:20px;border:1px solid var(--ember);position:relative;overflow:hidden;border-radius:4px;box-shadow:inset 0 0 30px rgba(255,107,44,.08)}
-.calc-result::before{content:"";position:absolute;inset:0;background:linear-gradient(45deg,transparent,rgba(255,196,107,.08),transparent);animation:shimmer 3s infinite}
+.calc-row input[type=range]{padding:0;accent-color:var(--orange);background:transparent;border:none}
+.calc-row input:focus,.calc-row select:focus{outline:none;border-color:var(--orange)}
+.calc-result{background:var(--bg2);padding:25px;text-align:center;margin-top:20px;border:1px solid var(--orange);position:relative;overflow:hidden;border-radius:4px;box-shadow:inset 0 0 30px rgba(249,115,22,.1)}
+.calc-result::before{content:"";position:absolute;inset:0;background:linear-gradient(45deg,transparent,rgba(251,191,36,.08),transparent);animation:shimmer 3s infinite}
 @keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
 .calc-result .label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px;font-family:Arial,sans-serif}
 .calc-result .value{color:var(--amber);font-size:36px;font-weight:bold;margin-top:8px;font-family:Georgia,serif;transition:all .3s}
@@ -263,25 +237,25 @@ nav a:hover,nav a.active{color:var(--amber)}
 
 .faq-search{max-width:500px;margin:0 auto 30px;position:relative}
 .faq-search input{width:100%;padding:14px 20px 14px 45px;background:var(--surface);border:1px solid var(--line);color:var(--text);font-size:14px;font-family:Arial,sans-serif;transition:border-color .3s;border-radius:4px}
-.faq-search input:focus{outline:none;border-color:var(--patina)}
+.faq-search input:focus{outline:none;border-color:var(--orange)}
 .faq-search::before{content:"🔍";position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:16px}
 .faq-search-count{position:absolute;right:15px;top:50%;transform:translateY(-50%);color:var(--dim);font-family:Arial,sans-serif;font-size:11px}
 .faq-item{background:var(--surface);border:1px solid var(--line);margin-bottom:12px;transition:border-color .3s;overflow:hidden;border-radius:6px}
 .faq-item:hover{border-color:var(--line2)}
 .faq-item.hidden{display:none}
-.faq-q{padding:22px 28px;font-family:Arial,sans-serif;font-weight:bold;color:var(--text);display:flex;justify-content:space-between;align-items:center;transition:background .2s;letter-spacing:.5px;gap:14px;cursor:none}
+.faq-q{padding:22px 28px;font-family:Arial,sans-serif;font-weight:bold;color:var(--text);display:flex;justify-content:space-between;align-items:center;transition:background .2s;letter-spacing:.5px;gap:14px;cursor:pointer}
 .faq-q:hover{background:var(--surface2)}
-.faq-q::after{content:"+";font-size:26px;color:var(--ember2);transition:transform .3s;font-weight:normal;min-width:26px;text-align:center}
+.faq-q::after{content:"+";font-size:26px;color:var(--orange2);transition:transform .3s;font-weight:normal;min-width:26px;text-align:center}
 .faq-item.open .faq-q::after{transform:rotate(45deg)}
 .faq-a{max-height:0;overflow:hidden;transition:max-height .4s,padding .4s;padding:0 28px;color:var(--muted);font-family:Arial,sans-serif;font-size:14px;line-height:1.7}
 .faq-item.open .faq-a{max-height:400px;padding:0 28px 22px}
-mark{background:var(--patina);color:#04211c;padding:0 2px;border-radius:2px}
+mark{background:var(--orange);color:#000;padding:0 3px;border-radius:2px}
 
 .form{max-width:580px;margin:0 auto;background:var(--surface);padding:45px;border:1px solid var(--line);position:relative;border-radius:6px}
-.form-progress{position:absolute;top:0;left:0;height:3px;background:var(--grad-mix);width:0;transition:width .3s;border-radius:3px 0 0 0}
+.form-progress{position:absolute;top:0;left:0;height:3px;background:var(--grad);width:0;transition:width .3s;border-radius:3px 0 0 0}
 .form label{display:block;margin-top:16px;font-family:Arial,sans-serif;font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:2px;font-weight:bold}
 .form input,.form textarea,.form select{width:100%;padding:14px;margin:8px 0 0;border:1px solid var(--line2);background:var(--bg2);color:var(--text);font-size:15px;font-family:Arial,sans-serif;transition:border-color .2s;border-radius:4px}
-.form input:focus,.form textarea:focus,.form select:focus{outline:none;border-color:var(--ember);background:var(--bg)}
+.form input:focus,.form textarea:focus,.form select:focus{outline:none;border-color:var(--orange);background:var(--bg)}
 .form .btn{margin-top:24px}
 .form-note{font-size:11px;color:var(--faint);text-align:center;margin:16px 0 0;font-family:Arial,sans-serif}
 
@@ -289,46 +263,46 @@ mark{background:var(--patina);color:#04211c;padding:0 2px;border-radius:2px}
 .contact-block{background:var(--surface);padding:35px;border:1px solid var(--line);margin-bottom:20px;border-radius:6px}
 .contact-block h3{margin:0 0 18px;color:var(--text);font-size:18px;letter-spacing:1px}
 .contact-block p{margin:10px 0;font-family:Arial,sans-serif;color:var(--muted);font-size:14px}
-.contact-block b{color:var(--ember2)}
-.contact-block a{color:var(--patina);transition:color .2s}
+.contact-block b{color:var(--orange2)}
+.contact-block a{color:var(--orange);transition:color .2s}
 .contact-block a:hover{color:var(--amber)}
-.map-frame{width:100%;height:320px;border:0;margin-top:20px;filter:grayscale(70%) brightness(.75) hue-rotate(120deg);transition:filter .4s;border-radius:4px}
-.map-frame:hover{filter:grayscale(0) brightness(1)}
+.map-frame{width:100%;height:320px;border:0;margin-top:20px;filter:grayscale(60%) brightness(.8) sepia(.3) hue-rotate(-10deg);transition:filter .4s;border-radius:4px}
+.map-frame:hover{filter:none}
 
 .reviews-carousel{position:relative;overflow:hidden;max-width:900px;margin:0 auto}
 .reviews-track{display:flex;transition:transform .5s}
 .review{min-width:100%;padding:0 20px;box-sizing:border-box}
 .review-inner{background:var(--surface);padding:40px;border:1px solid var(--line);position:relative;transition:all .3s;border-radius:6px}
-.review-inner:hover{border-color:var(--patina)}
-.review-inner::before{content:"“";position:absolute;top:10px;left:20px;font-size:80px;color:var(--ember);opacity:.18;font-family:Georgia,serif}
+.review-inner:hover{border-color:var(--orange)}
+.review-inner::before{content:"“";position:absolute;top:10px;left:20px;font-size:80px;color:var(--orange);opacity:.15;font-family:Georgia,serif}
 .review-text{font-style:italic;color:var(--muted);margin:0 0 20px;font-size:16px;line-height:1.8;position:relative;z-index:1}
 .review-author{font-weight:bold;color:var(--text);letter-spacing:1px}
 .review-company{color:var(--dim);font-size:12px;font-family:Arial,sans-serif;margin-top:4px}
 .stars{color:var(--amber);margin-bottom:15px;letter-spacing:3px;font-size:16px}
 .carousel-dots{display:flex;justify-content:center;gap:10px;margin-top:25px}
-.carousel-dot{width:10px;height:10px;border-radius:50%;background:var(--line2);transition:all .3s}
-.carousel-dot.active{background:var(--grad-ember);transform:scale(1.3)}
+.carousel-dot{width:10px;height:10px;border-radius:50%;background:var(--line2);transition:all .3s;cursor:pointer}
+.carousel-dot.active{background:var(--grad);transform:scale(1.3)}
 .carousel-arrows{position:absolute;top:50%;width:100%;display:flex;justify-content:space-between;transform:translateY(-50%);pointer-events:none;padding:0 10px}
-.carousel-arrow{width:40px;height:40px;background:rgba(255,107,44,.15);color:var(--ember2);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:auto;transition:all .3s;font-size:18px}
-.carousel-arrow:hover{background:var(--ember);color:#140b06}
+.carousel-arrow{width:40px;height:40px;background:rgba(249,115,22,.15);color:var(--orange2);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:auto;transition:all .3s;font-size:18px}
+.carousel-arrow:hover{background:var(--orange);color:#000}
 
-.live-notification{position:fixed;bottom:100px;left:20px;background:var(--surface);border:1px solid var(--line2);padding:15px 20px;box-shadow:var(--shadow);z-index:800;transform:translateX(-130%);transition:transform .5s;max-width:320px;font-family:Arial,sans-serif;border-left:3px solid var(--ember);border-radius:4px}
+.live-notification{position:fixed;bottom:100px;left:20px;background:var(--surface);border:1px solid var(--line2);padding:15px 20px;box-shadow:var(--shadow);z-index:800;transform:translateX(-130%);transition:transform .5s;max-width:320px;font-family:Arial,sans-serif;border-left:3px solid var(--orange);border-radius:4px}
 .live-notification.show{transform:translateX(0)}
 .live-notification .text{color:var(--text);font-size:13px;line-height:1.5}
-.live-notification .text strong{color:var(--ember2)}
+.live-notification .text strong{color:var(--orange2)}
 .live-notification .time{color:var(--dim);font-size:11px;margin-top:5px}
 
-.modal{position:fixed;inset:0;background:rgba(4,7,6,.92);z-index:1500;display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:1500;display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
 .modal.show{display:flex;animation:fade .3s}
-.modal-content{background:var(--surface);border:1px solid var(--ember);max-width:600px;width:100%;padding:40px;position:relative;max-height:90vh;overflow-y:auto;animation:modalIn .3s;border-radius:8px;box-shadow:var(--shadow)}
+.modal-content{background:var(--surface);border:1px solid var(--orange);max-width:600px;width:100%;padding:40px;position:relative;max-height:90vh;overflow-y:auto;animation:modalIn .3s;border-radius:8px;box-shadow:var(--shadow)}
 @keyframes modalIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
-.modal-close{position:absolute;top:15px;right:20px;color:var(--ember2);font-size:30px;transition:all .3s}
+.modal-close{position:absolute;top:15px;right:20px;color:var(--orange2);font-size:30px;transition:all .3s}
 .modal-close:hover{color:var(--amber);transform:rotate(90deg)}
 .modal h3{color:var(--text);margin-bottom:20px;font-size:24px;letter-spacing:1px}
 .modal p{color:var(--muted);font-family:Arial,sans-serif;line-height:1.7;margin-bottom:15px}
 .modal label{display:block;margin-top:15px;color:var(--muted);font-family:Arial,sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:1px}
 .modal input{width:100%;padding:12px;margin-top:5px;background:var(--bg2);border:1px solid var(--line2);color:var(--text);border-radius:4px;font-family:Arial,sans-serif}
-.modal input:focus{outline:none;border-color:var(--ember)}
+.modal input:focus{outline:none;border-color:var(--orange)}
 
 .configurator{background:var(--surface);border:1px solid var(--line);padding:30px;max-width:700px;margin:0 auto;border-radius:6px}
 .configurator h3{text-align:center;color:var(--text);margin-bottom:20px;letter-spacing:1px}
@@ -336,25 +310,25 @@ mark{background:var(--patina);color:#04211c;padding:0 2px;border-radius:2px}
 .config-preview .material{position:absolute;inset:0;transition:all .5s;opacity:.85}
 .config-preview span{position:relative;z-index:1;filter:drop-shadow(0 4px 12px rgba(0,0,0,.6))}
 .config-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;margin-bottom:20px}
-.config-opt{padding:15px;background:var(--bg2);border:1px solid var(--line2);text-align:center;transition:all .2s;font-family:Arial,sans-serif;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;border-radius:4px}
-.config-opt:hover{border-color:var(--patina);color:var(--patina)}
-.config-opt.active{background:var(--grad-ember);color:#140b06;border-color:var(--ember)}
-.config-total{text-align:center;padding:15px;background:var(--bg2);border:1px solid var(--ember);margin-top:15px;border-radius:4px}
+.config-opt{padding:15px;background:var(--bg2);border:1px solid var(--line2);text-align:center;transition:all .2s;font-family:Arial,sans-serif;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;border-radius:4px;cursor:pointer}
+.config-opt:hover{border-color:var(--orange);color:var(--orange)}
+.config-opt.active{background:var(--grad);color:#000;border-color:var(--orange)}
+.config-total{text-align:center;padding:15px;background:var(--bg2);border:1px solid var(--orange);margin-top:15px;border-radius:4px}
 .config-total .value{color:var(--amber);font-size:24px;font-weight:bold;font-family:Georgia,serif}
 .config-label{color:var(--muted);font-family:Arial,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;display:block}
 
 .timeline{position:relative;max-width:800px;margin:0 auto;padding:20px 0}
-.timeline::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;background:linear-gradient(var(--ember),var(--patina))}
+.timeline::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--grad)}
 .timeline-item{position:relative;margin-bottom:50px;width:50%;padding:0 40px}
 .timeline-item:nth-child(odd){left:0;text-align:right}
 .timeline-item:nth-child(even){left:50%}
-.timeline-item::before{content:"";position:absolute;top:20px;width:16px;height:16px;background:var(--grad-ember);border-radius:50%;border:3px solid var(--bg);transition:all .3s;box-shadow:var(--glow-ember)}
+.timeline-item::before{content:"";position:absolute;top:20px;width:16px;height:16px;background:var(--grad);border-radius:50%;border:3px solid var(--bg);transition:all .3s;box-shadow:var(--glow)}
 .timeline-item:nth-child(odd)::before{right:-8px}
 .timeline-item:nth-child(even)::before{left:-8px}
 .timeline-item:hover::before{transform:scale(1.5)}
 .timeline-content{background:var(--surface);border:1px solid var(--line);padding:20px;transition:all .3s;border-radius:6px}
-.timeline-item:hover .timeline-content{border-color:var(--patina);transform:translateY(-3px)}
-.timeline-year{color:var(--ember2);font-size:14px;font-family:Arial,sans-serif;letter-spacing:2px;margin-bottom:8px}
+.timeline-item:hover .timeline-content{border-color:var(--orange);transform:translateY(-3px)}
+.timeline-year{color:var(--orange2);font-size:14px;font-family:Arial,sans-serif;letter-spacing:2px;margin-bottom:8px}
 .timeline-content h4{color:var(--text);margin:0 0 8px;font-size:16px}
 .timeline-content p{color:var(--muted);font-size:13px;font-family:Arial,sans-serif;margin:0}
 @media(max-width:768px){
@@ -365,80 +339,73 @@ mark{background:var(--patina);color:#04211c;padding:0 2px;border-radius:2px}
 
 .quiz{background:var(--bg2);border:1px solid var(--line);padding:30px;max-width:600px;margin:0 auto;position:relative;border-radius:6px}
 .quiz-progress{height:3px;background:var(--line);margin-bottom:25px;overflow:hidden;border-radius:2px}
-.quiz-progress-bar{height:100%;background:var(--grad-mix);width:0;transition:width .3s}
+.quiz-progress-bar{height:100%;background:var(--grad);width:0;transition:width .3s}
 .quiz-step{display:none;animation:fade .4s}
 .quiz-step.active{display:block}
 .quiz-step h4{color:var(--text);margin:0 0 20px;font-size:18px;letter-spacing:1px}
 .quiz-options{display:grid;gap:10px}
-.quiz-option{padding:15px;background:var(--surface);border:1px solid var(--line2);color:var(--text);transition:all .2s;font-family:Arial,sans-serif;font-size:14px;text-align:left;border-radius:4px}
-.quiz-option:hover{border-color:var(--patina);transform:translateX(5px)}
-.quiz-option.selected{background:var(--grad-ember);color:#140b06;border-color:var(--ember)}
+.quiz-option{padding:15px;background:var(--surface);border:1px solid var(--line2);color:var(--text);transition:all .2s;font-family:Arial,sans-serif;font-size:14px;text-align:left;border-radius:4px;cursor:pointer}
+.quiz-option:hover{border-color:var(--orange);transform:translateX(5px)}
+.quiz-option.selected{background:var(--grad);color:#000;border-color:var(--orange)}
 .quiz-result{display:none;padding:20px;text-align:center}
 .quiz-result.show{display:block;animation:fade .5s}
-.quiz-result h4{color:var(--patina);margin-bottom:15px;font-size:22px}
+.quiz-result h4{color:var(--orange);margin-bottom:15px;font-size:22px}
 .quiz-result p{color:var(--muted);font-family:Arial,sans-serif;margin-bottom:20px;line-height:1.7}
 
-.konami-overlay{position:fixed;inset:0;background:rgba(4,7,6,.96);z-index:3000;display:none;align-items:center;justify-content:center;flex-direction:column;color:var(--amber);text-align:center;padding:20px}
+.konami-overlay{position:fixed;inset:0;background:rgba(0,0,0,.96);z-index:3000;display:none;align-items:center;justify-content:center;flex-direction:column;color:var(--amber);text-align:center;padding:20px}
 .konami-overlay.show{display:flex;animation:fade .5s}
-.konami-text{font-size:40px;font-weight:bold;letter-spacing:5px;animation:glitchTxt 2s infinite}
-.konami-code{font-size:20px;margin-top:20px;color:var(--patina);font-family:Arial,sans-serif}
-@keyframes glitchTxt{0%,100%{text-shadow:2px 0 var(--ember),-2px 0 var(--patina)}25%{text-shadow:-2px 0 var(--ember),2px 0 var(--patina)}50%{text-shadow:2px 2px var(--ember),-2px -2px var(--patina)}75%{text-shadow:-2px 2px var(--ember),2px -2px var(--patina)}}
+.konami-text{font-size:40px;font-weight:bold;letter-spacing:5px;color:var(--orange2)}
+.konami-code{font-size:20px;margin-top:20px;color:var(--orange);font-family:Arial,sans-serif}
 
 .achievements{position:fixed;top:90px;right:20px;z-index:600;display:flex;flex-direction:column;gap:10px;pointer-events:none}
-.achievement{background:var(--surface);border:1px solid var(--line2);padding:12px 18px;display:flex;align-items:center;gap:12px;transform:translateX(420px);transition:transform .5s;font-family:Arial,sans-serif;max-width:280px;border-left:3px solid var(--patina);border-radius:4px;box-shadow:var(--shadow)}
+.achievement{background:var(--surface);border:1px solid var(--line2);padding:12px 18px;display:flex;align-items:center;gap:12px;transform:translateX(420px);transition:transform .5s;font-family:Arial,sans-serif;max-width:280px;border-left:3px solid var(--orange);border-radius:4px;box-shadow:var(--shadow)}
 .achievement.show{transform:translateX(0)}
 .achievement .ico{font-size:24px}
 .achievement .text{font-size:12px}
-.achievement .text strong{display:block;color:var(--patina);margin-bottom:2px;letter-spacing:1px;text-transform:uppercase;font-size:10px}
+.achievement .text strong{display:block;color:var(--orange);margin-bottom:2px;letter-spacing:1px;text-transform:uppercase;font-size:10px}
 .achievement .text span{color:var(--muted)}
 
-.minigame{position:fixed;inset:0;background:rgba(4,7,6,.96);z-index:2500;display:none;align-items:center;justify-content:center;flex-direction:column}
+.minigame{position:fixed;inset:0;background:rgba(0,0,0,.96);z-index:2500;display:none;align-items:center;justify-content:center;flex-direction:column}
 .minigame.show{display:flex;animation:fade .3s}
-.minigame-canvas{width:600px;height:400px;background:radial-gradient(60% 60% at 50% 30%,rgba(255,107,44,.08),transparent 70%),var(--bg2);border:2px solid var(--ember);position:relative;overflow:hidden;max-width:95vw;border-radius:6px}
+.minigame-canvas{width:600px;height:400px;background:radial-gradient(60% 60% at 50% 30%,rgba(249,115,22,.1),transparent 70%),var(--bg2);border:2px solid var(--orange);position:relative;overflow:hidden;max-width:95vw;border-radius:6px}
 .minigame-hud{display:flex;justify-content:space-between;width:600px;max-width:95vw;margin-bottom:10px;color:var(--amber);font-family:Arial,sans-serif;letter-spacing:2px}
-.minigame-close{position:absolute;top:20px;right:20px;color:var(--ember2);font-size:30px}
-.coin{position:absolute;width:30px;height:30px;background:radial-gradient(circle at 35% 30%,var(--amber),var(--ember));border-radius:50%;box-shadow:0 0 12px rgba(255,154,60,.6);animation:coinSpin 1s infinite linear}
+.minigame-close{position:absolute;top:20px;right:20px;color:var(--orange2);font-size:30px}
+.coin{position:absolute;width:30px;height:30px;background:radial-gradient(circle at 35% 30%,var(--amber),var(--orange));border-radius:50%;box-shadow:0 0 12px rgba(251,191,36,.6);animation:coinSpin 1s infinite linear}
 @keyframes coinSpin{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.2)}}
-.minigame-paddle{position:absolute;bottom:20px;width:100px;height:15px;background:var(--grad-patina);left:50%;transform:translateX(-50%);border-radius:8px;box-shadow:var(--glow-patina)}
+.minigame-paddle{position:absolute;bottom:20px;width:100px;height:15px;background:var(--grad);left:50%;transform:translateX(-50%);border-radius:8px;box-shadow:var(--glow)}
 
 .wa-widget{position:fixed;bottom:25px;right:25px;width:60px;height:60px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.4);z-index:500;transition:transform .3s;animation:waPulse 2.5s infinite}
 .wa-widget:hover{transform:scale(1.1)}
 @keyframes waPulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.4)}50%{box-shadow:0 4px 30px rgba(37,211,102,.7)}}
 .wa-widget svg{width:32px;height:32px;fill:#fff}
-.to-top{position:fixed;bottom:25px;left:25px;width:48px;height:48px;background:var(--surface);color:var(--ember2);border:1px solid var(--line2);border-radius:50%;display:none;align-items:center;justify-content:center;font-size:20px;z-index:500;transition:all .3s}
+.to-top{position:fixed;bottom:25px;left:25px;width:48px;height:48px;background:var(--surface);color:var(--orange);border:1px solid var(--line2);border-radius:50%;display:none;align-items:center;justify-content:center;font-size:20px;z-index:500;transition:all .3s}
 .to-top.show{display:flex}
-.to-top:hover{background:var(--grad-ember);color:#140b06;border-color:var(--ember);transform:translateY(-3px)}
+.to-top:hover{background:var(--grad);color:#000;border-color:var(--orange);transform:translateY(-3px)}
 .cookie{position:fixed;bottom:0;left:0;right:0;background:var(--bg2);color:var(--muted);padding:18px 24px;z-index:800;display:none;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:Arial,sans-serif;font-size:13px;border-top:1px solid var(--line2)}
 .cookie.show{display:flex}
-.cookie button{background:var(--grad-ember);color:#140b06;padding:10px 22px;font-weight:bold;font-size:12px;text-transform:uppercase;letter-spacing:1px;border-radius:3px;transition:all .2s}
-.cookie button:hover{box-shadow:var(--glow-ember)}
+.cookie button{background:var(--grad);color:#000;padding:10px 22px;font-weight:bold;font-size:12px;text-transform:uppercase;letter-spacing:1px;border-radius:3px;transition:all .2s}
+.cookie button:hover{box-shadow:var(--glow)}
 
-footer{background:#070a09;color:var(--dim);padding:60px 20px 20px;font-family:Arial,sans-serif;font-size:13px;border-top:1px solid var(--line);position:relative;z-index:3}
+footer{background:#050505;color:var(--dim);padding:60px 20px 20px;font-family:Arial,sans-serif;font-size:13px;border-top:1px solid var(--line);position:relative;z-index:3}
 .footer-grid{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:50px;margin-bottom:40px}
-.footer-col h4{color:var(--ember2);margin:0 0 18px;font-size:13px;text-transform:uppercase;letter-spacing:2px}
+.footer-col h4{color:var(--orange2);margin:0 0 18px;font-size:13px;text-transform:uppercase;letter-spacing:2px}
 .footer-col a{display:block;color:var(--dim);margin:8px 0;transition:color .2s;font-size:13px}
-.footer-col a:hover{color:var(--patina)}
+.footer-col a:hover{color:var(--orange)}
 .footer-col p{color:var(--dim);font-size:13px;line-height:1.7}
 .footer-bottom{max-width:1300px;margin:0 auto;padding-top:24px;border-top:1px solid var(--line);text-align:center;color:var(--faint);font-size:11px;letter-spacing:1px}
 .share-buttons{display:flex;gap:10px;margin-top:15px}
 .share-btn{width:36px;height:36px;background:var(--surface);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:all .3s;font-size:14px;border:1px solid var(--line2)}
-.share-btn:hover{background:var(--grad-patina);color:#04211c;border-color:var(--patina);transform:translateY(-3px)}
+.share-btn:hover{background:var(--grad);color:#000;border-color:var(--orange);transform:translateY(-3px)}
 
-.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--success);color:#04211c;padding:14px 28px;box-shadow:var(--shadow);opacity:0;transition:all .4s;z-index:1000;max-width:90%;text-align:center;font-family:Arial,sans-serif;font-size:14px;border-radius:4px;font-weight:bold}
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--success);color:#000;padding:14px 28px;box-shadow:var(--shadow);opacity:0;transition:all .4s;z-index:1000;max-width:90%;text-align:center;font-family:Arial,sans-serif;font-size:14px;border-radius:4px;font-weight:bold}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.toast.error{background:var(--danger);color:#2b0707}
-.toast.info{background:var(--info);color:#03202e}
+.toast.error{background:var(--danger);color:#fff}
+.toast.info{background:var(--info);color:#fff}
 
-.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s}
 .reveal.visible{opacity:1;transform:none}
-.glitch{position:relative;display:inline-block}
-.glitch::before,.glitch::after{content:attr(data-text);position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden}
-.glitch::before{color:var(--patina);animation:glitch1 2.4s infinite;z-index:-1}
-.glitch::after{color:var(--ember);animation:glitch2 3.1s infinite;z-index:-2}
-@keyframes glitch1{0%,100%{transform:translate(0)}20%{transform:translate(-2px,2px)}40%{transform:translate(-2px,-2px)}60%{transform:translate(2px,2px)}80%{transform:translate(2px,-2px)}}
-@keyframes glitch2{0%,100%{transform:translate(0)}20%{transform:translate(2px,-2px)}40%{transform:translate(2px,2px)}60%{transform:translate(-2px,-2px)}80%{transform:translate(-2px,2px)}}
 .shimmer{position:relative;overflow:hidden}
-.shimmer::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(47,214,181,.1),transparent);transform:translateX(-100%);animation:shimmerAnim 2.6s infinite;pointer-events:none}
+.shimmer::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(251,191,36,.1),transparent);transform:translateX(-100%);animation:shimmerAnim 2.6s infinite;pointer-events:none}
 @keyframes shimmerAnim{to{transform:translateX(100%)}}
 .tilt{transition:transform .3s;transform-style:preserve-3d}
 .price-pulse{animation:pricePulse 3s infinite}
@@ -449,7 +416,7 @@ footer{background:#070a09;color:var(--dim);padding:60px 20px 20px;font-family:Ar
   nav ul{display:none;width:100%;flex-direction:column;background:var(--bg);max-height:0;overflow:hidden;transition:max-height .4s}
   nav ul.open{display:flex;max-height:600px}
   nav a{padding:16px 20px;border-bottom:1px solid var(--line);border-left:2px solid transparent}
-  nav a:hover,nav a.active{border-left-color:var(--ember);border-bottom-color:var(--line)}
+  nav a:hover,nav a.active{border-left-color:var(--orange);border-bottom-color:var(--line)}
   .hero{padding:100px 20px}
   .hero h1{font-size:30px}
   .hero p{font-size:16px}
@@ -467,7 +434,6 @@ footer{background:#070a09;color:var(--dim);padding:60px 20px 20px;font-family:Ar
   .achievements{top:70px;right:10px}
   .achievement{max-width:240px}
   .grid-2{grid-template-columns:1fr}
-  .hero-3d .shape{display:none}
   .konami-text{font-size:26px}
 }
 @media (prefers-reduced-motion: reduce){
@@ -476,13 +442,6 @@ footer{background:#070a09;color:var(--dim);padding:60px 20px 20px;font-family:Ar
 </style>
 </head>
 <body>
-
-<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
-<canvas id="particles" aria-hidden="true"></canvas>
-<div class="grain" aria-hidden="true"></div>
-
-<div class="cursor" id="cursor" aria-hidden="true"></div>
-<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
 
 <div class="preloader" id="preloader">
   <div class="preloader-logo">ЛАБОРАТОРИЯ ЛИТЬЯ</div>
@@ -500,7 +459,6 @@ footer{background:#070a09;color:var(--dim);padding:60px 20px 20px;font-family:Ar
     <span class="online-dot"></span>Сейчас на сайте: <span class="online-count" id="onlineCount">12</span> ·
     <a href="tel:+79221828076">+7 (922) 182-80-76</a> ·
     <a href="mailto:maf27@mail.ru">maf27@mail.ru</a>
-    <button class="sound-toggle" id="soundToggle" title="Звук интерфейса" aria-pressed="false">🔇</button>
   </span>
 </div>
 
@@ -510,11 +468,11 @@ footer{background:#070a09;color:var(--dim);padding:60px 20px 20px;font-family:Ar
     <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">☰</button>
     <nav aria-label="Основная навигация">
       <ul id="menu">
-        <li><a href="#home" data-page="home" class="active magnetic">Главная</a></li>
-        <li><a href="#pamyatniki" data-page="pamyatniki" class="magnetic">Памятники</a></li>
-        <li><a href="#lityo" data-page="lityo" class="magnetic">Художественное литьё</a></li>
-        <li><a href="#about" data-page="about" class="magnetic">О мастерской</a></li>
-        <li><a href="#contacts" data-page="contacts" class="magnetic">Контакты</a></li>
+        <li><a href="#home" data-page="home" class="active">Главная</a></li>
+        <li><a href="#pamyatniki" data-page="pamyatniki">Памятники</a></li>
+        <li><a href="#lityo" data-page="lityo">Художественное литьё</a></li>
+        <li><a href="#about" data-page="about">О мастерской</a></li>
+        <li><a href="#contacts" data-page="contacts">Контакты</a></li>
       </ul>
     </nav>
   </div>
@@ -527,15 +485,12 @@ footer{background:#070a09;color:var(--dim);padding:60px 20px 20px;font-family:Ar
 <!-- ============ ГЛАВНАЯ ============ -->
 <section class="page active" id="page-home">
   <div class="hero" id="heroHome">
-    <div class="hero-3d" aria-hidden="true">
-      <div class="shape s1"></div><div class="shape s2"></div><div class="shape s3"></div><div class="shape s4"></div><div class="shape s5"></div>
-    </div>
-    <h1><span class="typewriter glitch" id="typewriter" data-text="ЛАБОРАТОРИЯ ЛИТЬЯ"></span></h1>
+    <h1><span class="typewriter" id="typewriter" data-text="ЛАБОРАТОРИЯ ЛИТЬЯ"></span></h1>
     <p>Мастерская полного цикла в Екатеринбурге. Работаем только с бронзой — от монументальных памятников до художественного литья любой сложности.</p>
     <div class="hero-cta">
-      <a href="#contacts" data-page="contacts" class="btn btn-pulse magnetic">Обсудить проект</a>
-      <button class="btn btn-outline magnetic" onclick="openModal('calc')">Калькулятор стоимости</button>
-      <button class="btn btn-outline magnetic" onclick="openModal('quiz')">Подобрать изделие</button>
+      <a href="#contacts" data-page="contacts" class="btn btn-pulse">Обсудить проект</a>
+      <button class="btn btn-outline" onclick="openModal('calc')">Калькулятор стоимости</button>
+      <button class="btn btn-outline" onclick="openModal('quiz')">Подобрать изделие</button>
     </div>
     <div class="hero-sub">★ Собственное производство · Гарантия 5 лет · Работаем с 2008 года</div>
   </div>
@@ -611,7 +566,7 @@ footer{background:#070a09;color:var(--dim);padding:60px 20px 20px;font-family:Ar
         <div class="label">Примерная стоимость</div>
         <div class="value" id="calcResult">2 600 000 ₽</div>
       </div>
-      <button class="btn btn-full magnetic" style="margin-top:20px" onclick="openModal('quick')">Получить точный расчёт</button>
+      <button class="btn btn-full" style="margin-top:20px" onclick="openModal('quick')">Получить точный расчёт</button>
     </div>
   </div>
 
@@ -623,9 +578,9 @@ footer{background:#070a09;color:var(--dim);padding:60px 20px 20px;font-family:Ar
         <h3>Памятник «Портретный»</h3>
         <div class="viewer-canvas" id="viewerCanvas">
           <div class="viewer-object" id="viewerObject">
-            <div style="width:150px;height:200px;background:linear-gradient(135deg,#ff6b2c,#8a3a12);border:2px solid #ffc46b;display:flex;align-items:center;justify-content:center;color:#140b06;font-weight:bold;font-size:14px;box-shadow:0 10px 30px rgba(255,107,44,.45);position:relative;border-radius:4px">
-              <div style="position:absolute;top:20px;left:50%;transform:translateX(-50%);width:80px;height:80px;background:radial-gradient(circle at 35% 30%,#ffc46b,#2fd6b5);border-radius:50%"></div>
-              <div style="position:absolute;bottom:26px;font-size:10px;letter-spacing:2px;color:#140b06">ЛАБОРАТОРИЯ ЛИТЬЯ</div>
+            <div style="width:150px;height:200px;background:linear-gradient(135deg,#f97316,#b45309);border:2px solid #fbbf24;display:flex;align-items:center;justify-content:center;color:#000;font-weight:bold;font-size:14px;box-shadow:0 10px 30px rgba(249,115,22,.5);position:relative;border-radius:4px">
+              <div style="position:absolute;top:20px;left:50%;transform:translateX(-50%);width:80px;height:80px;background:radial-gradient(circle at 35% 30%,#fbbf24,#f97316);border-radius:50%"></div>
+              <div style="position:absolute;bottom:26px;font-size:10px;letter-spacing:2px;color:#000">ЛАБОРАТОРИЯ ЛИТЬЯ</div>
             </div>
           </div>
         </div>
@@ -665,8 +620,8 @@ footer{background:#070a09;color:var(--dim);padding:60px 20px 20px;font-family:Ar
         </div></div>
       </div>
       <div class="carousel-arrows">
-        <button class="carousel-arrow magnetic" onclick="moveCarousel(-1)" aria-label="Предыдущий отзыв">‹</button>
-        <button class="carousel-arrow magnetic" onclick="moveCarousel(1)" aria-label="Следующий отзыв">›</button>
+        <button class="carousel-arrow" onclick="moveCarousel(-1)" aria-label="Предыдущий отзыв">‹</button>
+        <button class="carousel-arrow" onclick="moveCarousel(1)" aria-label="Следующий отзыв">›</button>
       </div>
       <div class="carousel-dots" id="carouselDots"></div>
     </div>
@@ -676,7 +631,7 @@ footer{background:#070a09;color:var(--dim);padding:60px 20px 20px;font-family:Ar
     <div class="sec" style="text-align:center">
       <h2>Собери монеты — получи скидку</h2>
       <p class="lead">Поймайте как можно больше бронзовых монет за 30 секунд и получите промокод на скидку!</p>
-      <button class="btn btn-pulse magnetic" onclick="startMinigame()">Начать игру</button>
+      <button class="btn btn-pulse" onclick="startMinigame()">Начать игру</button>
     </div>
   </div>
 </section>
@@ -686,7 +641,7 @@ footer{background:#070a09;color:var(--dim);padding:60px 20px 20px;font-family:Ar
   <div class="hero">
     <h1>Бронзовые <span>памятники</span></h1>
     <p>Монументальные и камерные памятники из бронзы. Индивидуальный проект, портретное сходство, материал, который переживает века.</p>
-    <a href="#contacts" data-page="contacts" class="btn magnetic">Обсудить проект</a>
+    <a href="#contacts" data-page="contacts" class="btn">Обсудить проект</a>
   </div>
 
   <div class="sec">
@@ -705,10 +660,10 @@ footer{background:#070a09;color:var(--dim);padding:60px 20px 20px;font-family:Ar
       <h2>Примеры работ</h2>
       <p class="lead">Нажмите на фото, чтобы увеличить. Голосуйте за понравившиеся работы!</p>
       <div class="gallery-filters">
-        <button class="filter-btn active magnetic" data-filter="all">Все</button>
-        <button class="filter-btn magnetic" data-filter="portrait">Портреты</button>
-        <button class="filter-btn magnetic" data-filter="composition">Композиции</button>
-        <button class="filter-btn magnetic" data-filter="restoration">Реставрация</button>
+        <button class="filter-btn active" data-filter="all">Все</button>
+        <button class="filter-btn" data-filter="portrait">Портреты</button>
+        <button class="filter-btn" data-filter="composition">Композиции</button>
+        <button class="filter-btn" data-filter="restoration">Реставрация</button>
       </div>
       <div class="gallery" id="galleryPamyatniki">
         <div class="gal-item reveal tilt" data-category="portrait" onclick="openLightbox(0)">
@@ -766,7 +721,7 @@ footer{background:#070a09;color:var(--dim);padding:60px 20px 20px;font-family:Ar
   <div class="hero">
     <h1>Художественное <span>литьё</span></h1>
     <p>Скульптуры, барельефы, садово-парковая пластика, интерьерные элементы, корпоративные награды и сувениры из бронзы. Тиражи от 1 штуки, от 40 000 ₽.</p>
-    <a href="#contacts" data-page="contacts" class="btn magnetic">Обсудить проект</a>
+    <a href="#contacts" data-page="contacts" class="btn">Обсудить проект</a>
   </div>
 
   <div class="sec">
@@ -787,19 +742,19 @@ footer{background:#070a09;color:var(--dim);padding:60px 20px 20px;font-family:Ar
       <h2>Примеры работ</h2>
       <p class="lead">Нажмите на фото, чтобы увеличить</p>
       <div class="gallery">
-        <div class="gal-item reveal tilt" onclick="openLightbox(0)">
+        <div class="gal-item reveal tilt" onclick="openLightbox(3)">
           <span class="vote-count">♥ <span class="vote-num">38</span></span>
           <button class="vote-btn" onclick="event.stopPropagation();voteItem(this)" aria-label="Голосовать">♡</button>
           <img src="images/olen.jpg" alt="Бронзовая скульптура оленя" loading="lazy" onerror="this.style.display='none'">
           <div class="caption"><h3>Скульптура «Олень»</h3><p>Бронза, патина, высота 80 см</p></div>
         </div>
-        <div class="gal-item reveal tilt" onclick="openLightbox(1)">
+        <div class="gal-item reveal tilt" onclick="openLightbox(4)">
           <span class="vote-count">♥ <span class="vote-num">24</span></span>
           <button class="vote-btn" onclick="event.stopPropagation();voteItem(this)" aria-label="Голосовать">♡</button>
           <img src="images/barelef.jpg" alt="Бронзовый барельеф" loading="lazy" onerror="this.style.display='none'">
           <div class="caption"><h3>Декоративный барельеф</h3><p>Бронза, ручная чеканка</p></div>
         </div>
-        <div class="gal-item reveal tilt" onclick="openLightbox(2)">
+        <div class="gal-item reveal tilt" onclick="openLightbox(5)">
           <span class="vote-count">♥ <span class="vote-num">19</span></span>
           <button class="vote-btn" onclick="event.stopPropagation();voteItem(this)" aria-label="Голосовать">♡</button>
           <img src="images/fontan.jpg" alt="Бронзовый фонтан" loading="lazy" onerror="this.style.display='none'">
@@ -815,7 +770,7 @@ footer{background:#070a09;color:var(--dim);padding:60px 20px 20px;font-family:Ar
     <div class="configurator reveal">
       <h3>Настройте параметры</h3>
       <div class="config-preview" id="configPreview">
-        <div class="material" id="configMaterial" style="background:linear-gradient(135deg,#ff6b2c,#8a3a12)"></div>
+        <div class="material" id="configMaterial" style="background:linear-gradient(135deg,#f97316,#b45309)"></div>
         <span id="configIcon">🏆</span>
       </div>
       <span class="config-label">Тип изделия</span>
@@ -827,8 +782,8 @@ footer{background:#070a09;color:var(--dim);padding:60px 20px 20px;font-family:Ar
       </div>
       <span class="config-label">Исполнение</span>
       <div class="config-options" id="configMat">
-        <div class="config-opt active" role="button" tabindex="0" data-gradient="linear-gradient(135deg,#ff6b2c,#8a3a12)" data-mult="1">Бронза</div>
-        <div class="config-opt" role="button" tabindex="0" data-gradient="linear-gradient(135deg,#2fd6b5,#0f766e)" data-mult="1.3">Бронза + патина</div>
+        <div class="config-opt active" role="button" tabindex="0" data-gradient="linear-gradient(135deg,#f97316,#b45309)" data-mult="1">Бронза</div>
+        <div class="config-opt" role="button" tabindex="0" data-gradient="linear-gradient(135deg,#fbbf24,#f97316)" data-mult="1.3">Бронза + патина</div>
       </div>
       <span class="config-label">Тираж</span>
       <div class="config-options" id="configQty">
@@ -841,7 +796,7 @@ footer{background:#070a09;color:var(--dim);padding:60px 20px 20px;font-family:Ar
         <div style="color:var(--muted);font-family:Arial,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px">Примерная стоимость</div>
         <div class="value" id="configTotal">40 000 ₽</div>
       </div>
-      <button class="btn btn-full magnetic" style="margin-top:15px" onclick="scrollToForm('Индивидуальный проект')">Заказать по этой конфигурации</button>
+      <button class="btn btn-full" style="margin-top:15px" onclick="scrollToForm('Индивидуальный проект')">Заказать по этой конфигурации</button>
     </div>
   </div>
 
@@ -849,7 +804,7 @@ footer{background:#070a09;color:var(--dim);padding:60px 20px 20px;font-family:Ar
     <div class="sec" style="text-align:center">
       <h2>Есть идея — воплотим в металле</h2>
       <p style="max-width:620px;margin:0 auto 30px;color:var(--muted);font-family:Arial,sans-serif;font-size:15px;line-height:1.8">Пришлите эскиз, фото или просто опишите, что хотите получить. Инженер подготовит 3D-модель и расчёт стоимости. Консультация бесплатна.</p>
-      <a href="#contacts" data-page="contacts" class="btn magnetic">Отправить эскиз</a>
+      <a href="#contacts" data-page="contacts" class="btn">Отправить эскиз</a>
     </div>
   </div>
 </section>
@@ -877,9 +832,9 @@ footer{background:#070a09;color:var(--dim);padding:60px 20px 20px;font-family:Ar
     <div class="sec">
       <h2>Основатель</h2>
       <div style="max-width:760px;margin:0 auto;text-align:center">
-        <div style="width:140px;height:140px;margin:0 auto 20px;background:var(--grad-ember);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:56px;color:#140b06;font-weight:bold;font-family:Georgia,serif;box-shadow:var(--glow-ember)">Л</div>
-        <h3 style="color:var(--text);font-size:22px;margin-bottom:8px;letter-spacing:1px">Лева</h3>
-        <p style="color:var(--patina);font-family:Arial,sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:2px;margin-bottom:18px">Основатель и главный мастер</p>
+        <div style="width:140px;height:140px;margin:0 auto 20px;background:var(--grad);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:56px;color:#000;font-weight:bold;font-family:Georgia,serif;box-shadow:var(--glow)">М</div>
+        <h3 style="color:var(--text);font-size:22px;margin-bottom:8px;letter-spacing:1px">Максим</h3>
+        <p style="color:var(--orange);font-family:Arial,sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:2px;margin-bottom:18px">Основатель и главный мастер</p>
         <p style="color:var(--muted);font-family:Arial,sans-serif;font-size:15px;line-height:1.8;max-width:600px;margin:0 auto">18 лет в бронзовом литье. Прошёл путь от подмастерья в небольшом цеху до руководителя собственной мастерской. Отвечает за каждый проект лично — от первого эскиза до финальной доводки. Верит, что бронза — это не просто металл, а материал, который хранит память и передаёт характер.</p>
       </div>
     </div>
@@ -964,7 +919,7 @@ footer{background:#070a09;color:var(--dim);padding:60px 20px 20px;font-family:Ar
         <label for="desc">Комментарий</label>
         <textarea id="desc" name="Комментарий" rows="4" placeholder="Кратко опишите задачу: изделие, тираж, сроки"></textarea>
 
-        <button type="submit" class="btn btn-full magnetic" id="submitBtn">Отправить заявку</button>
+        <button type="submit" class="btn btn-full" id="submitBtn">Отправить заявку</button>
         <p class="form-note">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных</p>
       </form>
     </div>
@@ -976,9 +931,9 @@ footer{background:#070a09;color:var(--dim);padding:60px 20px 20px;font-family:Ar
 <!-- lightbox -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фото">
   <button class="lightbox-close" onclick="closeLightbox()" aria-label="Закрыть">×</button>
-  <button class="lightbox-nav lightbox-prev magnetic" onclick="changeLightbox(-1)" aria-label="Предыдущее">‹</button>
+  <button class="lightbox-nav lightbox-prev" onclick="changeLightbox(-1)" aria-label="Предыдущее">‹</button>
   <img id="lightbox-img" src="" alt="Работа мастерской">
-  <button class="lightbox-nav lightbox-next magnetic" onclick="changeLightbox(1)" aria-label="Следующее">›</button>
+  <button class="lightbox-nav lightbox-next" onclick="changeLightbox(1)" aria-label="Следующее">›</button>
   <div class="lightbox-counter" id="lightboxCounter"></div>
 </div>
 
@@ -993,7 +948,7 @@ footer{background:#070a09;color:var(--dim);padding:60px 20px 20px;font-family:Ar
       <input id="qname" type="text" required minlength="2">
       <label for="qphone">Телефон *</label>
       <input id="qphone" type="tel" required placeholder="+7 (___) ___-__-__">
-      <button type="submit" class="btn btn-full magnetic" style="margin-top:20px" id="quickBtn">Перезвоните мне</button>
+      <button type="submit" class="btn btn-full" style="margin-top:20px" id="quickBtn">Перезвоните мне</button>
     </form>
   </div>
 </div>
@@ -1004,7 +959,7 @@ footer{background:#070a09;color:var(--dim);padding:60px 20px 20px;font-family:Ar
     <h3>Точный расчёт</h3>
     <p>Для точного расчёта необходимо учесть множество факторов: сложность модели, вес бронзы, срочность, дополнительные услуги.</p>
     <p>Оставьте заявку — инженер подготовит коммерческое предложение в течение 1 рабочего дня.</p>
-    <button class="btn btn-full magnetic" style="margin-top:20px" onclick="closeModal('calc');scrollToForm('')">Получить расчёт</button>
+    <button class="btn btn-full" style="margin-top:20px" onclick="closeModal('calc');scrollToForm('')">Получить расчёт</button>
   </div>
 </div>
 
@@ -1045,7 +1000,7 @@ footer{background:#070a09;color:var(--dim);padding:60px 20px 20px;font-family:Ar
       <div class="quiz-result" id="quizResult">
         <h4>Мы подобрали для вас</h4>
         <p id="quizResultText"></p>
-        <button class="btn magnetic" onclick="closeModal('quiz');scrollToForm('Индивидуальный проект')">Оставить заявку</button>
+        <button class="btn" onclick="closeModal('quiz');scrollToForm('Индивидуальный проект')">Оставить заявку</button>
       </div>
     </div>
   </div>
@@ -1063,7 +1018,7 @@ footer{background:#070a09;color:var(--dim);padding:60px 20px 20px;font-family:Ar
 <div class="konami-overlay" id="konamiOverlay" role="dialog" aria-modal="true">
   <div class="konami-text">СЕКРЕТНЫЙ КОД АКТИВИРОВАН</div>
   <div class="konami-code">Промокод: LITYO10 → скидка 10%</div>
-  <button class="btn magnetic" style="margin-top:30px" onclick="closeKonami()">Забрать и закрыть</button>
+  <button class="btn" style="margin-top:30px" onclick="closeKonami()">Забрать и закрыть</button>
 </div>
 
 <div class="live-notification" id="liveNotification" aria-live="polite">
@@ -1073,5 +1028,577 @@ footer{background:#070a09;color:var(--dim);padding:60px 20px 20px;font-family:Ar
 
 <div class="achievements" id="achievements" aria-live="polite"></div>
 
-<a href="https://wa.me/79221828076?text=Здравствуйте!%20Хочу%20узнать%20подробнее%20о%20ваших%20услугах" class="wa-widget magnetic" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9
+<a href="https://wa.me/79221828076?text=Здравствуйте!%20Хочу%20узнать%20подробнее%20о%20ваших%20услугах" class="wa-widget" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<button class="to-top" id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Наверх">↑</button>
+
+<div class="cookie" id="cookie">
+  <span>Мы используем cookies для улучшения работы сайта. Продолжая пользоваться сайтом, вы соглашаетесь с этим.</span>
+  <button onclick="acceptCookie()">Принять</button>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Лаборатория Литья</h4>
+      <p>Мастерская бронзового литья в Екатеринбурге. Работаем с 2008 года. Специализация — бронза.</p>
+      <div class="share-buttons">
+        <a href="#" class="share-btn" title="ВКонтакте" aria-label="ВКонтакте">VK</a>
+        <a href="#" class="share-btn" title="Telegram" aria-label="Telegram">TG</a>
+        <a href="https://wa.me/79221828076" class="share-btn" title="WhatsApp" aria-label="WhatsApp">WA</a>
+      </div>
+      <p style="margin-top:15px;color:var(--faint);font-size:11px">💡 Попробуйте Konami Code на клавиатуре</p>
+    </div>
+    <div class="footer-col">
+      <h4>Разделы</h4>
+      <a href="#home" data-page="home">Главная</a>
+      <a href="#pamyatniki" data-page="pamyatniki">Бронзовые памятники</a>
+      <a href="#lityo" data-page="lityo">Художественное литьё</a>
+      <a href="#about" data-page="about">О мастерской</a>
+      <a href="#contacts" data-page="contacts">Контакты</a>
+    </div>
+    <div class="footer-col">
+      <h4>Контакты</h4>
+      <a href="tel:+79221828076">+7 (922) 182-80-76</a>
+      <a href="mailto:maf27@mail.ru">maf27@mail.ru</a>
+      <a href="#contacts" data-page="contacts">г. Екатеринбург, ул. Варшавская, 26</a>
+      <a href="#contacts" data-page="contacts">Пн–Пт: 09:00–18:00</a>
+      <a href="#contacts" data-page="contacts">Сб: 10:00–15:00</a>
+    </div>
+    <div class="footer-col">
+      <h4>Информация</h4>
+      <a href="#about" data-page="about">Гарантия 5 лет</a>
+      <a href="#pamyatniki" data-page="pamyatniki">Как мы работаем</a>
+      <a href="#lityo" data-page="lityo">Тиражи и скидки</a>
+      <div style="margin-top:15px"><button class="btn btn-outline" style="padding:8px 16px;font-size:10px" onclick="startMinigame()">🎮 Мини-игра</button></div>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 ЛАБОРАТОРИЯ ЛИТЬЯ · ВСЕ ПРАВА ЗАЩИЩЕНЫ · Посещений: <span id="visitCount">0</span></div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+'use strict';
+var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $ = function(id){ return document.getElementById(id); };
+
+/* ---------- прелоадер ---------- */
+var lp=0, li=setInterval(function(){
+  lp+=Math.random()*15; if(lp>=100){lp=100;clearInterval(li);}
+  $('preloaderPercent').textContent=Math.floor(lp)+'%';
+},100);
+window.addEventListener('load',function(){
+  setTimeout(function(){ $('preloader').classList.add('hide'); unlock('welcome','👋','Добро пожаловать','Начните исследование сайта'); },1400);
+});
+setTimeout(function(){ $('preloader').classList.add('hide'); },4000);
+
+/* ---------- прогресс / nav ---------- */
+window.addEventListener('scroll',function(){
+  var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+  var pct=max>0?(h.scrollTop/max)*100:0;
+  $('progressBar').style.width=pct+'%';
+  $('toTop').classList.toggle('show',h.scrollTop>400);
+  $('mainNav').classList.toggle('scrolled',h.scrollTop>50);
+},{passive:true});
+
+/* ---------- typewriter ---------- */
+var twTexts=['ЛАБОРАТОРИЯ ЛИТЬЯ','БРОНЗОВЫЕ ПАМЯТНИКИ','ХУДОЖЕСТВЕННОЕ ЛИТЬЁ','ОТ 2 000 000 ₽'];
+var twI=0, twC=0, twDel=false, twEl=$('typewriter');
+(function tw(){
+  if(!twEl) return;
+  var cur=twTexts[twI];
+  if(twDel){ twC--; } else { twC++; }
+  twEl.textContent=cur.substring(0,twC); twEl.setAttribute('data-text',twEl.textContent);
+  var sp=twDel?40:80;
+  if(!twDel&&twC===cur.length){ sp=2400; twDel=true; }
+  else if(twDel&&twC===0){ twDel=false; twI=(twI+1)%twTexts.length; sp=450; }
+  setTimeout(tw, reduced?1200:sp);
+})();
+
+/* ---------- роутинг ---------- */
+var pages=document.querySelectorAll('.page'), links=document.querySelectorAll('[data-page]');
+var menu=$('menu'), burger=$('burger'), bc=$('breadcrumbs');
+var names={home:'Главная',pamyatniki:'Памятники',lityo:'Художественное литьё',about:'О мастерской',contacts:'Контакты'};
+var visited={home:true};
+function showPage(id){
+  if(!names[id]) id='home';
+  pages.forEach(function(p){ p.classList.toggle('active',p.id==='page-'+id); });
+  links.forEach(function(l){ l.classList.toggle('active',l.getAttribute('data-page')===id); });
+  window.scrollTo({top:0,behavior:'auto'});
+  menu.classList.remove('open'); burger.classList.remove('open'); burger.setAttribute('aria-expanded','false');
+  bc.innerHTML='<a href="#home" data-page="home">Главная</a>'+(id!=='home'?'<span>›</span><a href="#'+id+'" data-page="'+id+'">'+names[id]+'</a>':'');
+  bindLinks(bc);
+  visited[id]=true;
+  $('pageProgress').style.width=(Object.keys(visited).length/5*100)+'%';
+  if(Object.keys(visited).length===5) unlock('explorer','🗺️','Исследователь','Вы посетили все разделы');
+  setTimeout(function(){ initReveal(); initCount(); },80);
+}
+window.showPage=showPage;
+function bindLinks(scope){
+  (scope||document).querySelectorAll('[data-page]').forEach(function(l){
+    if(l.__bound) return; l.__bound=true;
+    l.addEventListener('click',function(e){
+      e.preventDefault();
+      var id=l.getAttribute('data-page');
+      history.pushState(null,'','#'+id); showPage(id);
+    });
+  });
+}
+bindLinks(document);
+window.addEventListener('popstate',function(){ showPage(location.hash.replace('#','')||'home'); });
+burger.addEventListener('click',function(){
+  var open=menu.classList.toggle('open'); burger.classList.toggle('open',open);
+  burger.setAttribute('aria-expanded',String(open));
+});
+$('logo').addEventListener('click',function(){ showPage('home'); logoSecret(); });
+$('logo').addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); showPage('home'); logoSecret(); } });
+showPage(location.hash.replace('#','')||'home');
+
+/* ---------- прокрутка к форме ---------- */
+window.scrollToForm=function(topic){
+  showPage('contacts');
+  setTimeout(function(){
+    var sel=$('topic');
+    if(topic&&sel){
+      for(var i=0;i<sel.options.length;i++){
+        if(sel.options[i].text.indexOf(topic)!==-1){ sel.selectedIndex=i; break; }
+      }
+    }
+    $('orderForm').scrollIntoView({behavior:'smooth',block:'center'});
+    setTimeout(function(){ $('name').focus(); },450);
+    updateFormProgress();
+  },250);
+};
+
+/* ---------- отправка заявки ---------- */
+function waFallback(data){
+  var txt='Заявка с сайта Лаборатория Литья\nИмя: '+(data['Имя']||'')+'\nТелефон: '+(data['Телефон']||'')+'\nТема: '+(data['Тема']||'')+'\nКомментарий: '+(data['Комментарий']||'');
+  window.open('https://wa.me/79221828076?text='+encodeURIComponent(txt),'_blank','noopener');
+  toast('Открыли WhatsApp — нажмите «Отправить» в чате.','info');
+}
+function sendLead(data,btn,done){
+  if(btn){ btn.disabled=true; var old=btn.textContent; btn.textContent='Отправляем…'; }
+  fetch('https://formsubmit.co/ajax/maf27@mail.ru',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify(Object.assign({_subject:'Новая заявка — Лаборатория Литья',_template:'table'},data))
+  }).then(function(r){ return r.json(); }).then(function(j){
+    if(j && (j.success==='true'||j.success===true)){ toast('Заявка отправлена! Перезвоним в ближайшее время.'); unlock('form','✉️','Заявка отправлена','Спасибо за обращение'); if(done)done(true); }
+    else { waFallback(data); if(done)done(false); }
+  }).catch(function(){ waFallback(data); if(done)done(false); })
+  .finally(function(){ if(btn){ btn.disabled=false; btn.textContent=old; } });
+}
+$('orderForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var honey=this.querySelector('[name="_honey"]');
+  if(honey&&honey.value.trim()!=='') return;
+  if(!$('name').value.trim()||$('phone').value.replace(/\D/g,'').length<11){ toast('Заполните имя и телефон полностью.','error'); return; }
+  sendLead({'Имя':$('name').value.trim(),'Телефон':$('phone').value.trim(),'Тема':$('topic').value,'Комментарий':$('desc').value.trim()},$('submitBtn'),function(ok){ if(ok){ $('orderForm').reset(); updateFormProgress(); } });
+});
+$('quickForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  if($('qphone').value.replace(/\D/g,'').length<11){ toast('Введите телефон полностью.','error'); return; }
+  sendLead({'Имя':$('qname').value.trim()||'—','Телефон':$('qphone').value.trim(),'Тема':'Быстрый заказ','Комментарий':'Перезвонить в течение 15 минут'},$('quickBtn'),function(ok){ closeModal('quick'); $('quickForm').reset(); unlock('first_request','📞','Первая заявка','Вы отправили заявку'); });
+});
+
+/* ---------- lightbox ---------- */
+var gImages=['images/pamyatnik.jpg','images/portret.jpg','images/ograda.jpg','images/olen.jpg','images/barelef.jpg','images/fontan.jpg'], gI=0;
+window.openLightbox=function(i){
+  gI=i||0; $('lightbox-img').src=gImages[gI];
+  $('lightboxCounter').textContent=(gI+1)+' / '+gImages.length;
+  $('lightbox').classList.add('show'); document.body.style.overflow='hidden';
+};
+window.closeLightbox=function(){ $('lightbox').classList.remove('show'); document.body.style.overflow=''; };
+window.changeLightbox=function(d){
+  gI=(gI+d+gImages.length)%gImages.length;
+  $('lightbox-img').src=gImages[gI];
+  $('lightboxCounter').textContent=(gI+1)+' / '+gImages.length;
+};
+$('lightbox').addEventListener('click',function(e){ if(e.target===this) closeLightbox(); });
+
+/* ---------- модалки ---------- */
+window.openModal=function(t){
+  var m=$('modal'+t.charAt(0).toUpperCase()+t.slice(1)); if(!m) return;
+  if(t==='quiz') resetQuiz();
+  m.classList.add('show'); document.body.style.overflow='hidden';
+};
+window.closeModal=function(t){
+  var m=$('modal'+t.charAt(0).toUpperCase()+t.slice(1)); if(!m) return;
+  m.classList.remove('show'); document.body.style.overflow='';
+};
+document.querySelectorAll('.modal').forEach(function(m){
+  m.addEventListener('click',function(e){ if(e.target===m){ m.classList.remove('show'); document.body.style.overflow=''; } });
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){
+    closeLightbox(); closeMinigame();
+    document.querySelectorAll('.modal.show').forEach(function(m){ m.classList.remove('show'); });
+    $('konamiOverlay').classList.remove('show');
+    document.body.style.overflow='';
+  }
+  if($('lightbox').classList.contains('show')){
+    if(e.key==='ArrowLeft')changeLightbox(-1);
+    if(e.key==='ArrowRight')changeLightbox(1);
+  }
+});
+
+/* ---------- карусель ---------- */
+var rI=0, rN=document.querySelectorAll('#reviewsTrack .review').length, dots=$('carouselDots'), rTimer=null;
+for(var i=0;i<rN;i++){
+  (function(idx){
+    var d=document.createElement('button'); d.className='carousel-dot'+(idx===0?' active':'');
+    d.setAttribute('aria-label','Отзыв '+(idx+1));
+    d.addEventListener('click',function(){ goReview(idx); });
+    dots.appendChild(d);
+  })(i);
+}
+function goReview(i){
+  rI=i; $('reviewsTrack').style.transform='translateX(-'+(i*100)+'%)';
+  dots.querySelectorAll('.carousel-dot').forEach(function(d,k){ d.classList.toggle('active',k===i); });
+}
+window.moveCarousel=function(d){ goReview((rI+d+rN)%rN); restartCarousel(); };
+function restartCarousel(){ clearInterval(rTimer); if(!reduced) rTimer=setInterval(function(){ goReview((rI+1)%rN); },6000); }
+restartCarousel();
+$('reviewsCarousel').addEventListener('mouseenter',function(){ clearInterval(rTimer); });
+$('reviewsCarousel').addEventListener('mouseleave',restartCarousel);
+
+/* ---------- фильтры ---------- */
+document.querySelectorAll('.filter-btn').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.filter-btn').forEach(function(x){ x.classList.remove('active'); });
+    b.classList.add('active');
+    var f=b.getAttribute('data-filter');
+    document.querySelectorAll('.gal-item').forEach(function(it){
+      it.classList.toggle('hidden', !(f==='all'||it.getAttribute('data-category')===f));
+    });
+  });
+});
+
+/* ---------- голосование ---------- */
+window.voteItem=function(btn){
+  var num=btn.parentElement.querySelector('.vote-num'), c=parseInt(num.textContent,10);
+  var on=btn.classList.toggle('voted');
+  btn.textContent=on?'♥':'♡'; num.textContent=on?c+1:c-1;
+  if(on) unlock('voted','❤️','Голос подан','Вы оценили работу');
+};
+
+/* ---------- FAQ ---------- */
+var fq=$('faqSearch'), fc=$('faqCount');
+document.querySelectorAll('.faq-q').forEach(function(q){
+  q.addEventListener('click',function(){ q.parentElement.classList.toggle('open'); });
+  q.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); q.parentElement.classList.toggle('open'); } });
+});
+if(fq){
+  fq.addEventListener('input',function(){
+    var query=fq.value.toLowerCase(), vis=0;
+    document.querySelectorAll('.faq-item').forEach(function(it){
+      var q=it.querySelector('.faq-q'), a=it.querySelector('.faq-a');
+      if(!q.__orig){ q.__orig=q.textContent; a.__orig=a.textContent; }
+      var hit=!query||q.__orig.toLowerCase().indexOf(query)!==-1||a.__orig.toLowerCase().indexOf(query)!==-1;
+      it.classList.toggle('hidden',!hit);
+      if(hit){
+        vis++;
+        if(query){
+          var re=new RegExp('('+query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');
+          q.innerHTML=q.__orig.replace(re,'<mark>$1</mark>');
+          a.innerHTML=a.__orig.replace(re,'<mark>$1</mark>');
+        } else { q.innerHTML=q.__orig; a.innerHTML=a.__orig; }
+      }
+    });
+    fc.textContent=vis+' '+(vis===1?'вопрос':(vis<5?'вопроса':'вопросов'));
+  });
+}
+
+/* ---------- калькулятор ---------- */
+function updCalc(){
+  var type=parseInt($('calcType').value,10), w=parseInt($('calcWeight').value,10)||1;
+  var cx2=parseFloat($('calcComplexity').value), u=parseFloat($('calcUrgency').value);
+  $('weightVal').textContent=w;
+  var total=Math.round((type+w*50000)*cx2*u);
+  var el=$('calcResult'); el.classList.add('changing'); setTimeout(function(){ el.classList.remove('changing'); },300);
+  el.textContent=total.toLocaleString('ru-RU')+' ₽';
+}
+['calcType','calcWeight','calcComplexity','calcUrgency'].forEach(function(id){
+  $(id).addEventListener('input',updCalc); $(id).addEventListener('change',updCalc);
+});
+updCalc();
+
+/* ---------- 360 ---------- */
+var vc=$('viewerCanvas'), vo=$('viewerObject'), va=$('viewerAngle'), vv=$('viewerAngleVal');
+var drag=false, sx=0, ang=0, auto=!reduced;
+function updView(){
+  vo.style.transform='translate(-50%,-50%) rotateY('+ang+'deg)';
+  var d=Math.round(((ang%360)+360)%360);
+  vv.textContent=d+'°'; va.value=d;
+}
+vc.addEventListener('mousedown',function(e){ drag=true; sx=e.clientX; auto=false; });
+vc.addEventListener('touchstart',function(e){ drag=true; sx=e.touches[0].clientX; auto=false; },{passive:true});
+document.addEventListener('mousemove',function(e){ if(drag){ ang+=(e.clientX-sx)*.5; sx=e.clientX; updView(); } });
+document.addEventListener('touchmove',function(e){ if(drag){ ang+=(e.touches[0].clientX-sx)*.5; sx=e.touches[0].clientX; updView(); } },{passive:true});
+document.addEventListener('mouseup',function(){ drag=false; });
+document.addEventListener('touchend',function(){ drag=false; });
+va.addEventListener('input',function(){ ang=parseFloat(va.value); auto=false; updView(); });
+if(!reduced) setInterval(function(){ if(auto){ ang+=.5; updView(); } },50);
+updView();
+
+/* ---------- конфигуратор ---------- */
+var cfg={price:40000,mat:1,qty:1,icon:'🏆',grad:'linear-gradient(135deg,#f97316,#b45309)'};
+function updCfg(){
+  $('configTotal').textContent=Math.round(cfg.price*cfg.mat*cfg.qty).toLocaleString('ru-RU')+' ₽';
+  $('configIcon').textContent=cfg.icon; $('configMaterial').style.background=cfg.grad;
+}
+function bindCfg(sel,fn){
+  document.querySelectorAll('#'+sel+' .config-opt').forEach(function(o){
+    function act(){
+      document.querySelectorAll('#'+sel+' .config-opt').forEach(function(x){ x.classList.remove('active'); });
+      o.classList.add('active'); fn(o); updCfg();
+    }
+    o.addEventListener('click',act);
+    o.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); act(); } });
+  });
+}
+bindCfg('configType',function(o){ cfg.price=parseInt(o.getAttribute('data-price'),10); cfg.icon=o.getAttribute('data-icon'); });
+bindCfg('configMat',function(o){ cfg.mat=parseFloat(o.getAttribute('data-mult')); cfg.grad=o.getAttribute('data-gradient'); });
+bindCfg('configQty',function(o){ cfg.qty=parseFloat(o.getAttribute('data-mult')); });
+updCfg();
+
+/* ---------- квиз ---------- */
+var qStep=1, qAns={};
+function resetQuiz(){
+  qStep=1; qAns={};
+  document.querySelectorAll('.quiz-step').forEach(function(s){ s.classList.toggle('active',s.getAttribute('data-step')==='1'); s.querySelectorAll('.quiz-option').forEach(function(o){ o.classList.remove('selected'); }); });
+  $('quizResult').classList.remove('show'); $('quizProgressBar').style.width='33%';
+}
+window.selectQuizOption=function(btn,val){
+  btn.parentElement.querySelectorAll('.quiz-option').forEach(function(o){ o.classList.remove('selected'); });
+  btn.classList.add('selected'); qAns[qStep]=val;
+  setTimeout(function(){
+    if(qStep<3){
+      document.querySelector('.quiz-step[data-step="'+qStep+'"]').classList.remove('active');
+      qStep++;
+      document.querySelector('.quiz-step[data-step="'+qStep+'"]').classList.add('active');
+      $('quizProgressBar').style.width=(qStep/3*100)+'%';
+    } else {
+      document.querySelectorAll('.quiz-step').forEach(function(s){ s.classList.remove('active'); });
+      $('quizProgressBar').style.width='100%';
+      var map={pamyatnik:'Рекомендуем портретный бронзовый памятник (от 2 000 000 ₽). Инженер обсудит 3D-модель и портретное сходство.',
+        skulptura:'Скульптура или барельеф из бронзы — произведение искусства. Индивидуальный проект, патинирование на выбор.',
+        suvenir:'Корпоративные награды из бронзы — статусный подарок. Поможем с дизайном и тиражом.',
+        tablichka:'Бронзовая табличка или номер дома — практично и престижно. Макет бесплатно.',
+        fountain:'Садовая скульптура или фонтан из бронзы. Интеграция с ландшафтом, долговечное покрытие.'};
+      $('quizResultText').textContent=map[qAns[1]]||map.suvenir;
+      $('quizResult').classList.add('show'); unlock('quiz','🎯','Квиз пройден','Вы подобрали изделие');
+    }
+  },280);
+};
+
+/* ---------- мини-игра ---------- */
+var mgScore=0, mgTime=30, mgT=null, mgC=null, mgOn=false, mgFall=[];
+window.startMinigame=function(){
+  $('minigame').classList.add('show'); document.body.style.overflow='hidden';
+  mgScore=0; mgTime=30; mgOn=true;
+  $('minigameScore').textContent='0'; $('minigameTime').textContent='30';
+  clearInterval(mgT); clearInterval(mgC);
+  mgT=setInterval(function(){ mgTime--; $('minigameTime').textContent=mgTime; if(mgTime<=0) endMg(); },1000);
+  mgC=setInterval(spawnCoin,800);
+};
+function spawnCoin(){
+  if(!mgOn) return;
+  var cv=$('minigameCanvas'), c=document.createElement('div'); c.className='coin';
+  c.style.left=Math.random()*(cv.offsetWidth-30)+'px'; c.style.top='-30px';
+  cv.appendChild(c);
+  var y=-30;
+  var f=setInterval(function(){
+    if(!mgOn){ clearInterval(f); c.remove(); return; }
+    y+=5; c.style.top=y+'px';
+    var pr=$('minigamePaddle').getBoundingClientRect(), cr=c.getBoundingClientRect();
+    if(cr.bottom>=pr.top&&cr.top<=pr.bottom&&cr.left<pr.right&&cr.right>pr.left){
+      mgScore++; $('minigameScore').textContent=mgScore; c.remove(); clearInterval(f);
+    } else if(y>cv.offsetHeight){ c.remove(); clearInterval(f); }
+  },30);
+  mgFall.push(f);
+}
+function endMg(){
+  mgOn=false; clearInterval(mgT); clearInterval(mgC); mgFall.forEach(clearInterval); mgFall=[];
+  document.querySelectorAll('.coin').forEach(function(c){ c.remove(); });
+  var msg;
+  if(mgScore>=20){ msg='Отлично! '+mgScore+' монет. Промокод: LITYO20'; unlock('game','🏆','Мастер игры','20+ монет за раунд'); }
+  else if(mgScore>=10){ msg='Хорошо! '+mgScore+' монет. Промокод: LITYO10'; }
+  else msg='Вы поймали '+mgScore+' монет. Попробуйте ещё!';
+  toast(msg); setTimeout(closeMinigame,2600);
+}
+window.closeMinigame=function(){
+  $('minigame').classList.remove('show'); document.body.style.overflow='';
+  mgOn=false; clearInterval(mgT); clearInterval(mgC); mgFall.forEach(clearInterval); mgFall=[];
+  document.querySelectorAll('.coin').forEach(function(c){ c.remove(); });
+};
+$('minigameCanvas').addEventListener('mousemove',function(e){
+  var r=this.getBoundingClientRect(), x=e.clientX-r.left-50;
+  $('minigamePaddle').style.left=Math.max(0,Math.min(x,r.width-100))+'px';
+});
+$('minigameCanvas').addEventListener('touchmove',function(e){
+  var r=this.getBoundingClientRect(), x=e.touches[0].clientX-r.left-50;
+  $('minigamePaddle').style.left=Math.max(0,Math.min(x,r.width-100))+'px';
+},{passive:true});
+
+/* ---------- konami ---------- */
+var kCode=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'], kI=0;
+document.addEventListener('keydown',function(e){
+  var k=e.key.length===1?e.key.toLowerCase():e.key;
+  if(k===kCode[kI]){ kI++; if(kI===kCode.length){ $('konamiOverlay').classList.add('show'); unlock('konami','🎮','Секретный код','Konami Code активирован'); kI=0; } }
+  else kI=0;
+});
+window.closeKonami=function(){ $('konamiOverlay').classList.remove('show'); toast('Промокод LITYO10 ваш! Скидка 10%'); };
+
+/* ---------- достижения ---------- */
+window.unlock=function(id,ico,title,text){
+  try{ if(localStorage.getItem('ach_'+id)) return; localStorage.setItem('ach_'+id,'1'); }catch(e){}
+  var a=document.createElement('div'); a.className='achievement';
+  a.innerHTML='<div class="ico">'+ico+'</div><div class="text"><strong>'+title+'</strong><span>'+text+'</span></div>';
+  $('achievements').appendChild(a);
+  setTimeout(function(){ a.classList.add('show'); },40);
+  setTimeout(function(){ a.classList.remove('show'); setTimeout(function(){ a.remove(); },500); },4000);
+};
+
+/* ---------- живые уведомления ---------- */
+var live=[
+  {t:'<strong>Алексей</strong> из Москвы заказал бронзовый памятник',w:'2 минуты назад'},
+  {t:'<strong>ООО «УралСтрой»</strong> заказало партию наград',w:'5 минут назад'},
+  {t:'<strong>Мария</strong> из Челябинска оставила заявку на табличку',w:'8 минут назад'},
+  {t:'<strong>Дмитрий</strong> из Казани заказал номер дома',w:'12 минут назад'},
+  {t:'<strong>Елена</strong> из Перми заказала подарочные изделия',w:'15 минут назад'},
+  {t:'<strong>Администрация</strong> г. Нижний Тагил — реставрация памятника',w:'20 минут назад'}
+], lI=0;
+function showLive(){
+  var n=live[lI%live.length];
+  $('liveText').innerHTML=n.t; $('liveTime').textContent=n.w;
+  var el=$('liveNotification'); el.classList.add('show');
+  setTimeout(function(){ el.classList.remove('show'); },5000); lI++;
+}
+setTimeout(showLive,8000); setInterval(showLive,18000);
+
+/* ---------- онлайн ---------- */
+setInterval(function(){ $('onlineCount').textContent=Math.max(8,12+Math.floor(Math.random()*7)-3); },8000);
+
+/* ---------- маска телефона ---------- */
+function mask(el){
+  if(!el) return;
+  el.addEventListener('input',function(){
+    var v=el.value.replace(/\D/g,'');
+    if(v[0]==='8')v='7'+v.slice(1);
+    if(v[0]!=='7')v='7'+v;
+    v=v.slice(0,11);
+    var f='+7';
+    if(v.length>1)f+=' ('+v.slice(1,4);
+    if(v.length>=4)f+=') '+v.slice(4,7);
+    if(v.length>=7)f+='-'+v.slice(7,9);
+    if(v.length>=9)f+='-'+v.slice(9,11);
+    el.value=f;
+  });
+}
+mask($('phone')); mask($('qphone'));
+
+/* ---------- прогресс формы ---------- */
+var fInputs=document.querySelectorAll('#orderForm input:not([type=hidden]),#orderForm textarea,#orderForm select');
+window.updateFormProgress=function(){
+  var filled=0, total=0;
+  fInputs.forEach(function(i){ if(i.name==='_honey')return; total++; if(i.value.trim())filled++; });
+  $('formProgress').style.width=(total?filled/total*100:0)+'%';
+};
+fInputs.forEach(function(i){ i.addEventListener('input',updateFormProgress); });
+updateFormProgress();
+
+/* ---------- cookie / toast ---------- */
+window.acceptCookie=function(){ $('cookie').classList.remove('show'); try{localStorage.setItem('cookieAccepted','1');}catch(e){} };
+try{ if(!localStorage.getItem('cookieAccepted')) setTimeout(function(){ $('cookie').classList.add('show'); },3500); }catch(e){}
+window.toast=function(msg,type){
+  var t=$('toast'); t.textContent=msg; t.className='toast show'+(type?' '+type:'');
+  clearTimeout(t.__h); t.__h=setTimeout(function(){ t.classList.remove('show'); },4000);
+};
+
+/* ---------- reveal / count ---------- */
+window.initReveal=function(){
+  if(!('IntersectionObserver' in window)){ document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('visible'); }); return; }
+  var ob=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); ob.unobserve(e.target); } }); },{threshold:.1});
+  document.querySelectorAll('.reveal:not(.visible)').forEach(function(el){ ob.observe(el); });
+};
+window.initCount=function(){
+  document.querySelectorAll('.stat-num[data-count]').forEach(function(el){
+    if(el.__done) return;
+    var r=el.getBoundingClientRect(); if(r.top>window.innerHeight||r.bottom<0) return;
+    el.__done=true;
+    var target=parseInt(el.getAttribute('data-count'),10), cur=0, step=target/(2000/16);
+    var t=setInterval(function(){
+      cur+=step; if(cur>=target){ cur=target; clearInterval(t); }
+      el.textContent=Math.floor(cur)+(target>=100?'+':'');
+    },16);
+  });
+};
+initReveal(); window.addEventListener('scroll',initCount,{passive:true}); setTimeout(initCount,600);
+
+/* ---------- tilt ---------- */
+if(!reduced && window.innerWidth>768){
+  document.querySelectorAll('.tilt').forEach(function(el){
+    el.addEventListener('mousemove',function(e){
+      var r=el.getBoundingClientRect(), x=e.clientX-r.left-r.width/2, y=e.clientY-r.top-r.height/2;
+      el.style.transform='perspective(1000px) rotateX('+(-y/r.height*10)+'deg) rotateY('+(x/r.width*10)+'deg) translateY(-6px)';
+    });
+    el.addEventListener('mouseleave',function(){ el.style.transform=''; });
+  });
+}
+
+/* ---------- счётчик посещений / пасхалки ---------- */
+var visits=1; try{ visits=parseInt(localStorage.getItem('visits')||'0',10)+1; localStorage.setItem('visits',String(visits)); }catch(e){}
+$('visitCount').textContent=visits;
+if(visits===1) setTimeout(function(){ unlock('first_visit','🎉','Первый визит','Добро пожаловать в Лабораторию Литья'); },3000);
+else if(visits===5) setTimeout(function(){ unlock('loyal','⭐','Постоянный гость','5 посещений сайта'); },3000);
+
+var logoClicks=0;
+function logoSecret(){
+  logoClicks++;
+  if(logoClicks>=5){ logoClicks=0; toast('🎁 Пасхалка! Промокод: LAB5'); unlock('logo','🔮','Секрет логотипа','5 кликов подряд'); }
+}
+var heroClicks=0, heroT=null;
+var hero=$('heroHome');
+if(hero) hero.addEventListener('click',function(e){
+  if(e.target.closest('a,button')) return;
+  heroClicks++; clearTimeout(heroT); heroT=setTimeout(function(){ heroClicks=0; },500);
+  if(heroClicks>=3){
+    heroClicks=0; toast('✨ Бронзовая пыль! Промокод: DUST15'); unlock('triple','✨','Тройной клик','Секретная комбинация');
+    for(var i=0;i<20;i++){
+      (function(){
+        var s=document.createElement('div'), dx=Math.random()*200-100, dy=Math.random()*200-100;
+        s.style.cssText='position:fixed;left:'+e.clientX+'px;top:'+e.clientY+'px;width:5px;height:5px;background:'+(Math.random()<.5?'#f97316':'#fbbf24')+';border-radius:50%;pointer-events:none;z-index:9999;transition:transform 1s ease-out,opacity 1s';
+        document.body.appendChild(s);
+        requestAnimationFrame(function(){ s.style.transform='translate('+dx+'px,'+dy+'px) scale(0)'; s.style.opacity='0'; });
+        setTimeout(function(){ s.remove(); },1100);
+      })();
+    }
+  }
+});
+var lastY=0, shakes=0;
+window.addEventListener('scroll',function(){
+  if(Math.abs(window.scrollY-lastY)>100){ shakes++; if(shakes>=10) unlock('shaker','🌊','Активный скроллер','10 быстрых прокруток'); }
+  lastY=window.scrollY;
+},{passive:true});
+setTimeout(function(){ if(Object.keys(visited).length===1){ toast('💡 Попробуйте квиз — подберём изделие за 30 секунд','info'); } },30000);
+setTimeout(function(){ unlock('time','⏱️','Ценитель','Провели на сайте 5 минут'); },300000);
+var hr=new Date().getHours();
+if(hr>=22||hr<6) setTimeout(function(){ toast('🌙 Ночной гость! Промокод NIGHT','info'); unlock('night','🌙','Ночная сова','Посещение после 22:00'); },10000);
+
+document.addEventListener('keydown',function(e){
+  if(e.ctrlKey&&e.key.toLowerCase()==='k'){ e.preventDefault(); showPage('pamyatniki'); setTimeout(function(){ if(fq)fq.focus(); },400); }
+  if(e.ctrlKey&&e.key.toLowerCase()==='m'){ e.preventDefault(); scrollToForm(''); }
+});
+
+console.log('%c⚗ ЛАБОРАТОРИЯ ЛИТЬЯ','color:#f97316;font-size:36px;font-weight:bold;letter-spacing:4px');
+console.log('%cБронзовые памятники от 2 000 000 ₽ · художественное литьё от 40 000 ₽','color:#fbbf24;font-size:16px');
+console.log('%cKonami Code (↑↑↓↓←→←→BA) · 5 кликов по логотипу · 3 клика по hero','color:#a3a3a3;font-size:13px');
+})();
+</script>
+</body>
+</html>
